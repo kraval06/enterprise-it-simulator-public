@@ -13,6 +13,13 @@ mrta:
   retention:
     # Tests run the cleanup themselves, with a controlled clock.
     scheduler-enabled: false
+  heartbeat:
+    # No background simulation jobs in tests (like the legacy suite, which runs no scheduler): every Spring context the
+    # test JVM keeps alive would otherwise sweep every live environment in the shared database every few seconds, e.g.
+    # auto-resolving tickets a test has just created to set up a state (MonitoringCorrelationIT). Tests call the jobs'
+    # services directly; mutating requests still run their sweeps through MutationSweepFilter. Opt back in with
+    # @TestPropertySource(properties = "mrta.heartbeat.enabled=true").
+    enabled: false
   guests:
     proof-of-work-bits: 4
     per-address-per-hour: 1000

@@ -207,10 +207,13 @@ test("[org] MRTA → Northstar: identities change, everything else is preserved,
   // Things that must survive: a portal login, a registry override under the org's key, an open ticket naming a computer.
   const portalEmployee = await prisma.employee.findFirstOrThrow({ where: { employmentStatus: "ACTIVE", deletedAt: null, adEnabled: true, adLockedOut: false, entraEnabled: true, portalAccount: null, staffAccount: null } });
   await createPortalAccount(portalEmployee.id, "Portal#Migrate2026", admin);
-  const regDevice = await prisma.device.findFirstOrThrow({ where: { hostname: { startsWith: "MRTA-LT" } } });
-  await setRegistryValue(regDevice.id, "HKLM\\SOFTWARE\\MRTA", "ImageVersion", "REG_SZ", "MRTA-W11-2026.10", admin);
   const dnsTicket = await generateScenarioTicket({ actor: system, sessionId: null, scenarioIds: ["dns_misconfigured"], rng: createRng(4242) });
-  assert.ok(dnsTicket);
+  assert.ok(dnsTicket?.affectedDeviceId);
+  // The computer checked below (Remote Desktop, ipconfig, nslookup, registry) must not be the one the DNS scenario just
+  // broke: chosen after it, excluding it, in a fixed order. (Picked first and unordered, both landed on the same laptop
+  // on a freshly seeded database, so the file only passed after other test files had changed which one the scenario took.)
+  const regDevice = await prisma.device.findFirstOrThrow({ where: { hostname: { startsWith: "MRTA-LT" }, id: { not: dnsTicket.affectedDeviceId } }, orderBy: { hostname: "asc" } });
+  await setRegistryValue(regDevice.id, "HKLM\\SOFTWARE\\MRTA", "ImageVersion", "REG_SZ", "MRTA-W11-2026.10", admin);
   const before = await snapshot();
   const plan = await planMigration(prisma, NORTHSTAR);
   assert.deepEqual(plan.conflicts, []);
