@@ -22,6 +22,7 @@ import io.mrta.simulator.tickets.TicketService;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.DoubleSupplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -136,11 +137,14 @@ public class ConversationService {
         });
     }
 
-    private final Object chain = new Object();
+    /** A ReentrantLock, not synchronized: on Java 21 a virtual thread that blocks inside synchronized (here: waiting for a
+     * transaction slot, then JDBC) pins its carrier, and a few pinned waiters stall every request (ConcurrentTraineesIT). */
+    private final ReentrantLock chain = new ReentrantLock();
 
     /** Posts every due reply in the current environment. Each row is claimed conditionally, so it is sent at most once. */
     public int processEmployeeReplies(Instant now, DoubleSupplier rand) {
-        synchronized (chain) {
+        chain.lock();
+        try {
             List<EmployeeReply> due = tx.execute(x -> db.top(25, "from EmployeeReply r where r.environmentId = :env and r.status = 'PENDING' and r.dueAt <= :now order by r.dueAt, r.id",
                     EmployeeReply.class, "now", now));
             int sent = 0;
@@ -171,6 +175,8 @@ public class ConversationService {
                 }
             }
             return sent;
+        } finally {
+            chain.unlock();
         }
     }
 

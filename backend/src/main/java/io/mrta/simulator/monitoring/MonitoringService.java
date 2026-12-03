@@ -46,6 +46,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
@@ -120,6 +121,9 @@ public class MonitoringService {
 
     /** Per environment: poll serialization, last poll and last prune (legacy globalThis state). */
     private static final class PollState {
+        /** A ReentrantLock, not synchronized: on Java 21 a virtual thread that blocks inside synchronized (here: waiting for a
+         * transaction slot, then JDBC) pins its carrier, and a few pinned waiters stall every request (ConcurrentTraineesIT). */
+        final ReentrantLock lock = new ReentrantLock();
         Long last;
         Long pruned;
     }
@@ -589,7 +593,8 @@ public class MonitoringService {
     public PollResult pollMonitoring(Instant at, boolean force) {
         Instant now = at.truncatedTo(ChronoUnit.MILLIS);
         PollState state = pollState.computeIfAbsent(Db.env(), k -> new PollState());
-        synchronized (state) {
+        state.lock.lock();
+        try {
             if (!force && state.last != null && now.toEpochMilli() - state.last < POLL_MIN_MS) return new PollResult(0, 0);
             state.last = now.toEpochMilli();
             PollResult result = inTx(() -> poll(now));
@@ -604,6 +609,8 @@ public class MonitoringService {
             }
             correlateAlerts(now);
             return result;
+        } finally {
+            state.lock.unlock();
         }
     }
 

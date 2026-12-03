@@ -239,11 +239,12 @@ export async function reserveNextComputer(kind: ComputerKind, actor: Operator, o
     if (opts.releaseToken) await releaseOwned(tx, opts.releaseToken, actor);
     for (const candidate of await eligibleComputers(kind, tx, now)) {
       const r = await claim(tx, candidate, kind, actor, now);
-      if (r) return r;
+      if (!r) continue;
+      await logAudit({ actor, action: "RESERVE_COMPUTER", targetType: "Asset", targetId: r.assetId, details: `${r.assetTag} (${r.manufacturer} ${r.model}) reserved for onboarding as ${r.hostname}` }, tx);
+      return r;
     }
     return null;
   });
-  if (reserved) await logAudit({ actor, action: "RESERVE_COMPUTER", targetType: "Asset", targetId: reserved.assetId, details: `${reserved.assetTag} (${reserved.manufacturer} ${reserved.model}) reserved for onboarding as ${reserved.hostname}` });
   return reserved;
 }
 
@@ -260,9 +261,9 @@ export async function reserveSpecificComputer(assetId: string, actor: Operator, 
     if (problem) throw new AssignmentError(problem);
     const r = await claim(tx, asset, kind, actor, now);
     if (!r) throw new AssignmentError(`${asset.assetTag} is already reserved by another onboarding in progress.`);
+    await logAudit({ actor, action: "RESERVE_COMPUTER", targetType: "Asset", targetId: r.assetId, details: `${r.assetTag} reserved for onboarding as ${r.hostname}` }, tx);
     return r;
   });
-  await logAudit({ actor, action: "RESERVE_COMPUTER", targetType: "Asset", targetId: reserved.assetId, details: `${reserved.assetTag} reserved for onboarding as ${reserved.hostname}` });
   return reserved;
 }
 
@@ -276,8 +277,11 @@ async function releaseOwned(db: Db, token: string, actor: Operator) {
 
 /** Cancel: returns the computer to the available pool. Idempotent. */
 export async function releaseReservation(token: string, actor: Operator, reason = "Onboarding cancelled") {
-  const held = await releaseOwned(prisma, token, actor);
-  if (held) await logAudit({ actor, action: "RELEASE_COMPUTER", targetType: "Asset", targetId: held.id, details: `${held.assetTag}: reservation released (${reason})` });
+  const held = await prisma.$transaction(async (tx) => {
+    const released = await releaseOwned(tx, token, actor);
+    if (released) await logAudit({ actor, action: "RELEASE_COMPUTER", targetType: "Asset", targetId: released.id, details: `${released.assetTag}: reservation released (${reason})` }, tx);
+    return released;
+  });
   return { released: !!held };
 }
 

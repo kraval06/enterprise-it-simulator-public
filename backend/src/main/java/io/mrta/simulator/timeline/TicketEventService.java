@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.core.annotation.Order;
@@ -95,7 +96,7 @@ public class TicketEventService implements MutationSweep {
     private final AutomationStatusService automation;
     private final ObjectMapper mapper;
     private final Map<UUID, Long> cursors = new ConcurrentHashMap<>();
-    private final Map<UUID, Object> locks = new ConcurrentHashMap<>();
+    private final Map<UUID, ReentrantLock> locks = new ConcurrentHashMap<>();
 
     public TicketEventService(Db db, PlatformTransactionManager txm, OrganizationService organizations, TicketResolutionService resolution,
             AutomationStatusService automation, ObjectMapper mapper) {
@@ -128,15 +129,23 @@ public class TicketEventService implements MutationSweep {
         projectTicketEvents();
     }
 
-    /** Projects new activity, comments and audit events onto ticket timelines. Serialized per environment. */
+    /**
+     * Projects new activity, comments and audit events onto ticket timelines. Serialized per environment.
+     * A ReentrantLock, not synchronized: on Java 21 a virtual thread that blocks inside synchronized (here: waiting for a
+     * transaction slot, then JDBC) pins its carrier, and a few pinned waiters stall every request (ConcurrentTraineesIT).
+     */
     public int projectTicketEvents() {
         UUID env = Db.env();
-        synchronized (locks.computeIfAbsent(env, k -> new Object())) {
+        ReentrantLock lock = locks.computeIfAbsent(env, k -> new ReentrantLock());
+        lock.lock();
+        try {
             long started = System.currentTimeMillis();
             Instant since = Instant.ofEpochMilli(cursors.getOrDefault(env, started - FIRST_RUN_WINDOW_MS) - LOOKBACK_MS);
             Integer written = tx.execute(x -> projectActivities(since) + projectComments(since) + projectAudits(since));
             cursors.put(env, started);
             return written == null ? 0 : written;
+        } finally {
+            lock.unlock();
         }
     }
 

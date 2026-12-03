@@ -6,6 +6,7 @@
  */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { availableParallelism } from "node:os";
 import { PrismaClient, type Operator } from "@prisma/client";
 import { primaryAdmin } from "../src/server/services/administratorAccount";
 import {
@@ -122,6 +123,27 @@ test("[onboard] concurrent onboarding wizards can never hold the same computer",
   assert.equal(race.filter((r) => r.status === "fulfilled").length, 1);
   for (const r of race) if (r.status === "fulfilled") tokens.push(r.value.token);
   for (const r of [...got, ...race.flatMap((x) => (x.status === "fulfilled" ? [x.value] : []))]) await releaseReservation(r.token, admin);
+});
+
+test("[onboard] more simultaneous wizards than the database has worker threads all get an answer", async () => {
+  // Prisma runs SQLite transactions with BEGIN IMMEDIATE; a waiting one used to sleep on one of the
+  // query engine's worker threads (one per CPU), so once as many waited as there were threads the lock
+  // holder starved and they failed with "Socket timeout". Race more wizards than this machine has CPUs.
+  const n = availableParallelism() * 2 + 2;
+  const spares = [];
+  for (let i = 0; i < n; i++) spares.push(await spare("LAPTOP", `MRTA-AST-T${String(1000 + i)}`, { conditionRating: "Excellent" }));
+  const results = await Promise.allSettled(Array.from({ length: n }, () => reserveNextComputer("LAPTOP", admin)));
+  const got = results.flatMap((r) => (r.status === "fulfilled" && r.value ? [r.value] : []));
+  got.forEach((r) => tokens.push(r.token));
+  const failures = results.flatMap((r) => (r.status === "rejected" ? [String((r.reason as Error).message)] : []));
+  assert.deepEqual(failures, [], "every wizard gets an answer");
+  assert.equal(got.length, n, "a computer for every wizard");
+  assert.equal(new Set(got.map((r) => r.assetId)).size, n, "distinct computers");
+  assert.equal(new Set(got.map((r) => r.hostname)).size, n, "distinct names");
+  const audits = await prisma.auditEvent.count({ where: { action: "RESERVE_COMPUTER", targetId: { in: got.map((r) => r.assetId) } } });
+  assert.equal(audits, n, "each reservation audited with it");
+  await Promise.all(got.map((r) => releaseReservation(r.token, admin)));
+  await prisma.asset.updateMany({ where: { id: { in: spares.map((a) => a.id) } }, data: { status: "RETIRED" } });
 });
 
 test("[onboard] cancelling releases the reservation; a technician can't release someone else's", async () => {

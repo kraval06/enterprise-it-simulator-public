@@ -118,8 +118,9 @@ public class Heartbeat {
      * Runs one job for every READY environment on the worker pool (that job's own pool) and returns at once. The scheduler runs every
      * fixed-delay task on one thread, so a job that worked through the environments itself would hold up the 1-second
      * jobs (automation steps, replies) behind a slow sweep; here each (job, environment) runs on its own, and is skipped
-     * while its previous tick is still working. Platform threads, not virtual ones: on Java 21 a virtual thread waiting
-     * inside a synchronized block (the monitoring poll, the timeline projection) pins its carrier.
+     * while its previous tick is still working. Platform threads: each job's pool bounds how many environments it works at
+     * once. (Serialized sections use ReentrantLock, never synchronized, which pins a virtual thread's carrier on Java 21:
+     * see ArchitectureTest.)
      */
     private void dispatch(String job, java.util.function.Consumer<java.util.UUID> work) {
         Instant now = Instant.now();

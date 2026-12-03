@@ -2,6 +2,7 @@ package io.mrta.simulator.platform.mail;
 
 import jakarta.mail.internet.InternetAddress;
 import java.time.Duration;
+import java.util.concurrent.locks.ReentrantLock;
 import java.time.Instant;
 import java.util.Properties;
 import java.util.UUID;
@@ -29,6 +30,7 @@ public class MailDispatcher {
     private final JavaMailSenderImpl sender;
     private final String from;
     private final Duration retention;
+    private final ReentrantLock lock = new ReentrantLock();
 
     public MailDispatcher(JdbcClient jdbc, @Value("${mrta.mail.from}") String from, @Value("${mrta.mail.smtp.host:}") String host,
             @Value("${mrta.mail.smtp.port:587}") int port, @Value("${mrta.mail.smtp.username:}") String username,
@@ -115,9 +117,20 @@ public class MailDispatcher {
      * Sends pending mail. Serialized: rows aren't claimed before sending, so two overlapping passes (the scheduler and a
      * manual call, as in MailDispatchIT) would both send the same message. The second pass waits and then only sees
      * what is still PENDING. One backend instance is the deployment model; several would need a row claim.
+     * A ReentrantLock, not synchronized: on Java 21 a virtual thread that blocks inside synchronized (here: waiting for a
+     * transaction slot, then JDBC) pins its carrier, and a few pinned waiters stall every request (ConcurrentTraineesIT).
      */
     @Scheduled(fixedDelayString = "${mrta.mail.dispatch-interval:PT15S}", initialDelayString = "PT10S")
-    public synchronized void dispatch() {
+    public void dispatch() {
+        lock.lock();
+        try {
+            dispatchSerialized();
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    private void dispatchSerialized() {
         jdbc.sql("DELETE FROM platform_mail_outbox WHERE created_at < ?").param(java.sql.Timestamp.from(Instant.now().minus(retention))).update();
         if (sender == null) return;
         var batch = jdbc.sql("""
