@@ -1,0 +1,132 @@
+# Continuous integration: lint, both frontend builds, the legacy (Node/Prisma/SQLite) test suite and the Spring Boot
+# backend tests. Every job runs on a fresh GitHub-hosted runner with throwaway data only:
+#   - the legacy tests seed a temporary SQLite database in the OS temp dir (scripts/run-tests.mjs);
+#   - the Spring tests start their own Postgres 17 and SeaweedFS (S3) containers through Testcontainers;
+#   - the passwords and secrets below are generated per run and are not real credentials.
+# No repository secrets, cloud credentials, deployment or publishing.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request supersedes the run in progress.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  JAVA_VERSION: "21"
+  NEXT_TELEMETRY_DISABLED: "1"
+  # Defined but empty: never pick up a demo portal password (there is no .env in CI anyway).
+  MRTA_DEMO_EMPLOYEE_PASSWORD: ""
+
+jobs:
+  lint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npm run lint
+
+  frontend-build:
+    name: Frontend build (${{ matrix.backend }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - backend: spring
+            script: build
+            dist: .next
+          - backend: legacy
+            script: build:legacy
+            dist: .next-legacy
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Cache Next.js build cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ matrix.dist }}/cache
+          key: nextjs-${{ runner.os }}-${{ matrix.backend }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'public/**', 'next.config.ts', 'tsconfig.json') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ matrix.backend }}-${{ hashFiles('package-lock.json') }}-
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npm run ${{ matrix.script }}
+
+  legacy-tests:
+    name: Legacy backend tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - name: Generate throwaway test credentials
+        run: |
+          pw="CI-$(openssl rand -hex 16)"; echo "::add-mask::$pw"; echo "MRTA_ADMIN_PASSWORD=$pw" >> "$GITHUB_ENV"
+          secret="$(openssl rand -hex 32)"; echo "::add-mask::$secret"; echo "AUTH_SECRET=$secret" >> "$GITHUB_ENV"
+      # Migrates and seeds a temporary SQLite database, runs tests/*.test.ts, then deletes it.
+      - run: npm test
+
+  spring-tests:
+    name: Spring Boot backend tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      # Node is needed to build the legacy baseline database that LegacyImportIT / MonitoringCorrelationIT import.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      # Builds target/legacy-baseline.db (throwaway SQLite) if missing, then runs ./mvnw test: unit tests plus
+      # Testcontainers integration tests (Postgres 17, SeaweedFS) against the runner's Docker.
+      - run: scripts/backend.sh test -B -ntp
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: surefire-reports
+          path: backend/target/surefire-reports/
+          retention-days: 7
+          if-no-files-found: ignore
