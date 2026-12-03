@@ -1,0 +1,57 @@
+{
+  "name": "enterprise-it-simulator",
+  "description": "An interactive enterprise IT training platform for realistic help desk troubleshooting, systems administration, and infrastructure management.",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev-lan.mjs",
+    "dev:localhost": "next dev",
+    "dev:legacy": "MRTA_BACKEND=legacy node scripts/dev-lan.mjs",
+    "build": "next build",
+    "build:legacy": "MRTA_BACKEND=legacy next build",
+    "start": "next start",
+    "start:legacy": "MRTA_BACKEND=legacy next start",
+    "lint": "eslint",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:reset": "prisma migrate reset --force --skip-seed && npm run db:seed",
+    "db:migrate-admin": "tsx prisma/migrate-admin.ts",
+    "test": "node scripts/run-tests.mjs",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "test:browser:legacy": "SMOKE_BACKEND=legacy node scripts/browser-smoke.mjs",
+    "build:spring": "next build",
+    "test:browser:spring": "node scripts/browser-smoke.mjs",
+    "org:migrate": "tsx scripts/org-migrate.ts",
+    "org:restore": "tsx scripts/org-restore.ts"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@prisma/client": "6.19.3",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
+    "jose": "^6.2.14",
+    "lucide-react": "^1.64.0",
+    "next": "16.4.6",
+    "prisma": "6.19.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zustand": "^5.0.16"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,22 @@
+logging:
+  level:
+    root: warn
+    io.mrta: info
+mrta:
+  auth:
+    limits:
+      # Every test client comes from 127.0.0.1; per-email login limiting keeps its real value.
+      register-per-ip: 10000
+      login-per-ip: 10000
+    # Re-check the account on every request, so tests see ended sessions immediately.
+    session-check-interval: PT0S
+  retention:
+    # Tests run the cleanup themselves, with a controlled clock.
+    scheduler-enabled: false
+  guests:
+    proof-of-work-bits: 4
+    per-address-per-hour: 1000
+    global-per-hour: 1000
+    max-active: 1000
+  snapshots:
+    dir: ${java.io.tmpdir}/mrta-test-snapshots

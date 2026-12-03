@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Only the simulated desktop locks document scrolling — its windows scroll internally.
+   Every other page (session results, history, portal, login) uses normal document
+   scrolling, so wheel, trackpad, touch and keyboard (Page Up/Down, Space, Home/End)
+   all work without first focusing an inner container. */
+html:has(.mrta-desktop-shell),
+html:has(.mrta-desktop-shell) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Thin scrollbars for the desktop app windows */
+.mrta-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.mrta-scroll::-webkit-scrollbar-thumb {
+  background: #c7cad1;
+  border-radius: 4px;
+}
+.mrta-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Taskbar icon strips scroll sideways (wheel, trackpad, arrow buttons) with no visible bar. */
+.mrta-taskbar-strip::-webkit-scrollbar {
+  display: none;
+}

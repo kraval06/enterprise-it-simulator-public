@@ -1,0 +1,17 @@
+# Allowlist: the frontend image (Dockerfile.frontend) is built from the repository root, which also holds .env,
+# prisma/dev.db and its backups. Only what the build needs is sent to Docker; everything else, secrets included, stays out.
+*
+!package.json
+!package-lock.json
+!next.config.ts
+!next-env.d.ts
+!tsconfig.json
+!src/
+!public/
+!prisma/schema.prisma
+!scripts/lan-addresses.mjs
+!scripts/lan-addresses.d.mts
+# Never, even if a rule above is widened later.
+**/.env*
+**/*.db
+**/*.db-journal

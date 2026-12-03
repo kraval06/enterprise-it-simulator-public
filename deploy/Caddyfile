@@ -1,0 +1,39 @@
+# Reverse proxy for deploy/compose.prod.yml. MRTA_SITE_ADDRESS is the public hostname (automatic HTTPS from
+# Let's Encrypt; no email needed), or ":80" for a plain-HTTP local rehearsal.
+{
+	admin off
+}
+
+{$MRTA_SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+		-X-Powered-By
+	}
+
+	# Never served: the backend's management port isn't published, and nothing here routes to it.
+	respond /actuator* 404
+
+	# The API goes straight to Spring, so it sees the client's address (sign-up and sign-in rate limits) and
+	# streams aren't buffered. This mirrors next.config.ts: /api/v1/* as is, the UI's /api/<x> as /api/v1/sim/<x>.
+	handle /api/v1/* {
+		reverse_proxy backend:8080 {
+			flush_interval -1
+		}
+	}
+	handle_path /api/* {
+		rewrite * /api/v1/sim{uri}
+		reverse_proxy backend:8080 {
+			flush_interval -1
+		}
+	}
+	handle {
+		reverse_proxy frontend:3000
+	}
+}

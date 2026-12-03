@@ -1,0 +1,5492 @@
+{
+ "stableHashIds": [
+  "probe",
+  "cmx3iwgaf00sw3vvfhcig66mi",
+  "device-ÿ-ünïcode",
+  ""
+ ],
+ "components": [
+  {
+   "model": "EliteBook 840 G8",
+   "deviceId": "probe",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SAMSUNG MZVL2512HCJQ-000H1",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 93,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-840G8",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2201,
+      "cpuTempC": 49,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP Premium Keyboard (PS/2)",
+     "partNumber": "KB-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (13) I219-LM",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "HP BE03XL Primary Battery",
+     "partNumber": "BAT-HP-BE03XL",
+     "spec": "53Wh 3-cell",
+     "metrics": {
+      "healthPercent": 97,
+      "cycleCount": 81,
+      "designWh": 53,
+      "fullChargeWh": 48,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Synaptics SMBus TouchPad",
+     "partNumber": "TP-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "AU Optronics 14\" FHD Panel",
+     "partNumber": "LCD-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -59,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "HP HD Camera",
+     "partNumber": "CAM-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "EliteBook 840 G8",
+   "deviceId": "cmx3iwgaf00sw3vvfhcig66mi",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SAMSUNG MZVL2512HCJQ-000H1",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 94,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-840G8",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2254,
+      "cpuTempC": 50,
+      "gpuTempC": 46,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP Premium Keyboard (PS/2)",
+     "partNumber": "KB-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (13) I219-LM",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "HP BE03XL Primary Battery",
+     "partNumber": "BAT-HP-BE03XL",
+     "spec": "53Wh 3-cell",
+     "metrics": {
+      "healthPercent": 90,
+      "cycleCount": 54,
+      "designWh": 53,
+      "fullChargeWh": 48,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Synaptics SMBus TouchPad",
+     "partNumber": "TP-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "AU Optronics 14\" FHD Panel",
+     "partNumber": "LCD-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -48,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "HP HD Camera",
+     "partNumber": "CAM-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "EliteBook 840 G8",
+   "deviceId": "device-ÿ-ünïcode",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SAMSUNG MZVL2512HCJQ-000H1",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 96,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-840G8",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2100,
+      "cpuTempC": 52,
+      "gpuTempC": 42,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP Premium Keyboard (PS/2)",
+     "partNumber": "KB-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (13) I219-LM",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "HP BE03XL Primary Battery",
+     "partNumber": "BAT-HP-BE03XL",
+     "spec": "53Wh 3-cell",
+     "metrics": {
+      "healthPercent": 94,
+      "cycleCount": 240,
+      "designWh": 53,
+      "fullChargeWh": 48,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Synaptics SMBus TouchPad",
+     "partNumber": "TP-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "AU Optronics 14\" FHD Panel",
+     "partNumber": "LCD-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -50,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "HP HD Camera",
+     "partNumber": "CAM-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "EliteBook 840 G8",
+   "deviceId": "",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SAMSUNG MZVL2512HCJQ-000H1",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 97,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-840G8",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2361,
+      "cpuTempC": 45,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP Premium Keyboard (PS/2)",
+     "partNumber": "KB-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (13) I219-LM",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "HP BE03XL Primary Battery",
+     "partNumber": "BAT-HP-BE03XL",
+     "spec": "53Wh 3-cell",
+     "metrics": {
+      "healthPercent": 95,
+      "cycleCount": 121,
+      "designWh": 53,
+      "fullChargeWh": 48,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Synaptics SMBus TouchPad",
+     "partNumber": "TP-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "AU Optronics 14\" FHD Panel",
+     "partNumber": "LCD-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -55,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "HP HD Camera",
+     "partNumber": "CAM-EliteBook840G8",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "Latitude 5440",
+   "deviceId": "probe",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "KIOXIA KXG80ZNV512G",
+     "partNumber": "SSD-NVMeM22230",
+     "spec": "NVMe M.2 2230",
+     "metrics": {
+      "healthPercent": 93,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR5 SODIMM 4800",
+     "partNumber": "RAM-DDR5SODIMM4800",
+     "spec": "DDR5 SODIMM 4800",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-5440",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2201,
+      "cpuTempC": 49,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell Backlit Keyboard (PS/2)",
+     "partNumber": "KB-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (16) I219-V",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Dell GRT01 Primary Battery",
+     "partNumber": "BAT-DL-GRT01",
+     "spec": "54Wh 3-cell",
+     "metrics": {
+      "healthPercent": 97,
+      "cycleCount": 81,
+      "designWh": 54,
+      "fullChargeWh": 49,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Dell Touchpad (Precision)",
+     "partNumber": "TP-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "BOE 14\" FHD Panel",
+     "partNumber": "LCD-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -59,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Dell Integrated Webcam",
+     "partNumber": "CAM-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "Latitude 5440",
+   "deviceId": "cmx3iwgaf00sw3vvfhcig66mi",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "KIOXIA KXG80ZNV512G",
+     "partNumber": "SSD-NVMeM22230",
+     "spec": "NVMe M.2 2230",
+     "metrics": {
+      "healthPercent": 94,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR5 SODIMM 4800",
+     "partNumber": "RAM-DDR5SODIMM4800",
+     "spec": "DDR5 SODIMM 4800",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-5440",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2254,
+      "cpuTempC": 50,
+      "gpuTempC": 46,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell Backlit Keyboard (PS/2)",
+     "partNumber": "KB-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (16) I219-V",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Dell GRT01 Primary Battery",
+     "partNumber": "BAT-DL-GRT01",
+     "spec": "54Wh 3-cell",
+     "metrics": {
+      "healthPercent": 90,
+      "cycleCount": 54,
+      "designWh": 54,
+      "fullChargeWh": 49,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Dell Touchpad (Precision)",
+     "partNumber": "TP-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "BOE 14\" FHD Panel",
+     "partNumber": "LCD-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -48,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Dell Integrated Webcam",
+     "partNumber": "CAM-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "Latitude 5440",
+   "deviceId": "device-ÿ-ünïcode",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "KIOXIA KXG80ZNV512G",
+     "partNumber": "SSD-NVMeM22230",
+     "spec": "NVMe M.2 2230",
+     "metrics": {
+      "healthPercent": 96,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR5 SODIMM 4800",
+     "partNumber": "RAM-DDR5SODIMM4800",
+     "spec": "DDR5 SODIMM 4800",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-5440",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2100,
+      "cpuTempC": 52,
+      "gpuTempC": 42,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell Backlit Keyboard (PS/2)",
+     "partNumber": "KB-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (16) I219-V",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Dell GRT01 Primary Battery",
+     "partNumber": "BAT-DL-GRT01",
+     "spec": "54Wh 3-cell",
+     "metrics": {
+      "healthPercent": 94,
+      "cycleCount": 240,
+      "designWh": 54,
+      "fullChargeWh": 49,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Dell Touchpad (Precision)",
+     "partNumber": "TP-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "BOE 14\" FHD Panel",
+     "partNumber": "LCD-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -50,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Dell Integrated Webcam",
+     "partNumber": "CAM-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "Latitude 5440",
+   "deviceId": "",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "KIOXIA KXG80ZNV512G",
+     "partNumber": "SSD-NVMeM22230",
+     "spec": "NVMe M.2 2230",
+     "metrics": {
+      "healthPercent": 97,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR5 SODIMM 4800",
+     "partNumber": "RAM-DDR5SODIMM4800",
+     "spec": "DDR5 SODIMM 4800",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-5440",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2361,
+      "cpuTempC": 45,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell Backlit Keyboard (PS/2)",
+     "partNumber": "KB-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (16) I219-V",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Dell GRT01 Primary Battery",
+     "partNumber": "BAT-DL-GRT01",
+     "spec": "54Wh 3-cell",
+     "metrics": {
+      "healthPercent": 95,
+      "cycleCount": 121,
+      "designWh": 54,
+      "fullChargeWh": 49,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Dell Touchpad (Precision)",
+     "partNumber": "TP-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "BOE 14\" FHD Panel",
+     "partNumber": "LCD-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -55,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Dell Integrated Webcam",
+     "partNumber": "CAM-Latitude5440",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "ThinkPad T14",
+   "deviceId": "probe",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SK hynix BC901 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 93,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-LN-T14",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2201,
+      "cpuTempC": 49,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "ThinkPad Keyboard with TrackPoint",
+     "partNumber": "KB-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek PCIe GbE Family Controller",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "AMD USB 3.10 eXtensible Host Controller",
+     "partNumber": "USB-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Lenovo L18M3PD1 Primary Battery",
+     "partNumber": "BAT-LN-L18M3PD1",
+     "spec": "50Wh 3-cell",
+     "metrics": {
+      "healthPercent": 97,
+      "cycleCount": 81,
+      "designWh": 50,
+      "fullChargeWh": 45,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "ThinkPad UltraNav Pointing Device",
+     "partNumber": "TP-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "Innolux 14\" WUXGA Panel",
+     "partNumber": "LCD-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "MediaTek Wi-Fi 6E MT7922",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -59,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Lenovo Integrated RGB Camera",
+     "partNumber": "CAM-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "ThinkPad T14",
+   "deviceId": "cmx3iwgaf00sw3vvfhcig66mi",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SK hynix BC901 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 94,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-LN-T14",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2254,
+      "cpuTempC": 50,
+      "gpuTempC": 46,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "ThinkPad Keyboard with TrackPoint",
+     "partNumber": "KB-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek PCIe GbE Family Controller",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "AMD USB 3.10 eXtensible Host Controller",
+     "partNumber": "USB-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Lenovo L18M3PD1 Primary Battery",
+     "partNumber": "BAT-LN-L18M3PD1",
+     "spec": "50Wh 3-cell",
+     "metrics": {
+      "healthPercent": 90,
+      "cycleCount": 54,
+      "designWh": 50,
+      "fullChargeWh": 45,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "ThinkPad UltraNav Pointing Device",
+     "partNumber": "TP-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "Innolux 14\" WUXGA Panel",
+     "partNumber": "LCD-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "MediaTek Wi-Fi 6E MT7922",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -48,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Lenovo Integrated RGB Camera",
+     "partNumber": "CAM-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "ThinkPad T14",
+   "deviceId": "device-ÿ-ünïcode",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SK hynix BC901 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 96,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-LN-T14",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2100,
+      "cpuTempC": 52,
+      "gpuTempC": 42,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "ThinkPad Keyboard with TrackPoint",
+     "partNumber": "KB-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek PCIe GbE Family Controller",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "AMD USB 3.10 eXtensible Host Controller",
+     "partNumber": "USB-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Lenovo L18M3PD1 Primary Battery",
+     "partNumber": "BAT-LN-L18M3PD1",
+     "spec": "50Wh 3-cell",
+     "metrics": {
+      "healthPercent": 94,
+      "cycleCount": 240,
+      "designWh": 50,
+      "fullChargeWh": 45,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "ThinkPad UltraNav Pointing Device",
+     "partNumber": "TP-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "Innolux 14\" WUXGA Panel",
+     "partNumber": "LCD-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "MediaTek Wi-Fi 6E MT7922",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -50,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Lenovo Integrated RGB Camera",
+     "partNumber": "CAM-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "ThinkPad T14",
+   "deviceId": "",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SK hynix BC901 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 97,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-LN-T14",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2361,
+      "cpuTempC": 45,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "ThinkPad Keyboard with TrackPoint",
+     "partNumber": "KB-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek PCIe GbE Family Controller",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "AMD USB 3.10 eXtensible Host Controller",
+     "partNumber": "USB-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Lenovo L18M3PD1 Primary Battery",
+     "partNumber": "BAT-LN-L18M3PD1",
+     "spec": "50Wh 3-cell",
+     "metrics": {
+      "healthPercent": 95,
+      "cycleCount": 121,
+      "designWh": 50,
+      "fullChargeWh": 45,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "ThinkPad UltraNav Pointing Device",
+     "partNumber": "TP-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "Innolux 14\" WUXGA Panel",
+     "partNumber": "LCD-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "MediaTek Wi-Fi 6E MT7922",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -55,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Lenovo Integrated RGB Camera",
+     "partNumber": "CAM-ThinkPadT14",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "ProBook 450 G9",
+   "deviceId": "probe",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "WD PC SN740 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 93,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-450G9",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2201,
+      "cpuTempC": 49,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP Standard Keyboard (PS/2)",
+     "partNumber": "KB-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek RTL8168 Gigabit Ethernet",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "HP HK04XL Primary Battery",
+     "partNumber": "BAT-HP-HK04XL",
+     "spec": "45Wh 3-cell",
+     "metrics": {
+      "healthPercent": 97,
+      "cycleCount": 81,
+      "designWh": 45,
+      "fullChargeWh": 41,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Synaptics SMBus TouchPad",
+     "partNumber": "TP-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "LG Display 15.6\" FHD Panel",
+     "partNumber": "LCD-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -59,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "HP Wide Vision HD Camera",
+     "partNumber": "CAM-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "45W HP barrel AC adapter",
+     "partNumber": "CHG-HPBARREL-45W",
+     "spec": "45W HP barrel",
+     "metrics": {
+      "outputWatts": 45,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "ProBook 450 G9",
+   "deviceId": "cmx3iwgaf00sw3vvfhcig66mi",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "WD PC SN740 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 94,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-450G9",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2254,
+      "cpuTempC": 50,
+      "gpuTempC": 46,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP Standard Keyboard (PS/2)",
+     "partNumber": "KB-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek RTL8168 Gigabit Ethernet",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "HP HK04XL Primary Battery",
+     "partNumber": "BAT-HP-HK04XL",
+     "spec": "45Wh 3-cell",
+     "metrics": {
+      "healthPercent": 90,
+      "cycleCount": 54,
+      "designWh": 45,
+      "fullChargeWh": 41,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Synaptics SMBus TouchPad",
+     "partNumber": "TP-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "LG Display 15.6\" FHD Panel",
+     "partNumber": "LCD-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -48,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "HP Wide Vision HD Camera",
+     "partNumber": "CAM-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "45W HP barrel AC adapter",
+     "partNumber": "CHG-HPBARREL-45W",
+     "spec": "45W HP barrel",
+     "metrics": {
+      "outputWatts": 45,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "ProBook 450 G9",
+   "deviceId": "device-ÿ-ünïcode",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "WD PC SN740 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 96,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-450G9",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2100,
+      "cpuTempC": 52,
+      "gpuTempC": 42,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP Standard Keyboard (PS/2)",
+     "partNumber": "KB-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek RTL8168 Gigabit Ethernet",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "HP HK04XL Primary Battery",
+     "partNumber": "BAT-HP-HK04XL",
+     "spec": "45Wh 3-cell",
+     "metrics": {
+      "healthPercent": 94,
+      "cycleCount": 240,
+      "designWh": 45,
+      "fullChargeWh": 41,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Synaptics SMBus TouchPad",
+     "partNumber": "TP-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "LG Display 15.6\" FHD Panel",
+     "partNumber": "LCD-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -50,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "HP Wide Vision HD Camera",
+     "partNumber": "CAM-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "45W HP barrel AC adapter",
+     "partNumber": "CHG-HPBARREL-45W",
+     "spec": "45W HP barrel",
+     "metrics": {
+      "outputWatts": 45,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "ProBook 450 G9",
+   "deviceId": "",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "WD PC SN740 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 97,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-450G9",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2361,
+      "cpuTempC": 45,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP Standard Keyboard (PS/2)",
+     "partNumber": "KB-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek RTL8168 Gigabit Ethernet",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "HP HK04XL Primary Battery",
+     "partNumber": "BAT-HP-HK04XL",
+     "spec": "45Wh 3-cell",
+     "metrics": {
+      "healthPercent": 95,
+      "cycleCount": 121,
+      "designWh": 45,
+      "fullChargeWh": 41,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Synaptics SMBus TouchPad",
+     "partNumber": "TP-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "LG Display 15.6\" FHD Panel",
+     "partNumber": "LCD-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -55,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "HP Wide Vision HD Camera",
+     "partNumber": "CAM-ProBook450G9",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "45W HP barrel AC adapter",
+     "partNumber": "CHG-HPBARREL-45W",
+     "spec": "45W HP barrel",
+     "metrics": {
+      "outputWatts": 45,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "Latitude 7420",
+   "deviceId": "probe",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "Micron 2450 512GB",
+     "partNumber": "SSD-NVMeM22230",
+     "spec": "NVMe M.2 2230",
+     "metrics": {
+      "healthPercent": 93,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB LPDDR4x (soldered)",
+     "partNumber": "RAM-LPDDR4xsoldered",
+     "spec": "LPDDR4x (soldered)",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-7420",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2201,
+      "cpuTempC": 49,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell Backlit Keyboard (PS/2)",
+     "partNumber": "KB-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (13) I219-LM",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Dell 1FXDH Primary Battery",
+     "partNumber": "BAT-DL-1FXDH",
+     "spec": "63Wh 4-cell",
+     "metrics": {
+      "healthPercent": 97,
+      "cycleCount": 81,
+      "designWh": 63,
+      "fullChargeWh": 57,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Dell Touchpad (Precision)",
+     "partNumber": "TP-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "Sharp 14\" FHD Panel",
+     "partNumber": "LCD-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -59,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Dell Integrated Webcam",
+     "partNumber": "CAM-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "Latitude 7420",
+   "deviceId": "cmx3iwgaf00sw3vvfhcig66mi",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "Micron 2450 512GB",
+     "partNumber": "SSD-NVMeM22230",
+     "spec": "NVMe M.2 2230",
+     "metrics": {
+      "healthPercent": 94,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB LPDDR4x (soldered)",
+     "partNumber": "RAM-LPDDR4xsoldered",
+     "spec": "LPDDR4x (soldered)",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-7420",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2254,
+      "cpuTempC": 50,
+      "gpuTempC": 46,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell Backlit Keyboard (PS/2)",
+     "partNumber": "KB-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (13) I219-LM",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Dell 1FXDH Primary Battery",
+     "partNumber": "BAT-DL-1FXDH",
+     "spec": "63Wh 4-cell",
+     "metrics": {
+      "healthPercent": 90,
+      "cycleCount": 54,
+      "designWh": 63,
+      "fullChargeWh": 57,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Dell Touchpad (Precision)",
+     "partNumber": "TP-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "Sharp 14\" FHD Panel",
+     "partNumber": "LCD-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -48,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Dell Integrated Webcam",
+     "partNumber": "CAM-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "Latitude 7420",
+   "deviceId": "device-ÿ-ünïcode",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "Micron 2450 512GB",
+     "partNumber": "SSD-NVMeM22230",
+     "spec": "NVMe M.2 2230",
+     "metrics": {
+      "healthPercent": 96,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB LPDDR4x (soldered)",
+     "partNumber": "RAM-LPDDR4xsoldered",
+     "spec": "LPDDR4x (soldered)",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-7420",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2100,
+      "cpuTempC": 52,
+      "gpuTempC": 42,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell Backlit Keyboard (PS/2)",
+     "partNumber": "KB-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (13) I219-LM",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Dell 1FXDH Primary Battery",
+     "partNumber": "BAT-DL-1FXDH",
+     "spec": "63Wh 4-cell",
+     "metrics": {
+      "healthPercent": 94,
+      "cycleCount": 240,
+      "designWh": 63,
+      "fullChargeWh": 57,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Dell Touchpad (Precision)",
+     "partNumber": "TP-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "Sharp 14\" FHD Panel",
+     "partNumber": "LCD-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -50,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Dell Integrated Webcam",
+     "partNumber": "CAM-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "Latitude 7420",
+   "deviceId": "",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "Micron 2450 512GB",
+     "partNumber": "SSD-NVMeM22230",
+     "spec": "NVMe M.2 2230",
+     "metrics": {
+      "healthPercent": 97,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB LPDDR4x (soldered)",
+     "partNumber": "RAM-LPDDR4xsoldered",
+     "spec": "LPDDR4x (soldered)",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-7420",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2361,
+      "cpuTempC": 45,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell Backlit Keyboard (PS/2)",
+     "partNumber": "KB-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (13) I219-LM",
+     "partNumber": "NIC-LAPTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "BATTERY",
+     "name": "Dell 1FXDH Primary Battery",
+     "partNumber": "BAT-DL-1FXDH",
+     "spec": "63Wh 4-cell",
+     "metrics": {
+      "healthPercent": 95,
+      "cycleCount": 121,
+      "designWh": 63,
+      "fullChargeWh": 57,
+      "charging": true
+     }
+    },
+    {
+     "kind": "TOUCHPAD",
+     "name": "Dell Touchpad (Precision)",
+     "partNumber": "TP-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "responding": true
+     }
+    },
+    {
+     "kind": "DISPLAY",
+     "name": "Sharp 14\" FHD Panel",
+     "partNumber": "LCD-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "deadPixels": 0,
+      "backlightOk": true
+     }
+    },
+    {
+     "kind": "WIFI",
+     "name": "Intel(R) Wi-Fi 6 AX201 160MHz",
+     "partNumber": "WLAN-M2-CNVIO",
+     "spec": "M.2 2230",
+     "metrics": {
+      "signalDbm": -55,
+      "radioOk": true
+     }
+    },
+    {
+     "kind": "WEBCAM",
+     "name": "Dell Integrated Webcam",
+     "partNumber": "CAM-Latitude7420",
+     "spec": "OEM",
+     "metrics": {
+      "capturing": true
+     }
+    },
+    {
+     "kind": "CHARGER",
+     "name": "65W USB-C AC adapter",
+     "partNumber": "CHG-USBC-65W",
+     "spec": "65W USB-C",
+     "metrics": {
+      "outputWatts": 65,
+      "acConnected": true
+     }
+    },
+    {
+     "kind": "DOCK",
+     "name": "HP Thunderbolt Dock G4",
+     "partNumber": "DOCK-TB-G4",
+     "spec": "Thunderbolt 4",
+     "metrics": {
+      "connected": true,
+      "displaysDetected": 2,
+      "usbOk": true
+     }
+    }
+   ]
+  },
+  {
+   "model": "OptiPlex 5000",
+   "deviceId": "probe",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "Samsung PM9B1 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 93,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 DIMM 3200",
+     "partNumber": "RAM-DDR4DIMM3200",
+     "spec": "DDR4 DIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-5000SFF",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2201,
+      "cpuTempC": 49,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell KB216 USB Keyboard",
+     "partNumber": "KB-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (17) I219-LM",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "260W SFF power supply",
+     "partNumber": "PSU-DL-260W",
+     "spec": "260W SFF",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "Dell UltraSharp U2422H",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "OptiPlex 5000",
+   "deviceId": "cmx3iwgaf00sw3vvfhcig66mi",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "Samsung PM9B1 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 94,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 DIMM 3200",
+     "partNumber": "RAM-DDR4DIMM3200",
+     "spec": "DDR4 DIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-5000SFF",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2254,
+      "cpuTempC": 50,
+      "gpuTempC": 46,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell KB216 USB Keyboard",
+     "partNumber": "KB-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (17) I219-LM",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "260W SFF power supply",
+     "partNumber": "PSU-DL-260W",
+     "spec": "260W SFF",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "Dell UltraSharp U2422H",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "OptiPlex 5000",
+   "deviceId": "device-ÿ-ünïcode",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "Samsung PM9B1 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 96,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 DIMM 3200",
+     "partNumber": "RAM-DDR4DIMM3200",
+     "spec": "DDR4 DIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-5000SFF",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2100,
+      "cpuTempC": 52,
+      "gpuTempC": 42,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell KB216 USB Keyboard",
+     "partNumber": "KB-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (17) I219-LM",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "260W SFF power supply",
+     "partNumber": "PSU-DL-260W",
+     "spec": "260W SFF",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "Dell UltraSharp U2422H",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "OptiPlex 5000",
+   "deviceId": "",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "Samsung PM9B1 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 97,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 DIMM 3200",
+     "partNumber": "RAM-DDR4DIMM3200",
+     "spec": "DDR4 DIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-DL-5000SFF",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2361,
+      "cpuTempC": 45,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Dell KB216 USB Keyboard",
+     "partNumber": "KB-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (17) I219-LM",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-OptiPlex5000",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "260W SFF power supply",
+     "partNumber": "PSU-DL-260W",
+     "spec": "260W SFF",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "Dell UltraSharp U2422H",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "Elite Mini 800 G9",
+   "deviceId": "probe",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "WD PC SN810 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 93,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR5 SODIMM 4800",
+     "partNumber": "RAM-DDR5SODIMM4800",
+     "spec": "DDR5 SODIMM 4800",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-800MINI",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2201,
+      "cpuTempC": 49,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP 320K USB Keyboard",
+     "partNumber": "KB-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (17) I219-LM",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "90W external power supply",
+     "partNumber": "PSU-HP-90W",
+     "spec": "90W external",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "HP P24h G5",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "Elite Mini 800 G9",
+   "deviceId": "cmx3iwgaf00sw3vvfhcig66mi",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "WD PC SN810 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 94,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR5 SODIMM 4800",
+     "partNumber": "RAM-DDR5SODIMM4800",
+     "spec": "DDR5 SODIMM 4800",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-800MINI",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2254,
+      "cpuTempC": 50,
+      "gpuTempC": 46,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP 320K USB Keyboard",
+     "partNumber": "KB-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (17) I219-LM",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "90W external power supply",
+     "partNumber": "PSU-HP-90W",
+     "spec": "90W external",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "HP P24h G5",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "Elite Mini 800 G9",
+   "deviceId": "device-ÿ-ünïcode",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "WD PC SN810 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 96,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR5 SODIMM 4800",
+     "partNumber": "RAM-DDR5SODIMM4800",
+     "spec": "DDR5 SODIMM 4800",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-800MINI",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2100,
+      "cpuTempC": 52,
+      "gpuTempC": 42,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP 320K USB Keyboard",
+     "partNumber": "KB-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (17) I219-LM",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "90W external power supply",
+     "partNumber": "PSU-HP-90W",
+     "spec": "90W external",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "HP P24h G5",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "Elite Mini 800 G9",
+   "deviceId": "",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "WD PC SN810 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 97,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR5 SODIMM 4800",
+     "partNumber": "RAM-DDR5SODIMM4800",
+     "spec": "DDR5 SODIMM 4800",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-HP-800MINI",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2361,
+      "cpuTempC": 45,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "HP 320K USB Keyboard",
+     "partNumber": "KB-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Intel(R) Ethernet Connection (17) I219-LM",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-EliteMini800G9",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "90W external power supply",
+     "partNumber": "PSU-HP-90W",
+     "spec": "90W external",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "HP P24h G5",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "ThinkCentre M70q",
+   "deviceId": "probe",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SK hynix PC801 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 93,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-LN-M70Q",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2201,
+      "cpuTempC": 49,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Lenovo Calliope USB Keyboard",
+     "partNumber": "KB-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek PCIe GbE Family Controller",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "65W external power supply",
+     "partNumber": "PSU-LN-65W",
+     "spec": "65W external",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "Samsung ViewFinity S6",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "ThinkCentre M70q",
+   "deviceId": "cmx3iwgaf00sw3vvfhcig66mi",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SK hynix PC801 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 94,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-LN-M70Q",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2254,
+      "cpuTempC": 50,
+      "gpuTempC": 46,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Lenovo Calliope USB Keyboard",
+     "partNumber": "KB-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek PCIe GbE Family Controller",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "65W external power supply",
+     "partNumber": "PSU-LN-65W",
+     "spec": "65W external",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "Samsung ViewFinity S6",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "ThinkCentre M70q",
+   "deviceId": "device-ÿ-ünïcode",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SK hynix PC801 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 96,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-LN-M70Q",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2100,
+      "cpuTempC": 52,
+      "gpuTempC": 42,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Lenovo Calliope USB Keyboard",
+     "partNumber": "KB-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek PCIe GbE Family Controller",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "65W external power supply",
+     "partNumber": "PSU-LN-65W",
+     "spec": "65W external",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "Samsung ViewFinity S6",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  },
+  {
+   "model": "ThinkCentre M70q",
+   "deviceId": "",
+   "components": [
+    {
+     "kind": "SSD",
+     "name": "SK hynix PC801 512GB",
+     "partNumber": "SSD-NVMeM22280",
+     "spec": "NVMe M.2 2280",
+     "metrics": {
+      "healthPercent": 97,
+      "reallocatedSectors": 0,
+      "mediaErrors": 0,
+      "capacityGB": 512
+     }
+    },
+    {
+     "kind": "RAM",
+     "name": "16 GB DDR4 SODIMM 3200",
+     "partNumber": "RAM-DDR4SODIMM3200",
+     "spec": "DDR4 SODIMM 3200",
+     "metrics": {
+      "capacityGB": 16,
+      "detectedGB": 16,
+      "memtestErrors": 0
+     }
+    },
+    {
+     "kind": "FAN",
+     "name": "System fan",
+     "partNumber": "FAN-LN-M70Q",
+     "spec": "OEM",
+     "metrics": {
+      "rpm": 2361,
+      "cpuTempC": 45,
+      "gpuTempC": 43,
+      "dustBuildup": false
+     }
+    },
+    {
+     "kind": "KEYBOARD",
+     "name": "Lenovo Calliope USB Keyboard",
+     "partNumber": "KB-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "stuckKeys": 0,
+      "deadKeys": 0
+     }
+    },
+    {
+     "kind": "ETHERNET",
+     "name": "Realtek PCIe GbE Family Controller",
+     "partNumber": "NIC-DESKTOP",
+     "spec": "1GbE",
+     "metrics": {
+      "linkSpeedMbps": 1000,
+      "linkErrors": 0
+     }
+    },
+    {
+     "kind": "AUDIO",
+     "name": "Realtek(R) Audio",
+     "partNumber": "AUD-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "outputDetected": true
+     }
+    },
+    {
+     "kind": "USB_PORT",
+     "name": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "partNumber": "USB-ThinkCentreM70q",
+     "spec": "OEM",
+     "metrics": {
+      "portsTotal": 4,
+      "portsWorking": 4
+     }
+    },
+    {
+     "kind": "PSU",
+     "name": "65W external power supply",
+     "partNumber": "PSU-LN-65W",
+     "spec": "65W external",
+     "metrics": {
+      "railVoltageOk": true,
+      "unexpectedShutdowns": 0
+     }
+    },
+    {
+     "kind": "MONITOR",
+     "name": "Samsung ViewFinity S6",
+     "partNumber": "MON-24-QHD",
+     "spec": "24\" DisplayPort",
+     "metrics": {
+      "signalDetected": true,
+      "deadPixels": 0
+     }
+    }
+   ]
+  }
+ ],
+ "pnp": [
+  {
+   "model": "EliteBook 840 G8",
+   "rows": [
+    {
+     "deviceClass": "DiskDrive",
+     "friendlyName": "SAMSUNG MZVL2512HCJQ-000H1",
+     "provider": "Microsoft",
+     "manufacturer": "HP",
+     "hardwareId": "SCSI\\DISK&VEN_NVME&PROD_ELITEBOOK840G8",
+     "instanceId": "SCSI\\DISK&VEN_NVME&PROD_ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Storage",
+     "friendlyName": "Standard NVM Express Controller",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "PCI\\VEN_8086&DEV_A77F&ELITEBOOK840G8",
+     "instanceId": "PCI\\VEN_8086&DEV_A77F&ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "20.1.0.1012",
+     "date": "2026-02-11"
+    },
+    {
+     "deviceClass": "Keyboard",
+     "friendlyName": "HP Premium Keyboard (PS/2)",
+     "provider": "Microsoft",
+     "manufacturer": "HP",
+     "hardwareId": "ACPI\\VEN_HP&DEV_0301",
+     "instanceId": "ACPI\\VEN_HP&DEV_0301\\ELITEBOOK840G8&0",
+     "version": "10.0.22621.2",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "USB",
+     "friendlyName": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A0ED&ELITEBOOK840G8",
+     "instanceId": "PCI\\VEN_8086&DEV_A0ED&ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "10.0.22621.3",
+     "date": "2026-01-22"
+    },
+    {
+     "deviceClass": "HID",
+     "friendlyName": "USB Input Device",
+     "provider": "Microsoft",
+     "manufacturer": "(Standard system devices)",
+     "hardwareId": "USB\\VID_046D&PID_C52B&ELITEBOOK840G8",
+     "instanceId": "USB\\VID_046D&PID_C52B&ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Intel(R) 500 Series Chipset",
+     "provider": "INTEL",
+     "manufacturer": "INTEL",
+     "hardwareId": "PCI\\VEN_8086&DEV_7A04&ELITEBOOK840G8",
+     "instanceId": "PCI\\VEN_8086&DEV_7A04&ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "10.1.19.8",
+     "date": "2026-03-01"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Trusted Platform Module 2.0",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\MSFT0101&ELITEBOOK840G8",
+     "instanceId": "ACPI\\MSFT0101&ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Monitor",
+     "friendlyName": "AU Optronics 14\" FHD Panel",
+     "provider": "Microsoft",
+     "manufacturer": "HP",
+     "hardwareId": "DISPLAY\\ELITEBOOK840G8",
+     "instanceId": "DISPLAY\\ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Mouse",
+     "friendlyName": "Synaptics SMBus TouchPad",
+     "provider": "Synaptics",
+     "manufacturer": "HP",
+     "hardwareId": "ACPI\\SYNA3602&ELITEBOOK840G8",
+     "instanceId": "ACPI\\SYNA3602&ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "19.5.35.6",
+     "date": "2026-02-20"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft ACPI-Compliant Control Method Battery",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\PNP0C0A&ELITEBOOK840G8",
+     "instanceId": "ACPI\\PNP0C0A&ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft AC Adapter",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\ACPI0003&ELITEBOOK840G8",
+     "instanceId": "ACPI\\ACPI0003&ELITEBOOK840G8\\ELITEBOOK840G8&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    }
+   ]
+  },
+  {
+   "model": "Latitude 5440",
+   "rows": [
+    {
+     "deviceClass": "DiskDrive",
+     "friendlyName": "KIOXIA KXG80ZNV512G",
+     "provider": "Microsoft",
+     "manufacturer": "Dell",
+     "hardwareId": "SCSI\\DISK&VEN_NVME&PROD_LATITUDE5440",
+     "instanceId": "SCSI\\DISK&VEN_NVME&PROD_LATITUDE5440\\LATITUDE5440&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Storage",
+     "friendlyName": "Intel(R) RST VMD Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A77F&LATITUDE5440",
+     "instanceId": "PCI\\VEN_8086&DEV_A77F&LATITUDE5440\\LATITUDE5440&0",
+     "version": "20.1.0.1012",
+     "date": "2026-02-11"
+    },
+    {
+     "deviceClass": "Keyboard",
+     "friendlyName": "Dell Backlit Keyboard (PS/2)",
+     "provider": "Microsoft",
+     "manufacturer": "Dell",
+     "hardwareId": "ACPI\\VEN_DEL&DEV_0301",
+     "instanceId": "ACPI\\VEN_DEL&DEV_0301\\LATITUDE5440&0",
+     "version": "10.0.22621.2",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "USB",
+     "friendlyName": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A0ED&LATITUDE5440",
+     "instanceId": "PCI\\VEN_8086&DEV_A0ED&LATITUDE5440\\LATITUDE5440&0",
+     "version": "10.0.22621.3",
+     "date": "2026-01-22"
+    },
+    {
+     "deviceClass": "HID",
+     "friendlyName": "USB Input Device",
+     "provider": "Microsoft",
+     "manufacturer": "(Standard system devices)",
+     "hardwareId": "USB\\VID_046D&PID_C52B&LATITUDE5440",
+     "instanceId": "USB\\VID_046D&PID_C52B&LATITUDE5440\\LATITUDE5440&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Intel(R) 700 Series Chipset",
+     "provider": "INTEL",
+     "manufacturer": "INTEL",
+     "hardwareId": "PCI\\VEN_8086&DEV_7A04&LATITUDE5440",
+     "instanceId": "PCI\\VEN_8086&DEV_7A04&LATITUDE5440\\LATITUDE5440&0",
+     "version": "10.1.19.8",
+     "date": "2026-03-01"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Trusted Platform Module 2.0",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\MSFT0101&LATITUDE5440",
+     "instanceId": "ACPI\\MSFT0101&LATITUDE5440\\LATITUDE5440&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Monitor",
+     "friendlyName": "BOE 14\" FHD Panel",
+     "provider": "Microsoft",
+     "manufacturer": "Dell",
+     "hardwareId": "DISPLAY\\LATITUDE5440",
+     "instanceId": "DISPLAY\\LATITUDE5440\\LATITUDE5440&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Mouse",
+     "friendlyName": "Dell Touchpad (Precision)",
+     "provider": "Dell",
+     "manufacturer": "Dell",
+     "hardwareId": "ACPI\\SYNA3602&LATITUDE5440",
+     "instanceId": "ACPI\\SYNA3602&LATITUDE5440\\LATITUDE5440&0",
+     "version": "19.5.35.6",
+     "date": "2026-02-20"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft ACPI-Compliant Control Method Battery",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\PNP0C0A&LATITUDE5440",
+     "instanceId": "ACPI\\PNP0C0A&LATITUDE5440\\LATITUDE5440&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft AC Adapter",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\ACPI0003&LATITUDE5440",
+     "instanceId": "ACPI\\ACPI0003&LATITUDE5440\\LATITUDE5440&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    }
+   ]
+  },
+  {
+   "model": "ThinkPad T14",
+   "rows": [
+    {
+     "deviceClass": "DiskDrive",
+     "friendlyName": "SK hynix BC901 512GB",
+     "provider": "Microsoft",
+     "manufacturer": "Lenovo",
+     "hardwareId": "SCSI\\DISK&VEN_NVME&PROD_THINKPADT14",
+     "instanceId": "SCSI\\DISK&VEN_NVME&PROD_THINKPADT14\\THINKPADT14&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Storage",
+     "friendlyName": "Standard NVM Express Controller",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "PCI\\VEN_8086&DEV_A77F&THINKPADT14",
+     "instanceId": "PCI\\VEN_8086&DEV_A77F&THINKPADT14\\THINKPADT14&0",
+     "version": "20.1.0.1012",
+     "date": "2026-02-11"
+    },
+    {
+     "deviceClass": "Keyboard",
+     "friendlyName": "ThinkPad Keyboard with TrackPoint",
+     "provider": "Microsoft",
+     "manufacturer": "Lenovo",
+     "hardwareId": "ACPI\\VEN_LEN&DEV_0301",
+     "instanceId": "ACPI\\VEN_LEN&DEV_0301\\THINKPADT14&0",
+     "version": "10.0.22621.2",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "USB",
+     "friendlyName": "AMD USB 3.10 eXtensible Host Controller",
+     "provider": "Advanced Micro Devices, Inc.",
+     "manufacturer": "Advanced Micro Devices, Inc.",
+     "hardwareId": "PCI\\VEN_8086&DEV_A0ED&THINKPADT14",
+     "instanceId": "PCI\\VEN_8086&DEV_A0ED&THINKPADT14\\THINKPADT14&0",
+     "version": "10.0.22621.3",
+     "date": "2026-01-22"
+    },
+    {
+     "deviceClass": "HID",
+     "friendlyName": "USB Input Device",
+     "provider": "Microsoft",
+     "manufacturer": "(Standard system devices)",
+     "hardwareId": "USB\\VID_046D&PID_C52B&THINKPADT14",
+     "instanceId": "USB\\VID_046D&PID_C52B&THINKPADT14\\THINKPADT14&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "AMD Ryzen Chipset",
+     "provider": "Advanced Micro Devices, Inc.",
+     "manufacturer": "Advanced Micro Devices, Inc.",
+     "hardwareId": "PCI\\VEN_8086&DEV_7A04&THINKPADT14",
+     "instanceId": "PCI\\VEN_8086&DEV_7A04&THINKPADT14\\THINKPADT14&0",
+     "version": "10.1.19.8",
+     "date": "2026-03-01"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Trusted Platform Module 2.0",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\MSFT0101&THINKPADT14",
+     "instanceId": "ACPI\\MSFT0101&THINKPADT14\\THINKPADT14&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Monitor",
+     "friendlyName": "Innolux 14\" WUXGA Panel",
+     "provider": "Microsoft",
+     "manufacturer": "Lenovo",
+     "hardwareId": "DISPLAY\\THINKPADT14",
+     "instanceId": "DISPLAY\\THINKPADT14\\THINKPADT14&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Mouse",
+     "friendlyName": "ThinkPad UltraNav Pointing Device",
+     "provider": "Lenovo",
+     "manufacturer": "Lenovo",
+     "hardwareId": "ACPI\\SYNA3602&THINKPADT14",
+     "instanceId": "ACPI\\SYNA3602&THINKPADT14\\THINKPADT14&0",
+     "version": "19.5.35.6",
+     "date": "2026-02-20"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft ACPI-Compliant Control Method Battery",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\PNP0C0A&THINKPADT14",
+     "instanceId": "ACPI\\PNP0C0A&THINKPADT14\\THINKPADT14&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft AC Adapter",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\ACPI0003&THINKPADT14",
+     "instanceId": "ACPI\\ACPI0003&THINKPADT14\\THINKPADT14&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    }
+   ]
+  },
+  {
+   "model": "ProBook 450 G9",
+   "rows": [
+    {
+     "deviceClass": "DiskDrive",
+     "friendlyName": "WD PC SN740 512GB",
+     "provider": "Microsoft",
+     "manufacturer": "HP",
+     "hardwareId": "SCSI\\DISK&VEN_NVME&PROD_PROBOOK450G9",
+     "instanceId": "SCSI\\DISK&VEN_NVME&PROD_PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Storage",
+     "friendlyName": "Standard NVM Express Controller",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "PCI\\VEN_8086&DEV_A77F&PROBOOK450G9",
+     "instanceId": "PCI\\VEN_8086&DEV_A77F&PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "20.1.0.1012",
+     "date": "2026-02-11"
+    },
+    {
+     "deviceClass": "Keyboard",
+     "friendlyName": "HP Standard Keyboard (PS/2)",
+     "provider": "Microsoft",
+     "manufacturer": "HP",
+     "hardwareId": "ACPI\\VEN_HP&DEV_0301",
+     "instanceId": "ACPI\\VEN_HP&DEV_0301\\PROBOOK450G9&0",
+     "version": "10.0.22621.2",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "USB",
+     "friendlyName": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A0ED&PROBOOK450G9",
+     "instanceId": "PCI\\VEN_8086&DEV_A0ED&PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "10.0.22621.3",
+     "date": "2026-01-22"
+    },
+    {
+     "deviceClass": "HID",
+     "friendlyName": "USB Input Device",
+     "provider": "Microsoft",
+     "manufacturer": "(Standard system devices)",
+     "hardwareId": "USB\\VID_046D&PID_C52B&PROBOOK450G9",
+     "instanceId": "USB\\VID_046D&PID_C52B&PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Intel(R) 600 Series Chipset",
+     "provider": "INTEL",
+     "manufacturer": "INTEL",
+     "hardwareId": "PCI\\VEN_8086&DEV_7A04&PROBOOK450G9",
+     "instanceId": "PCI\\VEN_8086&DEV_7A04&PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "10.1.19.8",
+     "date": "2026-03-01"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Trusted Platform Module 2.0",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\MSFT0101&PROBOOK450G9",
+     "instanceId": "ACPI\\MSFT0101&PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Monitor",
+     "friendlyName": "LG Display 15.6\" FHD Panel",
+     "provider": "Microsoft",
+     "manufacturer": "HP",
+     "hardwareId": "DISPLAY\\PROBOOK450G9",
+     "instanceId": "DISPLAY\\PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Mouse",
+     "friendlyName": "Synaptics SMBus TouchPad",
+     "provider": "Synaptics",
+     "manufacturer": "HP",
+     "hardwareId": "ACPI\\SYNA3602&PROBOOK450G9",
+     "instanceId": "ACPI\\SYNA3602&PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "19.5.35.6",
+     "date": "2026-02-20"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft ACPI-Compliant Control Method Battery",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\PNP0C0A&PROBOOK450G9",
+     "instanceId": "ACPI\\PNP0C0A&PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft AC Adapter",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\ACPI0003&PROBOOK450G9",
+     "instanceId": "ACPI\\ACPI0003&PROBOOK450G9\\PROBOOK450G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    }
+   ]
+  },
+  {
+   "model": "Latitude 7420",
+   "rows": [
+    {
+     "deviceClass": "DiskDrive",
+     "friendlyName": "Micron 2450 512GB",
+     "provider": "Microsoft",
+     "manufacturer": "Dell",
+     "hardwareId": "SCSI\\DISK&VEN_NVME&PROD_LATITUDE7420",
+     "instanceId": "SCSI\\DISK&VEN_NVME&PROD_LATITUDE7420\\LATITUDE7420&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Storage",
+     "friendlyName": "Intel(R) RST VMD Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A77F&LATITUDE7420",
+     "instanceId": "PCI\\VEN_8086&DEV_A77F&LATITUDE7420\\LATITUDE7420&0",
+     "version": "20.1.0.1012",
+     "date": "2026-02-11"
+    },
+    {
+     "deviceClass": "Keyboard",
+     "friendlyName": "Dell Backlit Keyboard (PS/2)",
+     "provider": "Microsoft",
+     "manufacturer": "Dell",
+     "hardwareId": "ACPI\\VEN_DEL&DEV_0301",
+     "instanceId": "ACPI\\VEN_DEL&DEV_0301\\LATITUDE7420&0",
+     "version": "10.0.22621.2",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "USB",
+     "friendlyName": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A0ED&LATITUDE7420",
+     "instanceId": "PCI\\VEN_8086&DEV_A0ED&LATITUDE7420\\LATITUDE7420&0",
+     "version": "10.0.22621.3",
+     "date": "2026-01-22"
+    },
+    {
+     "deviceClass": "HID",
+     "friendlyName": "USB Input Device",
+     "provider": "Microsoft",
+     "manufacturer": "(Standard system devices)",
+     "hardwareId": "USB\\VID_046D&PID_C52B&LATITUDE7420",
+     "instanceId": "USB\\VID_046D&PID_C52B&LATITUDE7420\\LATITUDE7420&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Intel(R) 500 Series Chipset",
+     "provider": "INTEL",
+     "manufacturer": "INTEL",
+     "hardwareId": "PCI\\VEN_8086&DEV_7A04&LATITUDE7420",
+     "instanceId": "PCI\\VEN_8086&DEV_7A04&LATITUDE7420\\LATITUDE7420&0",
+     "version": "10.1.19.8",
+     "date": "2026-03-01"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Trusted Platform Module 2.0",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\MSFT0101&LATITUDE7420",
+     "instanceId": "ACPI\\MSFT0101&LATITUDE7420\\LATITUDE7420&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Monitor",
+     "friendlyName": "Sharp 14\" FHD Panel",
+     "provider": "Microsoft",
+     "manufacturer": "Dell",
+     "hardwareId": "DISPLAY\\LATITUDE7420",
+     "instanceId": "DISPLAY\\LATITUDE7420\\LATITUDE7420&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Mouse",
+     "friendlyName": "Dell Touchpad (Precision)",
+     "provider": "Dell",
+     "manufacturer": "Dell",
+     "hardwareId": "ACPI\\SYNA3602&LATITUDE7420",
+     "instanceId": "ACPI\\SYNA3602&LATITUDE7420\\LATITUDE7420&0",
+     "version": "19.5.35.6",
+     "date": "2026-02-20"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft ACPI-Compliant Control Method Battery",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\PNP0C0A&LATITUDE7420",
+     "instanceId": "ACPI\\PNP0C0A&LATITUDE7420\\LATITUDE7420&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Battery",
+     "friendlyName": "Microsoft AC Adapter",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\ACPI0003&LATITUDE7420",
+     "instanceId": "ACPI\\ACPI0003&LATITUDE7420\\LATITUDE7420&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    }
+   ]
+  },
+  {
+   "model": "OptiPlex 5000",
+   "rows": [
+    {
+     "deviceClass": "DiskDrive",
+     "friendlyName": "Samsung PM9B1 512GB",
+     "provider": "Microsoft",
+     "manufacturer": "Dell",
+     "hardwareId": "SCSI\\DISK&VEN_NVME&PROD_OPTIPLEX5000",
+     "instanceId": "SCSI\\DISK&VEN_NVME&PROD_OPTIPLEX5000\\OPTIPLEX5000&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Storage",
+     "friendlyName": "Intel(R) RST VMD Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A77F&OPTIPLEX5000",
+     "instanceId": "PCI\\VEN_8086&DEV_A77F&OPTIPLEX5000\\OPTIPLEX5000&0",
+     "version": "20.1.0.1012",
+     "date": "2026-02-11"
+    },
+    {
+     "deviceClass": "Keyboard",
+     "friendlyName": "Dell KB216 USB Keyboard",
+     "provider": "Microsoft",
+     "manufacturer": "Dell",
+     "hardwareId": "HID\\VID_413C&PID_2113&OPTIPLEX5000",
+     "instanceId": "HID\\VID_413C&PID_2113&OPTIPLEX5000\\OPTIPLEX5000&0",
+     "version": "10.0.22621.2",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "USB",
+     "friendlyName": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A0ED&OPTIPLEX5000",
+     "instanceId": "PCI\\VEN_8086&DEV_A0ED&OPTIPLEX5000\\OPTIPLEX5000&0",
+     "version": "10.0.22621.3",
+     "date": "2026-01-22"
+    },
+    {
+     "deviceClass": "HID",
+     "friendlyName": "USB Input Device",
+     "provider": "Microsoft",
+     "manufacturer": "(Standard system devices)",
+     "hardwareId": "USB\\VID_046D&PID_C52B&OPTIPLEX5000",
+     "instanceId": "USB\\VID_046D&PID_C52B&OPTIPLEX5000\\OPTIPLEX5000&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Intel(R) Q670 Chipset",
+     "provider": "INTEL",
+     "manufacturer": "INTEL",
+     "hardwareId": "PCI\\VEN_8086&DEV_7A04&OPTIPLEX5000",
+     "instanceId": "PCI\\VEN_8086&DEV_7A04&OPTIPLEX5000\\OPTIPLEX5000&0",
+     "version": "10.1.19.8",
+     "date": "2026-03-01"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Trusted Platform Module 2.0",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\MSFT0101&OPTIPLEX5000",
+     "instanceId": "ACPI\\MSFT0101&OPTIPLEX5000\\OPTIPLEX5000&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Monitor",
+     "friendlyName": "Dell UltraSharp U2422H",
+     "provider": "Microsoft",
+     "manufacturer": "Dell",
+     "hardwareId": "DISPLAY\\OPTIPLEX5000",
+     "instanceId": "DISPLAY\\OPTIPLEX5000\\OPTIPLEX5000&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Mouse",
+     "friendlyName": "HID-compliant mouse",
+     "provider": "Microsoft",
+     "manufacturer": "Logitech",
+     "hardwareId": "HID\\VID_046D&PID_C077&OPTIPLEX5000",
+     "instanceId": "HID\\VID_046D&PID_C077&OPTIPLEX5000\\OPTIPLEX5000&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    }
+   ]
+  },
+  {
+   "model": "Elite Mini 800 G9",
+   "rows": [
+    {
+     "deviceClass": "DiskDrive",
+     "friendlyName": "WD PC SN810 512GB",
+     "provider": "Microsoft",
+     "manufacturer": "HP",
+     "hardwareId": "SCSI\\DISK&VEN_NVME&PROD_ELITEMINI800G9",
+     "instanceId": "SCSI\\DISK&VEN_NVME&PROD_ELITEMINI800G9\\ELITEMINI800G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Storage",
+     "friendlyName": "Standard NVM Express Controller",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "PCI\\VEN_8086&DEV_A77F&ELITEMINI800G9",
+     "instanceId": "PCI\\VEN_8086&DEV_A77F&ELITEMINI800G9\\ELITEMINI800G9&0",
+     "version": "20.1.0.1012",
+     "date": "2026-02-11"
+    },
+    {
+     "deviceClass": "Keyboard",
+     "friendlyName": "HP 320K USB Keyboard",
+     "provider": "Microsoft",
+     "manufacturer": "HP",
+     "hardwareId": "HID\\VID_413C&PID_2113&ELITEMINI800G9",
+     "instanceId": "HID\\VID_413C&PID_2113&ELITEMINI800G9\\ELITEMINI800G9&0",
+     "version": "10.0.22621.2",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "USB",
+     "friendlyName": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A0ED&ELITEMINI800G9",
+     "instanceId": "PCI\\VEN_8086&DEV_A0ED&ELITEMINI800G9\\ELITEMINI800G9&0",
+     "version": "10.0.22621.3",
+     "date": "2026-01-22"
+    },
+    {
+     "deviceClass": "HID",
+     "friendlyName": "USB Input Device",
+     "provider": "Microsoft",
+     "manufacturer": "(Standard system devices)",
+     "hardwareId": "USB\\VID_046D&PID_C52B&ELITEMINI800G9",
+     "instanceId": "USB\\VID_046D&PID_C52B&ELITEMINI800G9\\ELITEMINI800G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Intel(R) Q670 Chipset",
+     "provider": "INTEL",
+     "manufacturer": "INTEL",
+     "hardwareId": "PCI\\VEN_8086&DEV_7A04&ELITEMINI800G9",
+     "instanceId": "PCI\\VEN_8086&DEV_7A04&ELITEMINI800G9\\ELITEMINI800G9&0",
+     "version": "10.1.19.8",
+     "date": "2026-03-01"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Trusted Platform Module 2.0",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\MSFT0101&ELITEMINI800G9",
+     "instanceId": "ACPI\\MSFT0101&ELITEMINI800G9\\ELITEMINI800G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Monitor",
+     "friendlyName": "HP P24h G5",
+     "provider": "Microsoft",
+     "manufacturer": "HP",
+     "hardwareId": "DISPLAY\\ELITEMINI800G9",
+     "instanceId": "DISPLAY\\ELITEMINI800G9\\ELITEMINI800G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Mouse",
+     "friendlyName": "HID-compliant mouse",
+     "provider": "Microsoft",
+     "manufacturer": "Logitech",
+     "hardwareId": "HID\\VID_046D&PID_C077&ELITEMINI800G9",
+     "instanceId": "HID\\VID_046D&PID_C077&ELITEMINI800G9\\ELITEMINI800G9&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    }
+   ]
+  },
+  {
+   "model": "ThinkCentre M70q",
+   "rows": [
+    {
+     "deviceClass": "DiskDrive",
+     "friendlyName": "SK hynix PC801 512GB",
+     "provider": "Microsoft",
+     "manufacturer": "Lenovo",
+     "hardwareId": "SCSI\\DISK&VEN_NVME&PROD_THINKCENTREM70Q",
+     "instanceId": "SCSI\\DISK&VEN_NVME&PROD_THINKCENTREM70Q\\THINKCENTREM70Q&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Storage",
+     "friendlyName": "Standard NVM Express Controller",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "PCI\\VEN_8086&DEV_A77F&THINKCENTREM70Q",
+     "instanceId": "PCI\\VEN_8086&DEV_A77F&THINKCENTREM70Q\\THINKCENTREM70Q&0",
+     "version": "20.1.0.1012",
+     "date": "2026-02-11"
+    },
+    {
+     "deviceClass": "Keyboard",
+     "friendlyName": "Lenovo Calliope USB Keyboard",
+     "provider": "Microsoft",
+     "manufacturer": "Lenovo",
+     "hardwareId": "HID\\VID_413C&PID_2113&THINKCENTREM70Q",
+     "instanceId": "HID\\VID_413C&PID_2113&THINKCENTREM70Q\\THINKCENTREM70Q&0",
+     "version": "10.0.22621.2",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "USB",
+     "friendlyName": "Intel(R) USB 3.20 eXtensible Host Controller",
+     "provider": "Intel Corporation",
+     "manufacturer": "Intel Corporation",
+     "hardwareId": "PCI\\VEN_8086&DEV_A0ED&THINKCENTREM70Q",
+     "instanceId": "PCI\\VEN_8086&DEV_A0ED&THINKCENTREM70Q\\THINKCENTREM70Q&0",
+     "version": "10.0.22621.3",
+     "date": "2026-01-22"
+    },
+    {
+     "deviceClass": "HID",
+     "friendlyName": "USB Input Device",
+     "provider": "Microsoft",
+     "manufacturer": "(Standard system devices)",
+     "hardwareId": "USB\\VID_046D&PID_C52B&THINKCENTREM70Q",
+     "instanceId": "USB\\VID_046D&PID_C52B&THINKCENTREM70Q\\THINKCENTREM70Q&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Intel(R) B660 Chipset",
+     "provider": "INTEL",
+     "manufacturer": "INTEL",
+     "hardwareId": "PCI\\VEN_8086&DEV_7A04&THINKCENTREM70Q",
+     "instanceId": "PCI\\VEN_8086&DEV_7A04&THINKCENTREM70Q\\THINKCENTREM70Q&0",
+     "version": "10.1.19.8",
+     "date": "2026-03-01"
+    },
+    {
+     "deviceClass": "System",
+     "friendlyName": "Trusted Platform Module 2.0",
+     "provider": "Microsoft",
+     "manufacturer": "Microsoft",
+     "hardwareId": "ACPI\\MSFT0101&THINKCENTREM70Q",
+     "instanceId": "ACPI\\MSFT0101&THINKCENTREM70Q\\THINKCENTREM70Q&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Monitor",
+     "friendlyName": "Samsung ViewFinity S6",
+     "provider": "Microsoft",
+     "manufacturer": "Lenovo",
+     "hardwareId": "DISPLAY\\THINKCENTREM70Q",
+     "instanceId": "DISPLAY\\THINKCENTREM70Q\\THINKCENTREM70Q&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    },
+    {
+     "deviceClass": "Mouse",
+     "friendlyName": "HID-compliant mouse",
+     "provider": "Microsoft",
+     "manufacturer": "Logitech",
+     "hardwareId": "HID\\VID_046D&PID_C077&THINKCENTREM70Q",
+     "instanceId": "HID\\VID_046D&PID_C077&THINKCENTREM70Q\\THINKCENTREM70Q&0",
+     "version": "10.0.22621.1",
+     "date": "2026-01-06"
+    }
+   ]
+  }
+ ],
+ "modelsWithoutPart": {
+  "BATTERY": [],
+  "SSD": [],
+  "RAM": [
+   "Latitude 7420"
+  ],
+  "FAN": [],
+  "KEYBOARD": [],
+  "TOUCHPAD": [],
+  "DISPLAY": [],
+  "MONITOR": [],
+  "DOCK": [],
+  "USB_PORT": [],
+  "ETHERNET": [],
+  "WIFI": [],
+  "WEBCAM": [],
+  "AUDIO": [],
+  "CHARGER": [],
+  "PSU": []
+ },
+ "driverPackages": [
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10",
+   "deviceClass": "Display",
+   "packages": [
+    {
+     "id": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10|31.0.101.4502",
+     "deviceName": "Intel(R) Iris(R) Xe Graphics",
+     "provider": "Intel Corporation",
+     "version": "31.0.101.4502",
+     "date": "2026-03-10",
+     "compatible": true,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10|31.0.101.5186",
+     "deviceName": "Intel(R) Iris(R) Xe Graphics",
+     "provider": "Intel Corporation",
+     "version": "31.0.101.5186",
+     "date": "2026-06-02",
+     "compatible": true,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10|31.0.101.5333",
+     "deviceName": "Intel(R) Iris(R) Xe Graphics",
+     "provider": "Intel Corporation",
+     "version": "31.0.101.5333",
+     "date": "2026-08-18",
+     "compatible": true,
+     "known": "Known issue: external displays on USB-C docks go black and the adapter reports Code 43.",
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10|31.0.101.5590",
+     "deviceName": "Intel(R) Iris(R) Xe Graphics",
+     "provider": "Intel Corporation",
+     "version": "31.0.101.5590",
+     "date": "2026-09-22",
+     "compatible": true,
+     "known": "Fixes the dock display issue introduced in 31.0.101.5333.",
+     "requiresRestart": false
+    }
+   ]
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE",
+   "deviceClass": "Net",
+   "packages": [
+    {
+     "id": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE|12.18.9.7",
+     "deviceName": "Intel(R) Ethernet Connection (13) I219-LM",
+     "provider": "Intel",
+     "version": "12.18.9.7",
+     "date": "2025-11-04",
+     "compatible": true,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE|12.19.2.45",
+     "deviceName": "Intel(R) Ethernet Connection (13) I219-LM",
+     "provider": "Intel",
+     "version": "12.19.2.45",
+     "date": "2026-02-14",
+     "compatible": true,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE|12.19.3.0",
+     "deviceName": "Intel(R) Ethernet Connection (13) I219-LM",
+     "provider": "Intel",
+     "version": "12.19.3.0",
+     "date": "2026-08-30",
+     "compatible": true,
+     "known": "Known issue: the adapter fails to start on some chipsets (Code 10). Roll back to 12.19.2.45.",
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3|23.40.0.4",
+     "deviceName": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "provider": "Intel",
+     "version": "23.40.0.4",
+     "date": "2026-01-20",
+     "compatible": false,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3|23.60.0.10",
+     "deviceName": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "provider": "Intel",
+     "version": "23.60.0.10",
+     "date": "2026-05-28",
+     "compatible": false,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3|23.70.0.3",
+     "deviceName": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "provider": "Intel",
+     "version": "23.70.0.3",
+     "date": "2026-09-02",
+     "compatible": false,
+     "known": "Known issue: the Wi-Fi radio stops after resume from sleep (Code 43). Roll back to the previous driver.",
+     "requiresRestart": false
+    }
+   ]
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3",
+   "deviceClass": "Net",
+   "packages": [
+    {
+     "id": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE|12.18.9.7",
+     "deviceName": "Intel(R) Ethernet Connection (13) I219-LM",
+     "provider": "Intel",
+     "version": "12.18.9.7",
+     "date": "2025-11-04",
+     "compatible": false,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE|12.19.2.45",
+     "deviceName": "Intel(R) Ethernet Connection (13) I219-LM",
+     "provider": "Intel",
+     "version": "12.19.2.45",
+     "date": "2026-02-14",
+     "compatible": false,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE|12.19.3.0",
+     "deviceName": "Intel(R) Ethernet Connection (13) I219-LM",
+     "provider": "Intel",
+     "version": "12.19.3.0",
+     "date": "2026-08-30",
+     "compatible": false,
+     "known": "Known issue: the adapter fails to start on some chipsets (Code 10). Roll back to 12.19.2.45.",
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3|23.40.0.4",
+     "deviceName": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "provider": "Intel",
+     "version": "23.40.0.4",
+     "date": "2026-01-20",
+     "compatible": true,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3|23.60.0.10",
+     "deviceName": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "provider": "Intel",
+     "version": "23.60.0.10",
+     "date": "2026-05-28",
+     "compatible": true,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3|23.70.0.3",
+     "deviceName": "Intel(R) Wi-Fi 6E AX211 160MHz",
+     "provider": "Intel",
+     "version": "23.70.0.3",
+     "date": "2026-09-02",
+     "compatible": true,
+     "known": "Known issue: the Wi-Fi radio stops after resume from sleep (Code 43). Roll back to the previous driver.",
+     "requiresRestart": false
+    }
+   ]
+  },
+  {
+   "instanceId": "USB\\VID_0BDA&PID_5634&MI_00\\6&2F8C1D3A&0&0000",
+   "deviceClass": "Camera",
+   "packages": [
+    {
+     "id": "USB\\VID_0BDA&PID_5634&MI_00\\6&2F8C1D3A&0&0000|10.0.22000.20338",
+     "deviceName": "Integrated Webcam",
+     "provider": "Realtek Semiconductor Corp.",
+     "version": "10.0.22000.20338",
+     "date": "2026-04-03",
+     "compatible": true,
+     "known": null,
+     "requiresRestart": false
+    }
+   ]
+  },
+  {
+   "instanceId": "INTELAUDIO\\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_10280B14\\4&1D4B4C2&0&0001",
+   "deviceClass": "AudioEndpoint",
+   "packages": [
+    {
+     "id": "INTELAUDIO\\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_10280B14\\4&1D4B4C2&0&0001|6.0.9400.1",
+     "deviceName": "Realtek(R) Audio",
+     "provider": "Realtek Semiconductor Corp.",
+     "version": "6.0.9400.1",
+     "date": "2025-08-12",
+     "compatible": true,
+     "known": "Outdated: this release fails to start on the current Windows build (Code 10). Update the driver.",
+     "requiresRestart": false
+    },
+    {
+     "id": "INTELAUDIO\\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_10280B14\\4&1D4B4C2&0&0001|6.0.9549.1",
+     "deviceName": "Realtek(R) Audio",
+     "provider": "Realtek Semiconductor Corp.",
+     "version": "6.0.9549.1",
+     "date": "2026-03-30",
+     "compatible": true,
+     "known": null,
+     "requiresRestart": false
+    },
+    {
+     "id": "INTELAUDIO\\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_10280B14\\4&1D4B4C2&0&0001|6.0.9600.1",
+     "deviceName": "Realtek(R) Audio",
+     "provider": "Realtek Semiconductor Corp.",
+     "version": "6.0.9600.1",
+     "date": "2026-07-19",
+     "compatible": true,
+     "known": "Current release. Needs a restart to finish installing.",
+     "requiresRestart": true
+    }
+   ]
+  },
+  {
+   "instanceId": "USB\\VID_8087&PID_0033\\5&1B8E3F2A&0&10",
+   "deviceClass": "Bluetooth",
+   "packages": [
+    {
+     "id": "USB\\VID_8087&PID_0033\\5&1B8E3F2A&0&10|23.60.0.1",
+     "deviceName": "Intel(R) Wireless Bluetooth(R)",
+     "provider": "Intel Corporation",
+     "version": "23.60.0.1",
+     "date": "2026-05-28",
+     "compatible": true,
+     "known": null,
+     "requiresRestart": false
+    }
+   ]
+  }
+ ],
+ "newerGood": [
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10",
+   "current": "31.0.101.4502",
+   "newer": "31.0.101.5590"
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10",
+   "current": "31.0.101.5186",
+   "newer": "31.0.101.5590"
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10",
+   "current": "31.0.101.5333",
+   "newer": "31.0.101.5590"
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10",
+   "current": "31.0.101.5590",
+   "newer": null
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_A7A0&SUBSYS_0B141028\\3&11583659&0&10",
+   "current": "Not installed",
+   "newer": "31.0.101.5590"
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE",
+   "current": "12.18.9.7",
+   "newer": "12.19.2.45"
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE",
+   "current": "12.19.2.45",
+   "newer": null
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE",
+   "current": "12.19.3.0",
+   "newer": null
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_15FB&SUBSYS_0B141028\\3&11583659&0&FE",
+   "current": "Not installed",
+   "newer": "12.19.2.45"
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3",
+   "current": "23.40.0.4",
+   "newer": "23.60.0.10"
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3",
+   "current": "23.60.0.10",
+   "newer": null
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3",
+   "current": "23.70.0.3",
+   "newer": null
+  },
+  {
+   "instanceId": "PCI\\VEN_8086&DEV_51F1&SUBSYS_00948086\\3&11583659&0&A3",
+   "current": "Not installed",
+   "newer": "23.60.0.10"
+  },
+  {
+   "instanceId": "USB\\VID_0BDA&PID_5634&MI_00\\6&2F8C1D3A&0&0000",
+   "current": "10.0.22000.20338",
+   "newer": null
+  },
+  {
+   "instanceId": "USB\\VID_0BDA&PID_5634&MI_00\\6&2F8C1D3A&0&0000",
+   "current": "Not installed",
+   "newer": "10.0.22000.20338"
+  },
+  {
+   "instanceId": "INTELAUDIO\\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_10280B14\\4&1D4B4C2&0&0001",
+   "current": "6.0.9400.1",
+   "newer": "6.0.9600.1"
+  },
+  {
+   "instanceId": "INTELAUDIO\\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_10280B14\\4&1D4B4C2&0&0001",
+   "current": "6.0.9549.1",
+   "newer": "6.0.9600.1"
+  },
+  {
+   "instanceId": "INTELAUDIO\\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_10280B14\\4&1D4B4C2&0&0001",
+   "current": "6.0.9600.1",
+   "newer": null
+  },
+  {
+   "instanceId": "INTELAUDIO\\FUNC_01&VEN_10EC&DEV_0257&SUBSYS_10280B14\\4&1D4B4C2&0&0001",
+   "current": "Not installed",
+   "newer": "6.0.9600.1"
+  },
+  {
+   "instanceId": "USB\\VID_8087&PID_0033\\5&1B8E3F2A&0&10",
+   "current": "23.60.0.1",
+   "newer": null
+  },
+  {
+   "instanceId": "USB\\VID_8087&PID_0033\\5&1B8E3F2A&0&10",
+   "current": "Not installed",
+   "newer": "23.60.0.1"
+  }
+ ],
+ "requiredUpdates": [
+  "KB5066835",
+  "KB5067112",
+  "KB2267602"
+ ]
+}

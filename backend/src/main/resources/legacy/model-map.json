@@ -1,0 +1,5441 @@
+{
+  "generatedFrom": "prisma/schema.prisma",
+  "models": [
+    {
+      "model": "Operator",
+      "table": "sim_operator",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "username",
+          "column": "username",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "passwordHash",
+          "column": "password_hash",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "displayName",
+          "column": "display_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "role",
+          "column": "role",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "isSystem",
+          "column": "is_system",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "mustChangePassword",
+          "column": "must_change_password",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "staffEmployeeId",
+          "column": "staff_employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "deletedAt",
+          "column": "deleted_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "deletedUsername",
+          "column": "deleted_username",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "disabledAt",
+          "column": "disabled_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "disabledAdAccount",
+          "column": "disabled_ad_account",
+          "type": "Boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "Department",
+      "table": "department",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "OrganizationalUnit",
+      "table": "organizational_unit",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "path",
+          "column": "path",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "parentId",
+          "column": "parent_id",
+          "type": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "SecurityGroup",
+      "table": "security_group",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "type",
+          "column": "type",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "GroupMembership",
+      "table": "group_membership",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "groupId",
+          "column": "group_id",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "NestedGroupMembership",
+      "table": "nested_group_membership",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "parentGroupId",
+          "column": "parent_group_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "childGroupId",
+          "column": "child_group_id",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "Employee",
+      "table": "employee",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeNumber",
+          "column": "employee_number",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "firstName",
+          "column": "first_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "lastName",
+          "column": "last_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "displayName",
+          "column": "display_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "jobTitle",
+          "column": "job_title",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "email",
+          "column": "email",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "username",
+          "column": "username",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "officeLocation",
+          "column": "office_location",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "phoneExtension",
+          "column": "phone_extension",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employmentStatus",
+          "column": "employment_status",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "departmentId",
+          "column": "department_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "managerId",
+          "column": "manager_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "organizationalUnitId",
+          "column": "organizational_unit_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "adEnabled",
+          "column": "ad_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "adLockedOut",
+          "column": "ad_locked_out",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "adDistinguishedName",
+          "column": "ad_distinguished_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "adPasswordLastSet",
+          "column": "ad_password_last_set",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "adPasswordNeverExpires",
+          "column": "ad_password_never_expires",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "adAccountExpires",
+          "column": "ad_account_expires",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "adLastLogon",
+          "column": "ad_last_logon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "adBadPasswordCount",
+          "column": "ad_bad_password_count",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "entraSynced",
+          "column": "entra_synced",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "entraObjectId",
+          "column": "entra_object_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "entraEnabled",
+          "column": "entra_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "entraLastSync",
+          "column": "entra_last_sync",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "entraMfaRegistered",
+          "column": "entra_mfa_registered",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "entraSignInBlocked",
+          "column": "entra_sign_in_blocked",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "entraSessionsRevokedAt",
+          "column": "entra_sessions_revoked_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "deletedAt",
+          "column": "deleted_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "deletedUsername",
+          "column": "deleted_username",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "deletedEmail",
+          "column": "deleted_email",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "gpoDrivesJson",
+          "column": "gpo_drives_json",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "gpoAppliedAt",
+          "column": "gpo_applied_at",
+          "type": "DateTime",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "Device",
+      "table": "device",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "hostname",
+          "column": "hostname",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceType",
+          "column": "device_type",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "operatingSystem",
+          "column": "operating_system",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "osVersion",
+          "column": "os_version",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "domainJoined",
+          "column": "domain_joined",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "organizationalUnitId",
+          "column": "organizational_unit_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "assignedEmployeeId",
+          "column": "assigned_employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "ipAddress",
+          "column": "ip_address",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "macAddress",
+          "column": "mac_address",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "dnsServers",
+          "column": "dns_servers",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "staticIp",
+          "column": "static_ip",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "ethernetEnabled",
+          "column": "ethernet_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "wifiEnabled",
+          "column": "wifi_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "onlineStatus",
+          "column": "online_status",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "lastLogon",
+          "column": "last_logon",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "intuneEnrolled",
+          "column": "intune_enrolled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "enrollmentDate",
+          "column": "enrollment_date",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "lastCheckIn",
+          "column": "last_check_in",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "complianceStatus",
+          "column": "compliance_status",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "encryptionEnabled",
+          "column": "encryption_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "bitlockerRecoveryKey",
+          "column": "bitlocker_recovery_key",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "lastUpdateCheck",
+          "column": "last_update_check",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "entraDeviceEnabled",
+          "column": "entra_device_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "endedProcesses",
+          "column": "ended_processes",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "updatesPausedUntil",
+          "column": "updates_paused_until",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "systemFilesCorrupt",
+          "column": "system_files_corrupt",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "componentStoreCorrupt",
+          "column": "component_store_corrupt",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "retired",
+          "column": "retired",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "remoteDesktopEnabled",
+          "column": "remote_desktop_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "displayResolution",
+          "column": "display_resolution",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "displayScale",
+          "column": "display_scale",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "nightLightEnabled",
+          "column": "night_light_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "bluetoothEnabled",
+          "column": "bluetooth_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "settingsInitializedAt",
+          "column": "settings_initialized_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "ethernetCableConnected",
+          "column": "ethernet_cable_connected",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "storageGB",
+          "column": "storage_gb",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "ramGB",
+          "column": "ram_gb",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "cpu",
+          "column": "cpu",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "DevicePeripheral",
+      "table": "device_peripheral",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "kind",
+          "column": "kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "connection",
+          "column": "connection",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "connected",
+          "column": "connected",
+          "type": "Boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "DevicePrinter",
+      "table": "device_printer",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "printerId",
+          "column": "printer_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "isDefault",
+          "column": "is_default",
+          "type": "Boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "DeviceDriver",
+      "table": "device_driver",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "instanceId",
+          "column": "instance_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "friendlyName",
+          "column": "friendly_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceClass",
+          "column": "device_class",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "provider",
+          "column": "provider",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "version",
+          "column": "version",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "driverDate",
+          "column": "driver_date",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "previousVersion",
+          "column": "previous_version",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "enabled",
+          "column": "enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "problemCode",
+          "column": "problem_code",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "installed",
+          "column": "installed",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "manufacturer",
+          "column": "manufacturer",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "hardwareId",
+          "column": "hardware_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "pendingVersion",
+          "column": "pending_version",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "hardwareFailed",
+          "column": "hardware_failed",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "RegistryValue",
+      "table": "registry_value",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "path",
+          "column": "path",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "type",
+          "column": "type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "data",
+          "column": "data",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "FirewallRule",
+      "table": "firewall_rule",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "direction",
+          "column": "direction",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "action",
+          "column": "action",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "protocol",
+          "column": "protocol",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "localPort",
+          "column": "local_port",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "enabled",
+          "column": "enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "LocalUser",
+      "table": "local_user",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "username",
+          "column": "username",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "fullName",
+          "column": "full_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "enabled",
+          "column": "enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "isLocalAdmin",
+          "column": "is_local_admin",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "Asset",
+      "table": "asset",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "assetTag",
+          "column": "asset_tag",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "serialNumber",
+          "column": "serial_number",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "manufacturer",
+          "column": "manufacturer",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "model",
+          "column": "model",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "category",
+          "column": "category",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "purchaseDate",
+          "column": "purchase_date",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "warrantyExpiration",
+          "column": "warranty_expiration",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "location",
+          "column": "location",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "notes",
+          "column": "notes",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "conditionRating",
+          "column": "condition_rating",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "totalRepairCost",
+          "column": "total_repair_cost",
+          "type": "Float",
+          "required": true
+        },
+        {
+          "field": "reservationToken",
+          "column": "reservation_token",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "reservedById",
+          "column": "reserved_by_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "reservedByName",
+          "column": "reserved_by_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "reservedAt",
+          "column": "reserved_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "reservationExpiresAt",
+          "column": "reservation_expires_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "reservedHostname",
+          "column": "reserved_hostname",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "assignedEmployeeId",
+          "column": "assigned_employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "AssetMaintenanceEvent",
+      "table": "asset_maintenance_event",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "assetId",
+          "column": "asset_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "eventType",
+          "column": "event_type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "notes",
+          "column": "notes",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "performedBy",
+          "column": "performed_by",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "DeviceService",
+      "table": "device_service",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "serviceName",
+          "column": "service_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "displayName",
+          "column": "display_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "startType",
+          "column": "start_type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "EventLogEntry",
+      "table": "event_log_entry",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "timestamp",
+          "column": "timestamp",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "level",
+          "column": "level",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "source",
+          "column": "source",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "eventId",
+          "column": "event_id",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "message",
+          "column": "message",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "DeviceUpdate",
+      "table": "device_update",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "kb",
+          "column": "kb",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "errorCode",
+          "column": "error_code",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "detectedAt",
+          "column": "detected_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "installedAt",
+          "column": "installed_at",
+          "type": "DateTime",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "SoftwareInstallation",
+      "table": "software_installation",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "appName",
+          "column": "app_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "version",
+          "column": "version",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "installedAt",
+          "column": "installed_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "errorMessage",
+          "column": "error_message",
+          "type": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "SoftwareCatalogApp",
+      "table": "software_catalog_app",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "publisher",
+          "column": "publisher",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "version",
+          "column": "version",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "availableInIntune",
+          "column": "available_in_intune",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "requiredLicenseSku",
+          "column": "required_license_sku",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "requiredGroupName",
+          "column": "required_group_name",
+          "type": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "FileShare",
+      "table": "file_share",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "server",
+          "column": "server",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "uncPath",
+          "column": "unc_path",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "key",
+          "column": "key",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "enabled",
+          "column": "enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "localPath",
+          "column": "local_path",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ownerEmployeeId",
+          "column": "owner_employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "quotaMB",
+          "column": "quota_mb",
+          "type": "Int",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "ShareItem",
+      "table": "share_item",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "shareId",
+          "column": "share_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "parentId",
+          "column": "parent_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "isFolder",
+          "column": "is_folder",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "sizeBytes",
+          "column": "size_bytes",
+          "type": "Float",
+          "required": true
+        },
+        {
+          "field": "content",
+          "column": "content",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "inheritPermissions",
+          "column": "inherit_permissions",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "createdByName",
+          "column": "created_by_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "modifiedByName",
+          "column": "modified_by_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "modifiedAt",
+          "column": "modified_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "FolderPermission",
+      "table": "folder_permission",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "itemId",
+          "column": "item_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "groupId",
+          "column": "group_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "access",
+          "column": "access",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "type",
+          "column": "type",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "ShareAccessLog",
+      "table": "share_access_log",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "shareId",
+          "column": "share_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "userName",
+          "column": "user_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceHostname",
+          "column": "device_hostname",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "path",
+          "column": "path",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "action",
+          "column": "action",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "result",
+          "column": "result",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "detail",
+          "column": "detail",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "at",
+          "column": "at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "DriveMapping",
+      "table": "drive_mapping",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "letter",
+          "column": "letter",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "uncPath",
+          "column": "unc_path",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "persistent",
+          "column": "persistent",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "credentialEmployeeId",
+          "column": "credential_employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "disconnected",
+          "column": "disconnected",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "AccessRequest",
+      "table": "access_request",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "shareId",
+          "column": "share_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "level",
+          "column": "level",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "justification",
+          "column": "justification",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "comments",
+          "column": "comments",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "approverEmployeeId",
+          "column": "approver_employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "decidedById",
+          "column": "decided_by_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "decidedByName",
+          "column": "decided_by_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "decidedAt",
+          "column": "decided_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "decisionNote",
+          "column": "decision_note",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "override",
+          "column": "override",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "groupId",
+          "column": "group_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "groupName",
+          "column": "group_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "fulfilledAt",
+          "column": "fulfilled_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "fulfilledByName",
+          "column": "fulfilled_by_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "verification",
+          "column": "verification",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "durationDays",
+          "column": "duration_days",
+          "type": "Int",
+          "required": false
+        },
+        {
+          "field": "accessExpiresAt",
+          "column": "access_expires_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "SharePermission",
+      "table": "share_permission",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "shareId",
+          "column": "share_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "groupId",
+          "column": "group_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "access",
+          "column": "access",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "NtfsPermission",
+      "table": "ntfs_permission",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "shareId",
+          "column": "share_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "groupId",
+          "column": "group_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "access",
+          "column": "access",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "type",
+          "column": "type",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "GroupPolicyObject",
+      "table": "group_policy_object",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "settingsJson",
+          "column": "settings_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "GPOLink",
+      "table": "gpo_link",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "gpoId",
+          "column": "gpo_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ouId",
+          "column": "ou_id",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "ConfigurationPolicy",
+      "table": "configuration_policy",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "type",
+          "column": "type",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "settingsJson",
+          "column": "settings_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "assignedGroup",
+          "column": "assigned_group",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "Ticket",
+      "table": "ticket",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "number",
+          "column": "number",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "type",
+          "column": "type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "shortDescription",
+          "column": "short_description",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "category",
+          "column": "category",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "subcategory",
+          "column": "subcategory",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "priority",
+          "column": "priority",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "impact",
+          "column": "impact",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "urgency",
+          "column": "urgency",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "assignmentGroup",
+          "column": "assignment_group",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "source",
+          "column": "source",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "assignedTechnicianId",
+          "column": "assigned_technician_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "requestingEmployeeId",
+          "column": "requesting_employee_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "affectedDeviceId",
+          "column": "affected_device_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "affectedAssetId",
+          "column": "affected_asset_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "location",
+          "column": "location",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "slaDeadline",
+          "column": "sla_deadline",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "resolutionNotes",
+          "column": "resolution_notes",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "resolvedByType",
+          "column": "resolved_by_type",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "resolvedByName",
+          "column": "resolved_by_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "resolvedByOperatorId",
+          "column": "resolved_by_operator_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "correctiveActionByName",
+          "column": "corrective_action_by_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "correctiveActionById",
+          "column": "corrective_action_by_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "resolutionNotesBy",
+          "column": "resolution_notes_by",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "intakeMatch",
+          "column": "intake_match",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "linkedTicketId",
+          "column": "linked_ticket_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "autoResolveSuspended",
+          "column": "auto_resolve_suspended",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "resolutionCheck",
+          "column": "resolution_check",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "resolutionVerified",
+          "column": "resolution_verified",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "sessionId",
+          "column": "session_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "scenarioId",
+          "column": "scenario_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "scenarioDataJson",
+          "column": "scenario_data_json",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "difficulty",
+          "column": "difficulty",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "autoCloseAt",
+          "column": "auto_close_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "reopenCount",
+          "column": "reopen_count",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "majorIncidentId",
+          "column": "major_incident_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "archived",
+          "column": "archived",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "archivedAt",
+          "column": "archived_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "archiveReason",
+          "column": "archive_reason",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "resolvedAt",
+          "column": "resolved_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "closedAt",
+          "column": "closed_at",
+          "type": "DateTime",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "TicketAttachment",
+      "table": "ticket_attachment",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "fileName",
+          "column": "file_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "contentType",
+          "column": "content_type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "sizeBytes",
+          "column": "size_bytes",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "data",
+          "column": "data",
+          "type": "Bytes",
+          "required": true
+        },
+        {
+          "field": "uploadedBy",
+          "column": "uploaded_by",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "HintReveal",
+      "table": "hint_reveal",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "sessionId",
+          "column": "session_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "level",
+          "column": "level",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "operatorName",
+          "column": "operator_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "revealedAt",
+          "column": "revealed_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "ResolutionAttempt",
+      "table": "resolution_attempt",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "sessionId",
+          "column": "session_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "success",
+          "column": "success",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "automatic",
+          "column": "automatic",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "reason",
+          "column": "reason",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "actorName",
+          "column": "actor_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "TicketGeneratorState",
+      "table": "ticket_generator_state",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "enabled",
+          "column": "enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "minIntervalSeconds",
+          "column": "min_interval_seconds",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "maxIntervalSeconds",
+          "column": "max_interval_seconds",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "lastGeneratedAt",
+          "column": "last_generated_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "totalGenerated",
+          "column": "total_generated",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "workloadConfigJson",
+          "column": "workload_config_json",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "excludeStaffRequesters",
+          "column": "exclude_staff_requesters",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "SimulationSession",
+      "table": "simulation_session",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "code",
+          "column": "code",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "difficulty",
+          "column": "difficulty",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "seed",
+          "column": "seed",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "generatedCount",
+          "column": "generated_count",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "nextArrivalAt",
+          "column": "next_arrival_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "pausedAt",
+          "column": "paused_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "pausedMs",
+          "column": "paused_ms",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "startedAt",
+          "column": "started_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "endedAt",
+          "column": "ended_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "startedById",
+          "column": "started_by_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "startedByName",
+          "column": "started_by_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketCount",
+          "column": "ticket_count",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "summaryJson",
+          "column": "summary_json",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "technicianEmployeeId",
+          "column": "technician_employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "actionsAssessedAt",
+          "column": "actions_assessed_at",
+          "type": "DateTime",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "TicketComment",
+      "table": "ticket_comment",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "authorType",
+          "column": "author_type",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "authorName",
+          "column": "author_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "body",
+          "column": "body",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "visibility",
+          "column": "visibility",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "TicketActivity",
+      "table": "ticket_activity",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "timestamp",
+          "column": "timestamp",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "actor",
+          "column": "actor",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "action",
+          "column": "action",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "details",
+          "column": "details",
+          "type": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "KnowledgeArticle",
+      "table": "knowledge_article",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "articleId",
+          "column": "article_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "title",
+          "column": "title",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "category",
+          "column": "category",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "symptoms",
+          "column": "symptoms",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "prerequisites",
+          "column": "prerequisites",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "procedure",
+          "column": "procedure",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "commands",
+          "column": "commands",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "expectedResults",
+          "column": "expected_results",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "alternatives",
+          "column": "alternatives",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "escalationCriteria",
+          "column": "escalation_criteria",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "isDraft",
+          "column": "is_draft",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "lastUpdated",
+          "column": "last_updated",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "ArticleBookmark",
+      "table": "article_bookmark",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "operatorId",
+          "column": "operator_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "articleId",
+          "column": "article_id",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "TicketKnowledgeLink",
+      "table": "ticket_knowledge_link",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "articleId",
+          "column": "article_id",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "NetworkResource",
+      "table": "network_resource",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "type",
+          "column": "type",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ipAddress",
+          "column": "ip_address",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "subnet",
+          "column": "subnet",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "vlan",
+          "column": "vlan",
+          "type": "Int",
+          "required": false
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "notes",
+          "column": "notes",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "uplinkId",
+          "column": "uplink_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "dnsRecordIp",
+          "column": "dns_record_ip",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "diskCapacityGB",
+          "column": "disk_capacity_gb",
+          "type": "Float",
+          "required": false
+        },
+        {
+          "field": "diskSystemUsedGB",
+          "column": "disk_system_used_gb",
+          "type": "Float",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "Printer",
+      "table": "printer",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "model",
+          "column": "model",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ipAddress",
+          "column": "ip_address",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "location",
+          "column": "location",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "spoolerRunning",
+          "column": "spooler_running",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "queuedJobs",
+          "column": "queued_jobs",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "driverName",
+          "column": "driver_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "sharedAs",
+          "column": "shared_as",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "consumablesStatus",
+          "column": "consumables_status",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "License",
+      "table": "license",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "skuName",
+          "column": "sku_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "totalSeats",
+          "column": "total_seats",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "assignedSeats",
+          "column": "assigned_seats",
+          "type": "Int",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "LicenseAssignment",
+      "table": "license_assignment",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "licenseId",
+          "column": "license_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "assignedAt",
+          "column": "assigned_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "EntraRoleAssignment",
+      "table": "entra_role_assignment",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "roleName",
+          "column": "role_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "assignedAt",
+          "column": "assigned_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "assignedBy",
+          "column": "assigned_by",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "EnterpriseApp",
+      "table": "enterprise_app",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "publisher",
+          "column": "publisher",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ssoMode",
+          "column": "sso_mode",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "assignmentRequired",
+          "column": "assignment_required",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "requireCompliantDevice",
+          "column": "require_compliant_device",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "enabled",
+          "column": "enabled",
+          "type": "Boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "EnterpriseAppAssignment",
+      "table": "enterprise_app_assignment",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "appId",
+          "column": "app_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "groupId",
+          "column": "group_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "SignInLog",
+      "table": "sign_in_log",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "timestamp",
+          "column": "timestamp",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "application",
+          "column": "application",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ipAddress",
+          "column": "ip_address",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "location",
+          "column": "location",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "result",
+          "column": "result",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "failureReason",
+          "column": "failure_reason",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "mfaUsed",
+          "column": "mfa_used",
+          "type": "Boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "AuditEvent",
+      "table": "audit_event",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "timestamp",
+          "column": "timestamp",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "actorId",
+          "column": "actor_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "actorName",
+          "column": "actor_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "action",
+          "column": "action",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "targetType",
+          "column": "target_type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "targetId",
+          "column": "target_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "details",
+          "column": "details",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "success",
+          "column": "success",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "relatedId",
+          "column": "related_id",
+          "type": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "TrainingScenario",
+      "table": "training_scenario",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "title",
+          "column": "title",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "mode",
+          "column": "mode",
+          "type": "Enum",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "difficulty",
+          "column": "difficulty",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "relatedTicketId",
+          "column": "related_ticket_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "TrainingAttempt",
+      "table": "training_attempt",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "scenarioId",
+          "column": "scenario_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "operatorId",
+          "column": "operator_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "startedAt",
+          "column": "started_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "completedAt",
+          "column": "completed_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "score",
+          "column": "score",
+          "type": "Int",
+          "required": false
+        },
+        {
+          "field": "passed",
+          "column": "passed",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "field": "rubricNotes",
+          "column": "rubric_notes",
+          "type": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "EmployeeNotification",
+      "table": "employee_notification",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "incidentId",
+          "column": "incident_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "title",
+          "column": "title",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "body",
+          "column": "body",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "readAt",
+          "column": "read_at",
+          "type": "DateTime",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "EmployeeReply",
+      "table": "employee_reply",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "kind",
+          "column": "kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "pendingKey",
+          "column": "pending_key",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "dueAt",
+          "column": "due_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "contextJson",
+          "column": "context_json",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "sentCommentId",
+          "column": "sent_comment_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "cancelReason",
+          "column": "cancel_reason",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "InfraService",
+      "table": "infra_service",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "resourceId",
+          "column": "resource_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "displayName",
+          "column": "display_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "blocker",
+          "column": "blocker",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "blockerFix",
+          "column": "blocker_fix",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "failsAt",
+          "column": "fails_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "InfraCertificate",
+      "table": "infra_certificate",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "resourceId",
+          "column": "resource_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "subject",
+          "column": "subject",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "issuedAt",
+          "column": "issued_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "expiresAt",
+          "column": "expires_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "InfraEvent",
+      "table": "infra_event",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "resourceId",
+          "column": "resource_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "timestamp",
+          "column": "timestamp",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "level",
+          "column": "level",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "source",
+          "column": "source",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "eventId",
+          "column": "event_id",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "message",
+          "column": "message",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "MajorIncident",
+      "table": "major_incident",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "number",
+          "column": "number",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "title",
+          "column": "title",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "severity",
+          "column": "severity",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "scenarioId",
+          "column": "scenario_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "sessionId",
+          "column": "session_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "rootCheck",
+          "column": "root_check",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "rootCauseSummary",
+          "column": "root_cause_summary",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "identifiedCause",
+          "column": "identified_cause",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "identifiedById",
+          "column": "identified_by_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "ownerId",
+          "column": "owner_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "ownerName",
+          "column": "owner_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "departmentsJson",
+          "column": "departments_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "servicesJson",
+          "column": "services_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "affectedEmployees",
+          "column": "affected_employees",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "affectedDevices",
+          "column": "affected_devices",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "recurrences",
+          "column": "recurrences",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "startedAt",
+          "column": "started_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "identifiedAt",
+          "column": "identified_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "restoredAt",
+          "column": "restored_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "resolvedAt",
+          "column": "resolved_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "closedAt",
+          "column": "closed_at",
+          "type": "DateTime",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "MajorIncidentUpdate",
+      "table": "major_incident_update",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "incidentId",
+          "column": "incident_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "kind",
+          "column": "kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "body",
+          "column": "body",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "authorName",
+          "column": "author_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "recipients",
+          "column": "recipients",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "MajorIncidentAffected",
+      "table": "major_incident_affected",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "incidentId",
+          "column": "incident_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "DeviceComponent",
+      "table": "device_component",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "kind",
+          "column": "kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "partNumber",
+          "column": "part_number",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "spec",
+          "column": "spec",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "serialNumber",
+          "column": "serial_number",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "metricsJson",
+          "column": "metrics_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "faultNote",
+          "column": "fault_note",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "installedAt",
+          "column": "installed_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "replacements",
+          "column": "replacements",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "SparePart",
+      "table": "spare_part",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "partNumber",
+          "column": "part_number",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "kind",
+          "column": "kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "compatibleModels",
+          "column": "compatible_models",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "spec",
+          "column": "spec",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "quantity",
+          "column": "quantity",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "reserved",
+          "column": "reserved",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "location",
+          "column": "location",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "condition",
+          "column": "condition",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "unitCost",
+          "column": "unit_cost",
+          "type": "Float",
+          "required": true
+        },
+        {
+          "field": "onOrderQty",
+          "column": "on_order_qty",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "expectedAt",
+          "column": "expected_at",
+          "type": "DateTime",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "RepairWorkOrder",
+      "table": "repair_work_order",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "number",
+          "column": "number",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "sessionId",
+          "column": "session_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "assetId",
+          "column": "asset_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "componentId",
+          "column": "component_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "componentKind",
+          "column": "component_kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "repairType",
+          "column": "repair_type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "faultDescription",
+          "column": "fault_description",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "diagnosticFindings",
+          "column": "diagnostic_findings",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "assignedTechnician",
+          "column": "assigned_technician",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "startedAt",
+          "column": "started_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "completedAt",
+          "column": "completed_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "verificationPassed",
+          "column": "verification_passed",
+          "type": "Boolean",
+          "required": false
+        },
+        {
+          "field": "verificationJson",
+          "column": "verification_json",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "cost",
+          "column": "cost",
+          "type": "Float",
+          "required": true
+        },
+        {
+          "field": "misdiagnosed",
+          "column": "misdiagnosed",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "PartReservation",
+      "table": "part_reservation",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "workOrderId",
+          "column": "work_order_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "partId",
+          "column": "part_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "HardwareDiagnosticRun",
+      "table": "hardware_diagnostic_run",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "workOrderId",
+          "column": "work_order_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "passed",
+          "column": "passed",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "resultsJson",
+          "column": "results_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "actorName",
+          "column": "actor_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "DeviceIssue",
+      "table": "device_issue",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "deviceId",
+          "column": "device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "kind",
+          "column": "kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "detail",
+          "column": "detail",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "clearedAt",
+          "column": "cleared_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "clearedBy",
+          "column": "cleared_by",
+          "type": "String",
+          "required": false
+        }
+      ]
+    },
+    {
+      "model": "EmployeeMailbox",
+      "table": "employee_mailbox",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "employeeId",
+          "column": "employee_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "usedGB",
+          "column": "used_gb",
+          "type": "Float",
+          "required": true
+        },
+        {
+          "field": "quotaGB",
+          "column": "quota_gb",
+          "type": "Float",
+          "required": true
+        },
+        {
+          "field": "archiveEnabled",
+          "column": "archive_enabled",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "forwardingAddress",
+          "column": "forwarding_address",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "delegates",
+          "column": "delegates",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "TechnicianMistake",
+      "table": "technician_mistake",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "sessionId",
+          "column": "session_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "actorId",
+          "column": "actor_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "actorName",
+          "column": "actor_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "auditEventId",
+          "column": "audit_event_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "kind",
+          "column": "kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "risk",
+          "column": "risk",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "severity",
+          "column": "severity",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "targetType",
+          "column": "target_type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "targetId",
+          "column": "target_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "check",
+          "column": "check_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "secondaryTicketId",
+          "column": "secondary_ticket_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "correctedAt",
+          "column": "corrected_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "downtimeMs",
+          "column": "downtime_ms",
+          "type": "Int",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "TicketEvent",
+      "table": "ticket_event",
+      "idType": "Int",
+      "identity": true,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "at",
+          "column": "at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "category",
+          "column": "category",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "description",
+          "column": "description",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "detail",
+          "column": "detail",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "actorType",
+          "column": "actor_type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "actorName",
+          "column": "actor_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "onBehalfOf",
+          "column": "on_behalf_of",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "resource",
+          "column": "resource",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "outcome",
+          "column": "outcome",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "diagnostic",
+          "column": "diagnostic",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "visibility",
+          "column": "visibility",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "source",
+          "column": "source",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "dedupeKey",
+          "column": "dedupe_key",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "AutomationRun",
+      "table": "automation_run",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "workflow",
+          "column": "workflow",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "planJson",
+          "column": "plan_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "stepIndex",
+          "column": "step_index",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "nextStepAt",
+          "column": "next_step_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "attempts",
+          "column": "attempts",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "lockToken",
+          "column": "lock_token",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "lockedUntil",
+          "column": "locked_until",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "findingsJson",
+          "column": "findings_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "actionsJson",
+          "column": "actions_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "failureReason",
+          "column": "failure_reason",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "takenOverById",
+          "column": "taken_over_by_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "takenOverByName",
+          "column": "taken_over_by_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "startedAt",
+          "column": "started_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "finishedAt",
+          "column": "finished_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "OrganizationSettings",
+      "table": "organization_settings",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "shortName",
+          "column": "short_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "emailDomain",
+          "column": "email_domain",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "adDomain",
+          "column": "ad_domain",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "hostnamePrefix",
+          "column": "hostname_prefix",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "serviceDeskName",
+          "column": "service_desk_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "portalName",
+          "column": "portal_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "formerJson",
+          "column": "former_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "revision",
+          "column": "revision",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "updatedAt",
+          "column": "updated_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "OrganizationMigration",
+      "table": "organization_migration",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "startedAt",
+          "column": "started_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "finishedAt",
+          "column": "finished_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "fromJson",
+          "column": "from_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "toJson",
+          "column": "to_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "countsJson",
+          "column": "counts_json",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "backupPath",
+          "column": "backup_path",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "backupSha256",
+          "column": "backup_sha256",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "ranBy",
+          "column": "ran_by",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "MonitorDevice",
+      "table": "monitor_device",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "kind",
+          "column": "kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "targetId",
+          "column": "target_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "groupName",
+          "column": "group_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "site",
+          "column": "site",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "paused",
+          "column": "paused",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "pausedReason",
+          "column": "paused_reason",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "MonitorSensor",
+      "table": "monitor_sensor",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "monitorDeviceId",
+          "column": "monitor_device_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "type",
+          "column": "type",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "name",
+          "column": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "target",
+          "column": "target",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "unit",
+          "column": "unit",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "warnThreshold",
+          "column": "warn_threshold",
+          "type": "Float",
+          "required": false
+        },
+        {
+          "field": "critThreshold",
+          "column": "crit_threshold",
+          "type": "Float",
+          "required": false
+        },
+        {
+          "field": "paused",
+          "column": "paused",
+          "type": "Boolean",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "lastValue",
+          "column": "last_value",
+          "type": "Float",
+          "required": false
+        },
+        {
+          "field": "lastValue2",
+          "column": "last_value2",
+          "type": "Float",
+          "required": false
+        },
+        {
+          "field": "message",
+          "column": "message",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "lastCheckAt",
+          "column": "last_check_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "lastUpAt",
+          "column": "last_up_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "lastDownAt",
+          "column": "last_down_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "statusSince",
+          "column": "status_since",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "lastSampleAt",
+          "column": "last_sample_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "createdAt",
+          "column": "created_at",
+          "type": "DateTime",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "SensorSample",
+      "table": "sensor_sample",
+      "idType": "Int",
+      "identity": true,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "Int",
+          "required": true
+        },
+        {
+          "field": "sensorId",
+          "column": "sensor_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "at",
+          "column": "at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "value",
+          "column": "value",
+          "type": "Float",
+          "required": false
+        },
+        {
+          "field": "value2",
+          "column": "value2",
+          "type": "Float",
+          "required": false
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "model": "MonitorAlert",
+      "table": "monitor_alert",
+      "idType": "String",
+      "identity": false,
+      "columns": [
+        {
+          "field": "id",
+          "column": "id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "sensorId",
+          "column": "sensor_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "deviceName",
+          "column": "device_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "sensorName",
+          "column": "sensor_name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "targetKind",
+          "column": "target_kind",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "targetId",
+          "column": "target_id",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "severity",
+          "column": "severity",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "status",
+          "column": "status",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "message",
+          "column": "message",
+          "type": "String",
+          "required": true
+        },
+        {
+          "field": "diagnostic",
+          "column": "diagnostic",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "lastValue",
+          "column": "last_value",
+          "type": "Float",
+          "required": false
+        },
+        {
+          "field": "startedAt",
+          "column": "started_at",
+          "type": "DateTime",
+          "required": true
+        },
+        {
+          "field": "recoveredAt",
+          "column": "recovered_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "acknowledgedAt",
+          "column": "acknowledged_at",
+          "type": "DateTime",
+          "required": false
+        },
+        {
+          "field": "acknowledgedByName",
+          "column": "acknowledged_by_name",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "ackNote",
+          "column": "ack_note",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "majorIncidentId",
+          "column": "major_incident_id",
+          "type": "String",
+          "required": false
+        },
+        {
+          "field": "ticketId",
+          "column": "ticket_id",
+          "type": "String",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

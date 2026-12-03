@@ -1,0 +1,143 @@
+# Production stack: Caddy (HTTPS) → Next.js frontend (spring mode) + Spring Boot backend → Postgres.
+# See docs/DEPLOYMENT.md. Every secret comes from deploy/.env (gitignored; template: deploy/env.example).
+# There are no defaults for passwords: compose refuses to start until they are set.
+#
+#   docker compose -f deploy/compose.prod.yml up -d --build
+#   deploy/install-baseline.sh            once, on a new database: the organization new environments are cloned from
+#   deploy/backup.sh / deploy/restore.sh
+#
+# Only Caddy publishes ports. Postgres, the backend (API and management port) and the frontend are reachable on the
+# compose network only.
+name: ${MRTA_PROJECT:-mrta-prod}
+
+
+# Docker's default json-file log grows without bound: cap every container at 3 × 10 MB.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${MRTA_DB_SUPERUSER_PASSWORD:?set MRTA_DB_SUPERUSER_PASSWORD in deploy/.env}
+      POSTGRES_DB: mrta
+      # C collation = the legacy SQLite byte-order text comparison (enforced by Flyway V6).
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+      MRTA_DB_OWNER_PASSWORD: ${MRTA_DB_OWNER_PASSWORD:?set MRTA_DB_OWNER_PASSWORD in deploy/.env}
+      MRTA_DB_APP_PASSWORD: ${MRTA_DB_APP_PASSWORD:?set MRTA_DB_APP_PASSWORD in deploy/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../docker/postgres/init-roles.sql:/docker-entrypoint-initdb.d/init-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mrta"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: ${MRTA_POSTGRES_MEMORY:-1g}
+    shm_size: 256m
+
+  backend:
+    build: ../backend
+    image: ${MRTA_IMAGE_PREFIX:-mrta}-backend:${MRTA_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      MRTA_DB_URL: jdbc:postgresql://postgres:5432/mrta
+      MRTA_DB_OWNER_PASSWORD: ${MRTA_DB_OWNER_PASSWORD}
+      MRTA_DB_APP_PASSWORD: ${MRTA_DB_APP_PASSWORD}
+      MRTA_FRONTEND_ORIGIN: ${MRTA_PUBLIC_URL:?set MRTA_PUBLIC_URL in deploy/.env}
+      MRTA_SECURE_COOKIES: ${MRTA_SECURE_COOKIES:-true}
+      MRTA_OPENAPI_ENABLED: "false"
+      MRTA_SNAPSHOT_DIR: /data/snapshots
+      # local (the snapshots volume) or s3 (an S3-compatible bucket such as OCI Object Storage; docs/DEPLOYMENT.md).
+      MRTA_SNAPSHOT_STORE: ${MRTA_SNAPSHOT_STORE:-local}
+      MRTA_S3_ENDPOINT: ${MRTA_S3_ENDPOINT:-}
+      MRTA_S3_REGION: ${MRTA_S3_REGION:-us-east-1}
+      MRTA_S3_BUCKET: ${MRTA_S3_BUCKET:-}
+      MRTA_S3_ACCESS_KEY: ${MRTA_S3_ACCESS_KEY:-}
+      MRTA_S3_SECRET_KEY: ${MRTA_S3_SECRET_KEY:-}
+      MRTA_SNAPSHOT_MAX_BYTES: ${MRTA_SNAPSHOT_MAX_BYTES:-524288000}
+      MRTA_SNAPSHOT_SAFETY_RETENTION: ${MRTA_SNAPSHOT_SAFETY_RETENTION:-P30D}
+      MRTA_AUTOMATION_ENABLED: ${MRTA_AUTOMATION_ENABLED:-true}
+      # Mail (verification, password reset). Without MRTA_SMTP_HOST mail is queued but never sent: set it before
+      # turning on MRTA_REQUIRE_VERIFIED_EMAIL, or nobody new can sign in. The development outbox is always off here.
+      MRTA_SMTP_HOST: ${MRTA_SMTP_HOST:-}
+      MRTA_SMTP_PORT: ${MRTA_SMTP_PORT:-587}
+      MRTA_SMTP_USERNAME: ${MRTA_SMTP_USERNAME:-}
+      MRTA_SMTP_PASSWORD: ${MRTA_SMTP_PASSWORD:-}
+      MRTA_SMTP_STARTTLS: ${MRTA_SMTP_STARTTLS:-true}
+      MRTA_MAIL_FROM: ${MRTA_MAIL_FROM:-Enterprise IT Simulator <no-reply@localhost>}
+      MRTA_REQUIRE_VERIFIED_EMAIL: ${MRTA_REQUIRE_VERIFIED_EMAIL:-false}
+      MRTA_DEV_OUTBOX: "false"
+      # Sessions (stored in PostgreSQL; at most this long after sign-in) and the inactivity policy (docs/ACCOUNTS-AND-RETENTION.md).
+      MRTA_SESSION_MAX_AGE: ${MRTA_SESSION_MAX_AGE:-P7D}
+      MRTA_RETENTION_ENABLED: ${MRTA_RETENTION_ENABLED:-true}
+      MRTA_RETENTION_DRY_RUN: ${MRTA_RETENTION_DRY_RUN:-false}
+      MRTA_RETENTION_INACTIVITY: ${MRTA_RETENTION_INACTIVITY:-P7D}
+      MRTA_RETENTION_WARNING_BEFORE: ${MRTA_RETENTION_WARNING_BEFORE:-P1D}
+      MRTA_RETENTION_SCHEDULE: ${MRTA_RETENTION_SCHEDULE:-0 */15 * * * *}
+      MRTA_RETENTION_BATCH_SIZE: ${MRTA_RETENTION_BATCH_SIZE:-25}
+      # Guest demos (Try Guest Demo): temporary accounts and environments, deleted 24 hours after creation.
+      MRTA_GUESTS_ENABLED: ${MRTA_GUESTS_ENABLED:-true}
+      MRTA_GUESTS_MAX_ACTIVE: ${MRTA_GUESTS_MAX_ACTIVE:-20}
+      MRTA_GUESTS_PER_ADDRESS_PER_HOUR: ${MRTA_GUESTS_PER_ADDRESS_PER_HOUR:-3}
+      MRTA_GUESTS_GLOBAL_PER_HOUR: ${MRTA_GUESTS_GLOBAL_PER_HOUR:-30}
+      MRTA_GUESTS_MAX_DATABASE_BYTES: ${MRTA_GUESTS_MAX_DATABASE_BYTES:-10737418240}
+      MRTA_GUESTS_MAX_CONCURRENT: ${MRTA_GUESTS_MAX_CONCURRENT:-2}
+      MRTA_GUESTS_POW_BITS: ${MRTA_GUESTS_POW_BITS:-18}
+    volumes:
+      - snapshots:/data/snapshots
+    # JVM heap is 50% of this (backend/Dockerfile).
+    mem_limit: ${MRTA_BACKEND_MEMORY:-1536m}
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8081/actuator/health/readiness || exit 1"]
+      interval: 10s
+      timeout: 3s
+      start_period: 90s
+      retries: 6
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: Dockerfile.frontend
+    image: ${MRTA_IMAGE_PREFIX:-mrta}-frontend:${MRTA_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: ${MRTA_FRONTEND_MEMORY:-512m}
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      - frontend
+    environment:
+      MRTA_SITE_ADDRESS: ${MRTA_SITE_ADDRESS:?set MRTA_SITE_ADDRESS in deploy/.env}
+    ports:
+      - "${MRTA_BIND_ADDRESS:-0.0.0.0}:${MRTA_HTTP_PORT:-80}:80"
+      - "${MRTA_BIND_ADDRESS:-0.0.0.0}:${MRTA_HTTPS_PORT:-443}:443"
+      - "${MRTA_BIND_ADDRESS:-0.0.0.0}:${MRTA_HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 128m
+
+volumes:
+  pgdata:
+  snapshots:
+  caddy_data:
+  caddy_config:

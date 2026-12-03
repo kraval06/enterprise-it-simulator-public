@@ -1,0 +1,176 @@
+# Every value that differs between laptops and servers comes from an environment variable.
+# Defaults below are for local development only (docker compose Postgres on 127.0.0.1:5433).
+spring:
+  servlet:
+    multipart:
+      # Above the 2 MB attachment cap, so the service (not the container) produces the legacy error message.
+      max-file-size: 8MB
+      max-request-size: 9MB
+  application:
+    name: mrta-simulator-backend
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    # The application connects as a NON-owner role so Postgres row-level security applies
+    # to it (see db/migration/V1 and docs/migration/01-PHASE0-AUDIT.md D1).
+    url: ${MRTA_DB_URL:jdbc:postgresql://127.0.0.1:5433/mrta}
+    username: ${MRTA_DB_APP_USER:mrta_app}
+    password: ${MRTA_DB_APP_PASSWORD:mrta_app_dev}
+    hikari:
+      maximum-pool-size: ${MRTA_DB_POOL_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 10000
+  flyway:
+    # Flyway alone owns the schema (Hibernate never runs DDL). It connects as the owner role.
+    user: ${MRTA_DB_OWNER_USER:mrta_owner}
+    password: ${MRTA_DB_OWNER_PASSWORD:mrta_owner_dev}
+    placeholders:
+      appRole: ${MRTA_DB_APP_USER:mrta_app}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+  session:
+    # Platform sessions live in PostgreSQL (spring_session, created by Flyway V12): they survive restarts.
+    jdbc:
+      initialize-schema: never
+      table-name: SPRING_SESSION
+      cleanup-cron: "0 */10 * * * *"
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${MRTA_HTTP_PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        name: MRTA_PLATFORM_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${MRTA_SECURE_COOKIES:false}
+        # Persistent cookie: the browser keeps it across restarts for as long as the session may live.
+        max-age: 7d
+      # Idle limit; the absolute limit (from sign-in, however active) is mrta.auth.session-max-age.
+      timeout: 7d
+
+# Actuator listens on a separate port that is never published by the reverse proxy.
+management:
+  server:
+    port: ${MRTA_MANAGEMENT_PORT:8081}
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+springdoc:
+  api-docs:
+    path: /api/v1/openapi
+    enabled: ${MRTA_OPENAPI_ENABLED:true}
+  swagger-ui:
+    enabled: ${MRTA_OPENAPI_ENABLED:true}
+  paths-to-match: /api/v1/**
+
+mrta:
+  frontend-origin: ${MRTA_FRONTEND_ORIGIN:http://localhost:3000}
+  automation:
+    # Automated Support (legacy MRTA_AUTOMATION_ENABLED, on unless "false") and the pause between steps
+    # (legacy MRTA_AUTOMATION_STEP_MS, default 2.5 s so the employee can follow along).
+    enabled: ${MRTA_AUTOMATION_ENABLED:true}
+    step-ms: ${MRTA_AUTOMATION_STEP_MS:2500}
+  snapshots:
+    # local: files under dir (a persistent volume). s3: an S3-compatible bucket (OCI Object Storage, MinIO, AWS S3).
+    store: ${MRTA_SNAPSHOT_STORE:local}
+    dir: ${MRTA_SNAPSHOT_DIR:./data/snapshots}
+    manual-quota: 5
+    # Total size of one environment's snapshots (manual + safety); a manual snapshot that would exceed it is refused.
+    max-bytes-per-environment: ${MRTA_SNAPSHOT_MAX_BYTES:524288000}
+    # Automatic safety snapshots older than this are removed (manual ones are the trainee's to keep or delete).
+    safety-retention: ${MRTA_SNAPSHOT_SAFETY_RETENTION:P30D}
+    s3:
+      # OCI: https://<namespace>.compat.objectstorage.<region>.oraclecloud.com (path-style). Empty: AWS.
+      endpoint: ${MRTA_S3_ENDPOINT:}
+      region: ${MRTA_S3_REGION:us-east-1}
+      bucket: ${MRTA_S3_BUCKET:}
+      access-key: ${MRTA_S3_ACCESS_KEY:}
+      secret-key: ${MRTA_S3_SECRET_KEY:}
+      prefix: ${MRTA_S3_PREFIX:snapshots/}
+      path-style: ${MRTA_S3_PATH_STYLE:true}
+  auth:
+    # Production: true, with SMTP configured, so an account must prove it owns its address before signing in.
+    require-verified-email: ${MRTA_REQUIRE_VERIFIED_EMAIL:false}
+    # A platform session ends this long after sign-in, however active (at most 7 days). Ending a session never deletes
+    # an account.
+    session-max-age: ${MRTA_SESSION_MAX_AGE:P7D}
+  retention:
+    # Registered (TRAINEE) accounts with no qualifying activity for inactivity-threshold are deleted with all their
+    # data. Administrators, developer-environment owners, exempt accounts and accounts from before the policy (until
+    # initialized with run-tool.sh retention-review) never are. See docs/ACCOUNTS-AND-RETENTION.md.
+    enabled: ${MRTA_RETENTION_ENABLED:true}
+    # Count only, change nothing (logs what a run would do).
+    dry-run: ${MRTA_RETENTION_DRY_RUN:false}
+    inactivity-threshold: ${MRTA_RETENTION_INACTIVITY:P7D}
+    # Reminder mail this long before deletion (verified addresses, only when mail is configured).
+    warning-before: ${MRTA_RETENTION_WARNING_BEFORE:P1D}
+    # Spring cron (seconds first), UTC. Also removes expired guest demos.
+    schedule: ${MRTA_RETENTION_SCHEDULE:0 */15 * * * *}
+    batch-size: ${MRTA_RETENTION_BATCH_SIZE:25}
+  guests:
+    # "Try Guest Demo": a temporary, isolated account and environment, deleted after ttl.
+    enabled: ${MRTA_GUESTS_ENABLED:true}
+    ttl: P1D
+    max-active: ${MRTA_GUESTS_MAX_ACTIVE:20}
+    per-address-per-hour: ${MRTA_GUESTS_PER_ADDRESS_PER_HOUR:3}
+    global-per-hour: ${MRTA_GUESTS_GLOBAL_PER_HOUR:30}
+    # No new demos while the database is larger than this (0 = no ceiling). Default 10 GiB.
+    max-database-bytes: ${MRTA_GUESTS_MAX_DATABASE_BYTES:10737418240}
+    max-concurrent-provisioning: ${MRTA_GUESTS_MAX_CONCURRENT:2}
+    # Proof of work per demo (leading zero bits of SHA-256); 18 takes a browser about a second.
+    proof-of-work-bits: ${MRTA_GUESTS_POW_BITS:18}
+  mail:
+    from: ${MRTA_MAIL_FROM:Enterprise IT Simulator <no-reply@localhost>}
+    # No host: mail stays in the outbox (platform_mail_outbox) and is never sent.
+    smtp:
+      host: ${MRTA_SMTP_HOST:}
+      port: ${MRTA_SMTP_PORT:587}
+      username: ${MRTA_SMTP_USERNAME:}
+      password: ${MRTA_SMTP_PASSWORD:}
+      starttls: ${MRTA_SMTP_STARTTLS:true}
+    # Development only: GET /api/v1/dev/outbox shows the outbox (links included) without signing in.
+    dev-outbox: ${MRTA_DEV_OUTBOX:false}
+    retention: P2D
+
+logging:
+  level:
+    org.flywaydb: info
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+springdoc:
+  api-docs:
+    enabled: ${MRTA_OPENAPI_ENABLED:false}
+  swagger-ui:
+    enabled: false

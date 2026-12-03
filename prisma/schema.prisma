@@ -1,0 +1,1799 @@
+// Enterprise IT Simulator — Data Model
+// NOTE: SQLite is used as the local development database (per spec fallback rule).
+// Swap `provider` to "postgresql" and point DATABASE_URL at a Postgres instance for prod.
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ───────────────────────────── App / Operator Auth (section 16) ─────────────────────────────
+// These are accounts for the REAL person using the simulator (you) — distinct from the
+// fictional Employee records that populate the simulated organization.
+
+enum OperatorRole {
+  ADMIN
+  TECHNICIAN
+  // Self-service portal login for one fictional employee (Operator.employeeId); no staff access.
+  EMPLOYEE
+}
+
+model Operator {
+  id                 String       @id @default(cuid())
+  username           String       @unique
+  passwordHash       String
+  displayName        String
+  role               OperatorRole @default(TECHNICIAN)
+  // True only for the single seeded "system.monitor" account used as the actor for
+  // auto-generated tickets and the fault state they apply — not a real login, hidden
+  // from operator-management UI. See src/server/services/ticketGeneratorService.ts.
+  isSystem           Boolean      @default(false)
+  // EMPLOYEE accounts: the employee this login belongs to. Its AD/Entra state gates sign-in.
+  employeeId         String?      @unique
+  employee           Employee?    @relation("PortalAccount", fields: [employeeId], references: [id], onDelete: Cascade)
+  // Set by a help-desk password reset: the next portal sign-in must choose a new password.
+  mustChangePassword Boolean      @default(false)
+  createdAt          DateTime     @default(now())
+  // ADMIN/TECHNICIAN logins: the person's own Employee record (AD, Entra, licenses, computer).
+  // Separate from employeeId, which is only for EMPLOYEE portal logins.
+  staffEmployeeId    String?      @unique
+  staffEmployee      Employee?    @relation("StaffAccount", fields: [staffEmployeeId], references: [id], onDelete: SetNull)
+  // Deleting a staff login archives it: no sign-in, username freed, history kept intact.
+  deletedAt          DateTime?
+  deletedUsername    String?
+  // "Disable account" (Admin Control Panel): no sign-in until reactivated; nothing else changes.
+  disabledAt         DateTime?
+  // Whether disabling also disabled the linked AD account, so reactivation only undoes that.
+  disabledAdAccount  Boolean      @default(false)
+
+  assignedTickets  Ticket[]          @relation("AssignedTechnician")
+  auditEvents      AuditEvent[]
+  bookmarks        ArticleBookmark[]
+  sessions         Session[]
+  trainingAttempts TrainingAttempt[]
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  operatorId String
+  operator   Operator @relation(fields: [operatorId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
+}
+
+// ───────────────────────────── Org Structure ─────────────────────────────
+
+model Department {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  employees Employee[]
+}
+
+model OrganizationalUnit {
+  id        String               @id @default(cuid())
+  name      String
+  path      String               @unique // e.g. "corp.mrta.test/Information Technology"
+  parentId  String?
+  parent    OrganizationalUnit?  @relation("OUHierarchy", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children  OrganizationalUnit[] @relation("OUHierarchy")
+  employees Employee[]
+  devices   Device[]
+  gpoLinks  GPOLink[]
+}
+
+enum GroupType {
+  SECURITY
+  DISTRIBUTION
+}
+
+model SecurityGroup {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  type        GroupType @default(SECURITY)
+  description String?
+  createdAt   DateTime  @default(now())
+
+  members           GroupMembership[]
+  parentOfNested    NestedGroupMembership[]   @relation("ParentGroup")
+  childOfNested     NestedGroupMembership[]   @relation("ChildGroup")
+  sharePermissions  SharePermission[]
+  appAssignments    EnterpriseAppAssignment[]
+  ntfsPermissions   NtfsPermission[]
+  folderPermissions FolderPermission[]
+}
+
+model GroupMembership {
+  id         String        @id @default(cuid())
+  employeeId String
+  groupId    String
+  employee   Employee      @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  group      SecurityGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, groupId])
+}
+
+// A security group nested inside another (membership inheritance)
+model NestedGroupMembership {
+  id            String        @id @default(cuid())
+  parentGroupId String
+  childGroupId  String
+  parentGroup   SecurityGroup @relation("ParentGroup", fields: [parentGroupId], references: [id], onDelete: Cascade)
+  childGroup    SecurityGroup @relation("ChildGroup", fields: [childGroupId], references: [id], onDelete: Cascade)
+
+  @@unique([parentGroupId, childGroupId])
+}
+
+// ───────────────────────────── Employees / AD / Entra (sections 4, 5, 8) ─────────────────────────────
+
+enum EmploymentStatus {
+  ACTIVE
+  ON_LEAVE
+  TERMINATED
+}
+
+model Employee {
+  id               String           @id @default(cuid())
+  employeeNumber   String           @unique // e.g. EMP10042
+  firstName        String
+  lastName         String
+  displayName      String
+  jobTitle         String
+  email            String           @unique
+  username         String           @unique // sAMAccountName / UPN prefix
+  officeLocation   String
+  phoneExtension   String
+  employmentStatus EmploymentStatus @default(ACTIVE)
+
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+
+  managerId String?
+  manager   Employee?  @relation("ManagerReports", fields: [managerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  reports   Employee[] @relation("ManagerReports")
+
+  organizationalUnitId String?
+  organizationalUnit   OrganizationalUnit? @relation(fields: [organizationalUnitId], references: [id])
+
+  // ── Active Directory state ──
+  adEnabled              Boolean   @default(true)
+  adLockedOut            Boolean   @default(false)
+  adDistinguishedName    String?
+  adPasswordLastSet      DateTime  @default(now())
+  adPasswordNeverExpires Boolean   @default(false)
+  adAccountExpires       DateTime?
+  adLastLogon            DateTime?
+  adBadPasswordCount     Int       @default(0)
+
+  // ── Entra ID state (synced from AD via simulated Entra Connect) ──
+  entraSynced            Boolean   @default(false)
+  entraObjectId          String?   @unique
+  entraEnabled           Boolean   @default(true)
+  entraLastSync          DateTime?
+  entraMfaRegistered     Boolean   @default(false)
+  entraSignInBlocked     Boolean   @default(false)
+  // "Revoke sessions": refresh tokens issued before this time are invalid.
+  entraSessionsRevokedAt DateTime?
+
+  // Permanent deletion (accountLifecycleService.ts): the identity is gone (no AD/Entra
+  // account, groups, licenses, devices, OU); the row is kept only as a tombstone when
+  // tickets, work orders or sign-in history still name this person. Excluded from every
+  // directory list. deletedUsername/deletedEmail keep the original identifiers for history.
+  deletedAt       DateTime?
+  deletedUsername String?
+  deletedEmail    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  groupMemberships   GroupMembership[]
+  entraRoles         EntraRoleAssignment[]
+  appAssignments     EnterpriseAppAssignment[]
+  devices            Device[]                  @relation("AssignedEmployeeDevices")
+  assets             Asset[]                   @relation("AssignedEmployeeAssets")
+  ticketsRequested   Ticket[]                  @relation("RequestingEmployee")
+  licenseAssignments LicenseAssignment[]
+  portalAccount      Operator?                 @relation("PortalAccount")
+  staffAccount       Operator?                 @relation("StaffAccount")
+  signInLogs         SignInLog[]
+  notifications      EmployeeNotification[]
+  mailbox            EmployeeMailbox?
+  workOrders         RepairWorkOrder[]
+
+  // Group Policy drive maps as last applied to this user (gpupdate / sign-in). Null =
+  // never refreshed yet: the first read applies current policy (driveMapService.ts).
+  gpoDrivesJson   String?
+  gpoAppliedAt    DateTime?
+  driveMappings   DriveMapping[]  @relation("DriveMappings")
+  ownedShares     FileShare[]     @relation("ShareOwner")
+  accessRequests  AccessRequest[] @relation("AccessRequester")
+  accessApprovals AccessRequest[] @relation("AccessApprover")
+}
+
+// ───────────────────────────── Devices (AD computer object + Intune) & Assets (sections 3, 6, 8) ─────────────────────────────
+
+enum DeviceType {
+  WINDOWS_LAPTOP
+  WINDOWS_DESKTOP
+  WINDOWS_SERVER
+  TABLET
+  MOBILE
+}
+
+enum ComplianceStatus {
+  COMPLIANT
+  NONCOMPLIANT
+  IN_GRACE_PERIOD
+  NOT_EVALUATED
+  UNKNOWN
+}
+
+enum DeviceOnlineStatus {
+  ONLINE
+  OFFLINE
+  UNKNOWN
+}
+
+model Device {
+  id              String     @id @default(cuid())
+  hostname        String     @unique
+  deviceType      DeviceType @default(WINDOWS_LAPTOP)
+  operatingSystem String     @default("Windows 11 Pro")
+  osVersion       String     @default("23H2")
+
+  domainJoined         Boolean             @default(true)
+  organizationalUnitId String?
+  organizationalUnit   OrganizationalUnit? @relation(fields: [organizationalUnitId], references: [id])
+
+  assignedEmployeeId String?
+  assignedEmployee   Employee? @relation("AssignedEmployeeDevices", fields: [assignedEmployeeId], references: [id])
+
+  asset Asset? @relation("DeviceAsset")
+
+  ipAddress       String?
+  macAddress      String?
+  dnsServers      String             @default("10.10.1.10,10.10.1.11") // comma separated, simulated
+  staticIp        Boolean            @default(false)
+  ethernetEnabled Boolean            @default(true)
+  wifiEnabled     Boolean            @default(true)
+  onlineStatus    DeviceOnlineStatus @default(ONLINE)
+  lastLogon       DateTime?
+
+  // Intune
+  intuneEnrolled         Boolean          @default(true)
+  enrollmentDate         DateTime?
+  lastCheckIn            DateTime?
+  complianceStatus       ComplianceStatus @default(COMPLIANT)
+  encryptionEnabled      Boolean          @default(true)
+  bitlockerRecoveryKey   String?
+  lastUpdateCheck        DateTime?
+  // Entra ID device object (hybrid-joined). Disabled → fails "require compliant device".
+  entraDeviceEnabled     Boolean          @default(true)
+  // Task Manager "End task" on app processes (comma-separated image names); cleared on restart.
+  endedProcesses         String           @default("")
+  // Settings > Windows Update "Pause updates": scans and installs refuse until this time.
+  updatesPausedUntil     DateTime?
+  // System-file integrity: `sfc /scannow` repairs protected files from the component
+  // store, which must itself be healthy (`DISM /Online /Cleanup-Image /RestoreHealth`).
+  systemFilesCorrupt     Boolean          @default(false)
+  componentStoreCorrupt  Boolean          @default(false)
+  retired                Boolean          @default(false)
+  // Settings > System > Remote Desktop (registry: Terminal Server\\fDenyTSConnections).
+  remoteDesktopEnabled   Boolean          @default(true)
+  // Settings > Display and Bluetooth, per device.
+  displayResolution      String           @default("1920 x 1080")
+  displayScale           Int              @default(100)
+  nightLightEnabled      Boolean          @default(false)
+  bluetoothEnabled       Boolean          @default(true)
+  // Set once this device's default peripherals and printers have been created.
+  settingsInitializedAt  DateTime?
+  // A wired connection needs a cable as well as an enabled adapter (see connectivityService).
+  ethernetCableConnected Boolean          @default(true)
+  storageGB              Int              @default(256)
+  ramGB                  Int              @default(16)
+  cpu                    String           @default("Intel Core i5")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  services        DeviceService[]
+  eventLogs       EventLogEntry[]
+  installedApps   SoftwareInstallation[]
+  localUsers      LocalUser[]
+  firewallRules   FirewallRule[]
+  updates         DeviceUpdate[]
+  drivers         DeviceDriver[]
+  registryValues  RegistryValue[]
+  peripherals     DevicePeripheral[]
+  printers        DevicePrinter[]
+  affectedTickets Ticket[]                @relation("AffectedDevice")
+  components      DeviceComponent[]
+  issues          DeviceIssue[]
+  workOrders      RepairWorkOrder[]
+  diagnosticRuns  HardwareDiagnosticRun[]
+}
+
+/**
+ * Settings > Bluetooth & devices: a peripheral paired with or plugged into one computer.
+ */
+model DevicePeripheral {
+  id         String  @id @default(cuid())
+  deviceId   String
+  device     Device  @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  name       String
+  kind       String // Mouse | Keyboard | Headset | Webcam | Dock | Monitor
+  connection String // Bluetooth | USB | DisplayPort
+  connected  Boolean @default(true)
+
+  @@unique([deviceId, name])
+}
+
+/**
+ * Settings > Printers & scanners: a printer connection on one computer.
+ */
+model DevicePrinter {
+  id        String  @id @default(cuid())
+  deviceId  String
+  device    Device  @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  printerId String
+  printer   Printer @relation(fields: [printerId], references: [id], onDelete: Cascade)
+  isDefault Boolean @default(false)
+
+  @@unique([deviceId, printerId])
+}
+
+/// A Plug and Play device and its installed driver, as shown in Device Manager.
+model DeviceDriver {
+  id              String   @id @default(cuid())
+  deviceId        String
+  device          Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  instanceId      String // e.g. PCI\VEN_8086&DEV_A7A0\3&11583659&0&10
+  friendlyName    String
+  deviceClass     String // Display | Net | Camera | AudioEndpoint | Bluetooth
+  provider        String
+  version         String
+  driverDate      DateTime
+  // The driver this one replaced — what "Roll Back Driver" restores. Null = button greyed.
+  previousVersion String?
+  enabled         Boolean  @default(true)
+  // Device Manager problem code: 0 OK, 10 can't start, 43 stopped (reported problems), 22 disabled.
+  problemCode     Int      @default(0)
+  // False after "Uninstall device", until "Scan for hardware changes" reinstalls it.
+  installed       Boolean  @default(true)
+  manufacturer    String?
+  hardwareId      String?
+  // Installed but waiting for a restart before it takes effect.
+  pendingVersion  String?
+  // The hardware itself has failed: no driver change clears the problem code; a repair does.
+  hardwareFailed  Boolean  @default(false)
+  updatedAt       DateTime @updatedAt
+
+  @@unique([deviceId, instanceId])
+}
+
+/// A registry value written on a device that differs from the image default (or a new
+/// value). Defaults and keys mapped to real state live in src/lib/registry.ts.
+model RegistryValue {
+  id        String   @id @default(cuid())
+  deviceId  String
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  path      String // HKLM\SYSTEM\CurrentControlSet\Services\USBSTOR
+  name      String
+  type      String // REG_SZ | REG_DWORD | REG_EXPAND_SZ | REG_MULTI_SZ | DELETED (tombstone for a default)
+  data      String
+  updatedAt DateTime @updatedAt
+
+  @@unique([deviceId, path, name])
+}
+
+// An individual Windows Defender Firewall rule on a device -- distinct from the
+// firewall *service* (MpsSvc, already modeled on DeviceService), which just controls
+// whether the whole firewall engine is running.
+model FirewallRule {
+  id        String  @id @default(cuid())
+  deviceId  String
+  device    Device  @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  name      String
+  direction String // "Inbound" | "Outbound"
+  action    String // "Allow" | "Block"
+  protocol  String // "TCP" | "UDP" | "Any"
+  localPort String? // e.g. "3389", "Any"
+  enabled   Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([deviceId, name])
+}
+
+// A local (SAM) account on a specific device -- distinct from the AD-backed Employee
+// model. Real Windows machines keep a handful of these (built-in Administrator/Guest,
+// a break-glass local admin) independent of domain identity.
+model LocalUser {
+  id           String  @id @default(cuid())
+  deviceId     String
+  device       Device  @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  username     String
+  fullName     String
+  enabled      Boolean @default(true)
+  isLocalAdmin Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([deviceId, username])
+}
+
+enum AssetCategory {
+  LAPTOP
+  DESKTOP
+  MONITOR
+  DOCKING_STATION
+  PRINTER
+  MOBILE
+  NETWORK_SWITCH
+  ACCESS_POINT
+  SCANNER
+  SERVER
+  OTHER
+}
+
+enum AssetStatus {
+  IN_USE
+  IN_STORAGE
+  IN_REPAIR
+  RETIRED
+  LOST
+}
+
+model Asset {
+  id                 String        @id @default(cuid())
+  assetTag           String        @unique // e.g. MRTA-AST-00042
+  serialNumber       String        @unique
+  manufacturer       String
+  model              String
+  category           AssetCategory
+  purchaseDate       DateTime
+  warrantyExpiration DateTime
+  location           String
+  status             AssetStatus   @default(IN_USE)
+  notes              String?
+  // Hardware lifecycle: updated by repair work orders (repairService.ts).
+  conditionRating    String        @default("Good") // Excellent | Good | Fair | Poor
+  totalRepairCost    Float         @default(0)
+
+  // Onboarding reservation (computerAssignmentService.ts): held by one onboarding wizard
+  // until it completes, is cancelled, or expires. Claimed with a conditional update, so
+  // two wizards can never hold the same computer.
+  reservationToken     String?   @unique
+  reservedById         String?
+  reservedByName       String?
+  reservedAt           DateTime?
+  reservationExpiresAt DateTime?
+  // The computer name the reservation will use when no Device record exists yet.
+  reservedHostname     String?
+
+  assignedEmployeeId String?
+  assignedEmployee   Employee? @relation("AssignedEmployeeAssets", fields: [assignedEmployeeId], references: [id])
+
+  deviceId String? @unique
+  device   Device? @relation("DeviceAsset", fields: [deviceId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  maintenanceHistory AssetMaintenanceEvent[]
+  relatedTickets     Ticket[]                @relation("AffectedAsset")
+  workOrders         RepairWorkOrder[]
+}
+
+model AssetMaintenanceEvent {
+  id          String   @id @default(cuid())
+  assetId     String
+  asset       Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  eventType   String // "Check-out", "Check-in", "Repair", "Transfer", "Retirement"
+  notes       String
+  performedBy String
+  createdAt   DateTime @default(now())
+}
+
+// Simulated Windows services per device (Device Manager / Services console / print spooler etc.)
+model DeviceService {
+  id          String   @id @default(cuid())
+  deviceId    String
+  device      Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  serviceName String
+  displayName String
+  status      String   @default("Running") // Running | Stopped
+  startType   String   @default("Automatic") // Automatic | Manual | Disabled
+  updatedAt   DateTime @updatedAt
+
+  @@unique([deviceId, serviceName])
+}
+
+model EventLogEntry {
+  id        String   @id @default(cuid())
+  deviceId  String
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  timestamp DateTime @default(now())
+  level     String // Information | Warning | Error | Critical
+  source    String
+  eventId   Int
+  message   String
+}
+
+enum DeploymentStatus {
+  PENDING
+  IN_PROGRESS
+  SUCCEEDED
+  FAILED
+  NOT_APPLICABLE
+}
+
+/**
+ * Windows Update state for one update on one device (catalog: src/lib/windowsUpdates.ts).
+ * A row exists once a scan has detected the update (Available) or it was installed;
+ * PendingRestart rows become Installed when the device restarts.
+ */
+model DeviceUpdate {
+  id          String    @id @default(cuid())
+  deviceId    String
+  device      Device    @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  kb          String
+  status      String // Available | PendingRestart | Installed | Failed
+  errorCode   String?
+  detectedAt  DateTime  @default(now())
+  installedAt DateTime?
+
+  @@unique([deviceId, kb])
+}
+
+model SoftwareInstallation {
+  id           String           @id @default(cuid())
+  deviceId     String
+  device       Device           @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  appName      String
+  version      String
+  status       DeploymentStatus @default(SUCCEEDED)
+  installedAt  DateTime?        @default(now())
+  // Why the last deployment attempt failed (FAILED rows only), e.g. a missing license.
+  errorMessage String?
+}
+
+/**
+ * The organization's approved software catalog — the only apps Intune can deploy.
+ * Software installation tickets always reference a row here. `requiredLicenseSku`
+ * (a License.skuName the device's primary user must hold) and `requiredGroupName` (a
+ * SecurityGroup the user must belong to — the approval mechanism) are enforced by
+ * deviceService.deployApp(), not just displayed.
+ */
+model SoftwareCatalogApp {
+  id                 String  @id @default(cuid())
+  name               String  @unique
+  publisher          String
+  version            String
+  description        String
+  availableInIntune  Boolean @default(true)
+  requiredLicenseSku String?
+  requiredGroupName  String?
+}
+
+// ───────────────────────────── File shares (SMB share + NTFS ACLs) ─────────────────────────────
+// Access is granted to security groups only (AGDLP): a user's effective access to a
+// share is computed from their direct AND nested group memberships, as the minimum of
+// the share-level and NTFS permission, minus any NTFS deny entry. See
+// src/server/services/fileShareService.ts.
+
+model FileShare {
+  id          String @id @default(cuid())
+  name        String @unique // share name, e.g. "Finance"
+  server      String // e.g. "MRTA-FS01" (a FILE_SERVER NetworkResource)
+  uncPath     String @unique // e.g. \\MRTA-FS01\Finance
+  description String
+
+  // Stable reference-data key (referenceData.ts) so a renamed share isn't recreated.
+  key             String?   @unique
+  enabled         Boolean   @default(true)
+  // Folder on the server's data volume, e.g. D:\Shares\Finance.
+  localPath       String    @default("")
+  // Share owner: approves access requests (accessRequestService.ts).
+  ownerEmployeeId String?
+  owner           Employee? @relation("ShareOwner", fields: [ownerEmployeeId], references: [id], onDelete: SetNull)
+  // FSRM-style hard quota for the share, in MB. Null = only the volume limits it.
+  quotaMB         Int?
+  createdAt       DateTime  @default(now())
+
+  sharePermissions SharePermission[]
+  ntfsPermissions  NtfsPermission[]
+  items            ShareItem[]
+  accessLogs       ShareAccessLog[]
+  accessRequests   AccessRequest[]
+}
+
+/// A file or folder inside a share (fileServerService.ts). Content is kept for small text files.
+model ShareItem {
+  id                 String             @id @default(cuid())
+  shareId            String
+  share              FileShare          @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  parentId           String?
+  parent             ShareItem?         @relation("ShareItemTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children           ShareItem[]        @relation("ShareItemTree")
+  name               String
+  isFolder           Boolean            @default(false)
+  sizeBytes          Float              @default(0)
+  content            String?
+  // Folders only: false = "Disable inheritance" — only this folder's own entries apply.
+  inheritPermissions Boolean            @default(true)
+  createdByName      String
+  modifiedByName     String
+  createdAt          DateTime           @default(now())
+  modifiedAt         DateTime           @default(now())
+  permissions        FolderPermission[]
+
+  @@index([shareId, parentId])
+}
+
+/// Explicit NTFS entries on a folder below the share root.
+model FolderPermission {
+  id      String        @id @default(cuid())
+  itemId  String
+  item    ShareItem     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  groupId String
+  group   SecurityGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  access  String // READ | MODIFY | FULL_CONTROL
+  type    String        @default("ALLOW") // ALLOW | DENY
+
+  @@unique([itemId, groupId, type])
+}
+
+/// File server audit (access history): opens, writes and refusals.
+model ShareAccessLog {
+  id             String    @id @default(cuid())
+  shareId        String
+  share          FileShare @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  employeeId     String?
+  userName       String
+  deviceHostname String?
+  path           String
+  action         String // LIST | READ | WRITE | CREATE | DELETE | RENAME | COPY | MOVE | CONNECT
+  result         String // ALLOWED | DENIED | FAILED
+  detail         String?
+  at             DateTime  @default(now())
+
+  @@index([shareId, at])
+  @@index([at])
+}
+
+/// A drive letter a user mapped themselves (net use / New-SmbMapping / Explorer).
+/// Group Policy drive maps are separate: see Employee.gpoDrivesJson.
+model DriveMapping {
+  id                   String   @id @default(cuid())
+  employeeId           String
+  employee             Employee @relation("DriveMappings", fields: [employeeId], references: [id], onDelete: Cascade)
+  letter               String // "S:"
+  uncPath              String
+  persistent           Boolean  @default(true)
+  // net use ... /user:<name>: the identity the server sees for this mapping.
+  credentialEmployeeId String?
+  // Shown with a red X until reconnected (after the path was unreachable).
+  disconnected         Boolean  @default(false)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@unique([employeeId, letter])
+}
+
+/// A shared drive access request from the portal (accessRequestService.ts).
+model AccessRequest {
+  id                 String    @id @default(cuid())
+  ticketId           String    @unique
+  ticket             Ticket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  employeeId         String
+  employee           Employee  @relation("AccessRequester", fields: [employeeId], references: [id], onDelete: Cascade)
+  shareId            String
+  share              FileShare @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  level              String // READ | MODIFY
+  justification      String
+  comments           String?
+  // PENDING_APPROVAL | PENDING_ADMIN_REVIEW | APPROVED | DENIED | FULFILLED | EXPIRED | CANCELLED
+  status             String    @default("PENDING_APPROVAL")
+  approverEmployeeId String?
+  approver           Employee? @relation("AccessApprover", fields: [approverEmployeeId], references: [id], onDelete: SetNull)
+  decidedById        String?
+  decidedByName      String?
+  decidedAt          DateTime?
+  decisionNote       String?
+  // An administrator decided instead of the designated approver (reason required).
+  override           Boolean   @default(false)
+  groupId            String?
+  groupName          String?
+  fulfilledAt        DateTime?
+  fulfilledByName    String?
+  verification       String?
+  // Temporary access: the membership is removed when it expires.
+  durationDays       Int?
+  accessExpiresAt    DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([status])
+}
+
+model SharePermission {
+  id      String        @id @default(cuid())
+  shareId String
+  share   FileShare     @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  groupId String
+  group   SecurityGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  access  String // READ | CHANGE | FULL
+
+  @@unique([shareId, groupId])
+}
+
+model NtfsPermission {
+  id      String        @id @default(cuid())
+  shareId String
+  share   FileShare     @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  groupId String
+  group   SecurityGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  access  String // READ | MODIFY | FULL_CONTROL
+  type    String        @default("ALLOW") // ALLOW | DENY
+
+  @@unique([shareId, groupId, type])
+}
+
+// ───────────────────────────── Group Policy (section 4) ─────────────────────────────
+
+model GroupPolicyObject {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  description  String?
+  settingsJson String   @default("{}")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  links GPOLink[]
+}
+
+model GPOLink {
+  id    String             @id @default(cuid())
+  gpoId String
+  gpo   GroupPolicyObject  @relation(fields: [gpoId], references: [id], onDelete: Cascade)
+  ouId  String
+  ou    OrganizationalUnit @relation(fields: [ouId], references: [id], onDelete: Cascade)
+
+  @@unique([gpoId, ouId])
+}
+
+// ───────────────────────────── Intune Configuration Policies (section 6) ─────────────────────────────
+
+enum PolicyType {
+  BITLOCKER
+  DEFENDER
+  FIREWALL
+  WINDOWS_UPDATE
+  PASSWORD
+  DEVICE_COMPLIANCE
+  APP_INSTALL
+  SECURITY_BASELINE
+}
+
+model ConfigurationPolicy {
+  id            String     @id @default(cuid())
+  name          String     @unique
+  type          PolicyType
+  description   String?
+  settingsJson  String     @default("{}")
+  assignedGroup String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+// ───────────────────────────── Ticketing (section 7) ─────────────────────────────
+
+enum TicketPriority {
+  P1
+  P2
+  P3
+  P4
+}
+
+enum TicketStatus {
+  NEW
+  ASSIGNED
+  IN_PROGRESS
+  PENDING_USER
+  PENDING_VENDOR
+  RESOLVED
+  CLOSED
+  REOPENED
+  // Shared drive access requests wait here until an authorized approver decides
+  // (accessRequestService.ts). Editing the status can't move a ticket out of it.
+  PENDING_APPROVAL
+}
+
+model Ticket {
+  id               String         @id @default(cuid())
+  events           TicketEvent[]
+  automationRun    AutomationRun?
+  number           String         @unique // INC0001001 / REQ0001001
+  type             String         @default("INC") // INC | REQ
+  shortDescription String
+  description      String
+  category         String
+  subcategory      String?
+  priority         TicketPriority @default(P3)
+  impact           String         @default("Medium")
+  urgency          String         @default("Medium")
+  status           TicketStatus   @default(NEW)
+  assignmentGroup  String         @default("Service Desk")
+  // How the ticket arrived: MANUAL (technician-entered), PHONE, SELF_SERVICE_PORTAL,
+  // EMAIL, WALK_IN, or MONITORING_ALERT (auto-detected by the ticket generator).
+  source           String         @default("MANUAL")
+
+  assignedTechnicianId String?
+  assignedTechnician   Operator? @relation("AssignedTechnician", fields: [assignedTechnicianId], references: [id])
+
+  requestingEmployeeId String
+  requestingEmployee   Employee @relation("RequestingEmployee", fields: [requestingEmployeeId], references: [id])
+
+  affectedDeviceId String?
+  affectedDevice   Device? @relation("AffectedDevice", fields: [affectedDeviceId], references: [id])
+
+  affectedAssetId String?
+  affectedAsset   Asset?  @relation("AffectedAsset", fields: [affectedAssetId], references: [id])
+
+  location        String?
+  slaDeadline     DateTime
+  resolutionNotes String?
+
+  // Resolution attribution (ticketResolutionService.ts). resolvedByType is SYSTEM when the
+  // validator resolved the ticket, TECHNICIAN when a person did; correctiveAction* is
+  // whoever actually performed the fix, taken from the audit log (null when unknown).
+  resolvedByType         String?
+  resolvedByName         String?
+  resolvedByOperatorId   String?
+  correctiveActionByName String?
+  correctiveActionById   String?
+  resolutionNotesBy      String?
+
+  // Portal intake (portalTicketService.ts): EXISTING_FAULT (shares the check of an open
+  // ticket for the same fault — linkedTicketId), SIMULATED_FAULT (a supported scenario
+  // was applied to the requester's own resources) or MANUAL_TRIAGE (no validator).
+  intakeMatch          String?
+  linkedTicketId       String?
+  // Set when the requester reopened a ticket the validator considers fixed: the sweep
+  // stops auto-resolving it, and a technician documents the resolution by hand.
+  autoResolveSuspended Boolean @default(false)
+
+  // Machine-checkable resolution criteria (section 7: tickets validate the actual fix)
+  resolutionCheck    String? // key identifying which validator function to run, e.g. "account_unlocked:<employeeId>"
+  resolutionVerified Boolean @default(false)
+
+  // Scenario metadata (src/server/scenarios): which scenario definition generated this
+  // ticket, the affected resource ids it was generated against (JSON — the same ids the
+  // resolutionCheck and the hints use), and its difficulty tier.
+  sessionId        String?
+  session          SimulationSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  scenarioId       String?
+  scenarioDataJson String?
+  difficulty       String? // BASIC | INTERMEDIATE | ADVANCED
+
+  // Automatic lifecycle (src/server/services/ticketLifecycleService.ts): a RESOLVED
+  // ticket closes itself once autoCloseAt passes, if its resolution check still passes.
+  autoCloseAt DateTime?
+  reopenCount Int       @default(0)
+
+  // Set when this ticket reports a symptom of a major incident (majorIncidentService.ts).
+  majorIncidentId String?
+  majorIncident   MajorIncident? @relation(fields: [majorIncidentId], references: [id], onDelete: SetNull)
+
+  // Tickets that can't be repaired into a valid scenario, or that belonged to a session
+  // that has ended, are archived (kept for history, hidden from the working queue) —
+  // never deleted.
+  archived      Boolean   @default(false)
+  archivedAt    DateTime?
+  archiveReason String?
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  resolvedAt DateTime?
+  closedAt   DateTime?
+
+  comments           TicketComment[]
+  activity           TicketActivity[]
+  kbLinks            TicketKnowledgeLink[]
+  hintReveals        HintReveal[]
+  resolutionAttempts ResolutionAttempt[]
+  attachments        TicketAttachment[]
+  employeeReplies    EmployeeReply[]
+  workOrders         RepairWorkOrder[]
+  accessRequest      AccessRequest?
+}
+
+/// A file attached to a ticket (screenshot, log, form). Stored in the database so it
+/// travels with the ticket and is wiped by a reseed like everything else.
+model TicketAttachment {
+  id          String   @id @default(cuid())
+  ticketId    String
+  ticket      Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  fileName    String
+  contentType String
+  sizeBytes   Int
+  data        Bytes
+  uploadedBy  String
+  createdAt   DateTime @default(now())
+}
+
+/**
+ * One hint level revealed on one ticket (each level is recorded once per ticket).
+ */
+model HintReveal {
+  id           String             @id @default(cuid())
+  ticketId     String
+  ticket       Ticket             @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  sessionId    String?
+  session      SimulationSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  level        Int
+  operatorName String
+  revealedAt   DateTime           @default(now())
+
+  @@unique([ticketId, level])
+}
+
+/**
+ * Every time a ticket's resolution check was evaluated as a resolution attempt — a
+ * technician clicking Resolve (automatic=false) or the lifecycle engine detecting the
+ * fix (automatic=true). Failed manual attempts feed session statistics.
+ */
+model ResolutionAttempt {
+  id        String             @id @default(cuid())
+  ticketId  String
+  ticket    Ticket             @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  sessionId String?
+  session   SimulationSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  success   Boolean
+  automatic Boolean
+  reason    String
+  actorName String
+  createdAt DateTime           @default(now())
+}
+
+/**
+ * Singleton row (one record total) controlling the background ticket generator — see
+ * src/lib/ticketGeneratorScheduler.ts. Persisted (rather than in-memory only) so an
+ * admin's enable/disable choice and interval settings survive a server restart.
+ */
+model TicketGeneratorState {
+  id                     String    @id @default(cuid())
+  enabled                Boolean   @default(true)
+  minIntervalSeconds     Int       @default(180)
+  maxIntervalSeconds     Int       @default(420)
+  lastGeneratedAt        DateTime?
+  totalGenerated         Int       @default(0)
+  // Per-difficulty workload settings (JSON, see src/lib/workload.ts); null = defaults.
+  workloadConfigJson     String?
+  // Keep every technician and administrator out of automatic requester selection, not
+  // only the signed-in one (see requesterPolicy.ts).
+  excludeStaffRequesters Boolean   @default(true)
+  updatedAt              DateTime  @updatedAt
+}
+
+enum SessionStatus {
+  CREATED
+  ACTIVE
+  PAUSED
+  ENDED
+}
+
+enum WorkloadDifficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+/**
+ * One run of the simulation — the batch of tickets (and the faults behind them) a
+ * technician is currently working. The most recently started row is the active
+ * session. A Service Desk "Restart Simulation" ends the active session and starts a
+ * new one; see src/server/services/simulationService.ts. Org data (employees,
+ * devices, KB) is never tied to a session — only tickets and their history are.
+ */
+model SimulationSession {
+  id                   String             @id @default(cuid())
+  code                 String             @unique // human-readable identifier shown in the UI, e.g. SIM-20261102-7KQ4
+  status               SessionStatus      @default(ACTIVE)
+  difficulty           WorkloadDifficulty @default(EASY)
+  // Deterministic generation: ticket N of a session is chosen by an RNG seeded from
+  // (seed, N), so a session with a known seed reproduces the same scenario sequence.
+  seed                 Int                @default(0)
+  generatedCount       Int                @default(0)
+  // Persisted arrival schedule — survives refreshes and server restarts.
+  nextArrivalAt        DateTime?
+  pausedAt             DateTime?
+  pausedMs             Int                @default(0) // total time spent paused
+  startedAt            DateTime           @default(now())
+  endedAt              DateTime?
+  startedById          String?
+  startedByName        String
+  ticketCount          Int                @default(0)
+  // Final statistics, frozen when the session ends (JSON, see sessionStatsService.ts).
+  summaryJson          String?
+  // The Employee record of the technician working this session: never a ticket requester.
+  technicianEmployeeId String?
+  // Admin actions in the audit log up to this time have been assessed for consequences.
+  actionsAssessedAt    DateTime?
+
+  tickets            Ticket[]
+  majorIncidents     MajorIncident[]
+  mistakes           TechnicianMistake[]
+  workOrders         RepairWorkOrder[]
+  hintReveals        HintReveal[]
+  resolutionAttempts ResolutionAttempt[]
+}
+
+enum CommentAuthorType {
+  TECHNICIAN
+  EMPLOYEE
+  SYSTEM
+}
+
+enum CommentVisibility {
+  INTERNAL
+  CUSTOMER
+}
+
+model TicketComment {
+  id         String            @id @default(cuid())
+  ticketId   String
+  ticket     Ticket            @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorType CommentAuthorType
+  authorName String
+  body       String
+  visibility CommentVisibility @default(INTERNAL)
+  createdAt  DateTime          @default(now())
+}
+
+model TicketActivity {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  timestamp DateTime @default(now())
+  actor     String
+  action    String
+  details   String?
+}
+
+// ───────────────────────────── Knowledge Base (section 13) ─────────────────────────────
+
+model KnowledgeArticle {
+  id                 String   @id @default(cuid())
+  articleId          String   @unique // KB0001
+  title              String
+  category           String
+  symptoms           String
+  prerequisites      String?
+  procedure          String // step-by-step markdown
+  commands           String?
+  expectedResults    String?
+  alternatives       String?
+  escalationCriteria String?
+  isDraft            Boolean  @default(false)
+  lastUpdated        DateTime @default(now())
+  createdAt          DateTime @default(now())
+
+  bookmarks   ArticleBookmark[]
+  ticketLinks TicketKnowledgeLink[]
+}
+
+model ArticleBookmark {
+  id         String           @id @default(cuid())
+  operatorId String
+  operator   Operator         @relation(fields: [operatorId], references: [id], onDelete: Cascade)
+  articleId  String
+  article    KnowledgeArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([operatorId, articleId])
+}
+
+model TicketKnowledgeLink {
+  id        String           @id @default(cuid())
+  ticketId  String
+  ticket    Ticket           @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  articleId String
+  article   KnowledgeArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([ticketId, articleId])
+}
+
+// ───────────────────────────── Network Infrastructure (section 11) ─────────────────────────────
+
+enum NetworkResourceType {
+  DOMAIN_CONTROLLER
+  DNS_SERVER
+  DHCP_SERVER
+  FILE_SERVER
+  PRINT_SERVER
+  APP_SERVER
+  SWITCH
+  ROUTER
+  ACCESS_POINT
+  VPN_GATEWAY
+}
+
+model NetworkResource {
+  id        String              @id @default(cuid())
+  type      NetworkResourceType
+  name      String              @unique
+  ipAddress String
+  subnet    String
+  vlan      Int?
+  status    String              @default("Online") // Online | Offline | Degraded
+  notes     String?
+
+  // Topology (networkTopologyService.ts): the device this one connects through. A
+  // resource is reachable only while every device on its uplink path is up.
+  uplinkId         String?
+  uplink           NetworkResource?  @relation("Uplink", fields: [uplinkId], references: [id], onDelete: SetNull)
+  downlinks        NetworkResource[] @relation("Uplink")
+  // The A record clients get for this name; null means it matches ipAddress.
+  dnsRecordIp      String?
+  // Data volume (file servers: shares live on it). Null = not modeled for this resource.
+  diskCapacityGB   Float?
+  // Space used on that volume by things other than share files (OS, shadow copies).
+  diskSystemUsedGB Float?
+
+  services     InfraService[]
+  certificates InfraCertificate[]
+  events       InfraEvent[]
+}
+
+// ───────────────────────────── Printers (section 12) ─────────────────────────────
+
+model Printer {
+  id                String          @id @default(cuid())
+  name              String          @unique
+  model             String
+  ipAddress         String
+  location          String
+  status            String          @default("Online") // Online | Offline | Error | Low Toner
+  spoolerRunning    Boolean         @default(true)
+  queuedJobs        Int             @default(0)
+  driverName        String
+  sharedAs          String?
+  consumablesStatus String          @default("OK") // OK | Low Toner | Out of Paper | Needs Maintenance
+  devices           DevicePrinter[]
+}
+
+// ───────────────────────────── Microsoft 365 Licensing ─────────────────────────────
+
+model License {
+  id            String @id @default(cuid())
+  skuName       String @unique // "Microsoft 365 E3", "Microsoft 365 F3", etc.
+  totalSeats    Int
+  assignedSeats Int    @default(0)
+
+  assignments LicenseAssignment[]
+}
+
+model LicenseAssignment {
+  id         String   @id @default(cuid())
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  licenseId  String
+  license    License  @relation(fields: [licenseId], references: [id], onDelete: Cascade)
+  assignedAt DateTime @default(now())
+
+  @@unique([employeeId, licenseId])
+}
+
+// ───────────────────────────── Entra sign-in / audit (section 5) ─────────────────────────────
+
+/**
+ * Entra ID directory role assignment (catalog: src/lib/entraRoles.ts).
+ */
+model EntraRoleAssignment {
+  id         String   @id @default(cuid())
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  roleName   String
+  assignedAt DateTime @default(now())
+  assignedBy String
+
+  @@unique([employeeId, roleName])
+}
+
+/**
+ * Entra ID enterprise application (SSO). With assignmentRequired, only assigned users
+ * (directly or through a group) can sign in — enforced by entraAccessService.
+ */
+model EnterpriseApp {
+  id                     String  @id @default(cuid())
+  name                   String  @unique
+  publisher              String
+  ssoMode                String // SAML | OIDC | Password
+  assignmentRequired     Boolean @default(true)
+  requireCompliantDevice Boolean @default(false)
+  enabled                Boolean @default(true)
+
+  assignments EnterpriseAppAssignment[]
+}
+
+model EnterpriseAppAssignment {
+  id         String         @id @default(cuid())
+  appId      String
+  app        EnterpriseApp  @relation(fields: [appId], references: [id], onDelete: Cascade)
+  employeeId String?
+  employee   Employee?      @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  groupId    String?
+  group      SecurityGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  createdAt  DateTime       @default(now())
+}
+
+model SignInLog {
+  id            String   @id @default(cuid())
+  employeeId    String
+  employee      Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  timestamp     DateTime @default(now())
+  application   String
+  ipAddress     String
+  location      String
+  result        String // Success | Failure
+  failureReason String?
+  mfaUsed       Boolean  @default(false)
+}
+
+// ───────────────────────────── Global Audit Log (sections 16, 18) ─────────────────────────────
+
+model AuditEvent {
+  id         String    @id @default(cuid())
+  timestamp  DateTime  @default(now())
+  actorId    String?
+  actor      Operator? @relation(fields: [actorId], references: [id])
+  actorName  String
+  action     String
+  targetType String
+  targetId   String?
+  details    String?
+  success    Boolean   @default(true)
+  // A second id the action concerns: the employee added to a group, the printer removed, ...
+  relatedId  String?
+}
+
+// ───────────────────────────── Training Scenarios (section 14) ─────────────────────────────
+
+enum TrainingMode {
+  GUIDED
+  INDEPENDENT
+  CHALLENGE
+}
+
+model TrainingScenario {
+  id              String       @id @default(cuid())
+  title           String
+  mode            TrainingMode @default(GUIDED)
+  description     String
+  difficulty      Int          @default(1)
+  relatedTicketId String?
+  createdAt       DateTime     @default(now())
+
+  attempts TrainingAttempt[]
+}
+
+/**
+ * A persisted record of one technician's run through a scenario, scored against a
+ * simple rubric (did they fix the real root cause, document work notes, avoid reopening).
+ */
+model TrainingAttempt {
+  id         String           @id @default(cuid())
+  scenarioId String
+  scenario   TrainingScenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  operatorId String
+  operator   Operator         @relation(fields: [operatorId], references: [id], onDelete: Cascade)
+  ticketId   String?
+
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  score       Int? // 0-100
+  passed      Boolean?
+  rubricNotes String? // JSON breakdown of each rubric check
+}
+
+// ───────────────────────────── Employee conversations ─────────────────────────────
+
+// A scheduled reply from the (simulated) requester to the technician's public messages,
+// generated server-side when it falls due — so it survives refreshes and restarts.
+model EmployeeNotification {
+  id         String         @id @default(cuid())
+  employeeId String
+  employee   Employee       @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  incidentId String?
+  incident   MajorIncident? @relation(fields: [incidentId], references: [id], onDelete: SetNull)
+  title      String
+  body       String
+  createdAt  DateTime       @default(now())
+  readAt     DateTime?
+
+  @@index([employeeId, createdAt])
+}
+
+model EmployeeReply {
+  id            String   @id @default(cuid())
+  ticketId      String
+  ticket        Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  // ANSWER (answers the technician's messages) or FOLLOW_UP (e.g. "it's back up" after a restart)
+  kind          String
+  // "<ticketId>:<kind>" while pending, null once settled: at most one pending reply of
+  // each kind per ticket, enforced by the database (no duplicate replies).
+  pendingKey    String?  @unique
+  status        String   @default("PENDING") // PENDING | SENDING | SENT | CANCELLED
+  dueAt         DateTime
+  // FOLLOW_UP context (JSON), e.g. which action the employee performed
+  contextJson   String?
+  sentCommentId String?
+  cancelReason  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([status, dueAt])
+}
+
+// ───────────────────────────── Infrastructure services (major incidents) ─────────────────────────────
+
+/// A service running on a NetworkResource. Everything users experience during an outage
+/// is derived from these rows, so fixing the service restores everything at once.
+model InfraService {
+  id          String          @id @default(cuid())
+  resourceId  String
+  resource    NetworkResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  name        String // DNS | Netlogon | LanmanServer | W3SVC | ...
+  displayName String
+  status      String          @default("Running") // Running | Stopped
+  // Why it won't stay up. While set the service can't be considered healthy.
+  blocker     String?
+  // The one maintenance action that clears the blocker (src/lib/infrastructure.ts).
+  blockerFix  String?
+  // A restart with the blocker still present only lasts until this time.
+  failsAt     DateTime?
+  updatedAt   DateTime        @updatedAt
+
+  @@unique([resourceId, name])
+}
+
+model InfraCertificate {
+  id         String          @id @default(cuid())
+  resourceId String
+  resource   NetworkResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  name       String
+  subject    String
+  issuedAt   DateTime
+  expiresAt  DateTime
+
+  @@unique([resourceId, name])
+}
+
+model InfraEvent {
+  id         String          @id @default(cuid())
+  resourceId String
+  resource   NetworkResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  timestamp  DateTime        @default(now())
+  level      String
+  source     String
+  eventId    Int
+  message    String
+
+  @@index([resourceId, timestamp])
+}
+
+// ───────────────────────────── Major incidents ─────────────────────────────
+
+model MajorIncident {
+  id                String             @id @default(cuid())
+  number            String             @unique // MI0001001
+  title             String
+  severity          String // SEV1 | SEV2 | SEV3
+  status            String             @default("INVESTIGATING") // INVESTIGATING | IDENTIFIED | MITIGATING | MONITORING | RESOLVED | CLOSED
+  scenarioId        String
+  sessionId         String?
+  session           SimulationSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  // The authoritative cause: the conditions that must pass (validator DSL). Never sent
+  // to the browser until the technician has identified it.
+  rootCheck         String
+  rootCauseSummary  String
+  // What the technician recorded when they identified it.
+  identifiedCause   String?
+  identifiedById    String?
+  ownerId           String?
+  ownerName         String?
+  departmentsJson   String             @default("[]")
+  servicesJson      String             @default("[]")
+  affectedEmployees Int                @default(0)
+  affectedDevices   Int                @default(0)
+  recurrences       Int                @default(0)
+  startedAt         DateTime           @default(now())
+  identifiedAt      DateTime?
+  restoredAt        DateTime?
+  resolvedAt        DateTime?
+  closedAt          DateTime?
+
+  tickets       Ticket[]
+  updates       MajorIncidentUpdate[]
+  notifications EmployeeNotification[]
+  affected      MajorIncidentAffected[]
+}
+
+/// Investigation notes, status changes and published communications, oldest first.
+model MajorIncidentUpdate {
+  id         String        @id @default(cuid())
+  incidentId String
+  incident   MajorIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  kind       String // NOTE | STATUS | COMMUNICATION | SYSTEM
+  body       String
+  authorName String
+  recipients Int           @default(0)
+  createdAt  DateTime      @default(now())
+}
+
+/// Everyone and everything inside the blast radius. Technicians can be affected even
+/// though they never become a requester.
+model MajorIncidentAffected {
+  id         String        @id @default(cuid())
+  incidentId String
+  incident   MajorIncident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  employeeId String?
+  deviceId   String?
+
+  @@unique([incidentId, employeeId, deviceId])
+  @@index([incidentId])
+}
+
+// ───────────────────────────── Hardware, parts and repairs ─────────────────────────────
+
+/// One physical component in one computer. Created per asset model (src/lib/hardwareProfiles.ts).
+model DeviceComponent {
+  id           String   @id @default(cuid())
+  deviceId     String
+  device       Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  kind         String // BATTERY | SSD | RAM | FAN | KEYBOARD | TOUCHPAD | DISPLAY | ...
+  name         String
+  partNumber   String // what a compatible replacement must match (see SparePart.partNumber family)
+  spec         String // DDR5 SODIMM | NVMe M.2 2280 | 54Wh 3-cell | ...
+  serialNumber String
+  status       String   @default("OK") // OK | DEGRADED | FAILED
+  // What diagnostics read: health %, cycle count, SMART counters, temperatures, RPM, ...
+  metricsJson  String   @default("{}")
+  faultNote    String?
+  installedAt  DateTime @default(now())
+  replacements Int      @default(0)
+  updatedAt    DateTime @updatedAt
+
+  workOrders RepairWorkOrder[]
+
+  @@unique([deviceId, kind])
+}
+
+model SparePart {
+  id               String    @id @default(cuid())
+  partNumber       String    @unique
+  description      String
+  kind             String
+  // Comma-separated asset models this part fits; "*" for any model with the same spec.
+  compatibleModels String
+  spec             String
+  quantity         Int       @default(0)
+  // Held for work orders; available = quantity - reserved. Deducted only when used.
+  reserved         Int       @default(0)
+  location         String
+  condition        String    @default("New") // New | Refurbished
+  unitCost         Float     @default(0)
+  // An order placed from a work order: stock arrives at this time.
+  onOrderQty       Int       @default(0)
+  expectedAt       DateTime?
+
+  reservations PartReservation[]
+}
+
+model RepairWorkOrder {
+  id                 String             @id @default(cuid())
+  number             String             @unique // WO0001001
+  ticketId           String?
+  ticket             Ticket?            @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+  sessionId          String?
+  session            SimulationSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  employeeId         String?
+  employee           Employee?          @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+  deviceId           String
+  device             Device             @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  assetId            String?
+  asset              Asset?             @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  componentId        String?
+  component          DeviceComponent?   @relation(fields: [componentId], references: [id], onDelete: SetNull)
+  componentKind      String
+  // REPLACE (needs a part) or SERVICE (physical work with no part, e.g. cleaning).
+  repairType         String             @default("REPLACE")
+  faultDescription   String
+  diagnosticFindings String?
+  assignedTechnician String
+  status             String             @default("AWAITING_DIAGNOSIS") // AWAITING_DIAGNOSIS | AWAITING_PARTS | READY_FOR_REPAIR | IN_REPAIR | TESTING | COMPLETED | CANCELLED
+  startedAt          DateTime?
+  completedAt        DateTime?
+  verificationPassed Boolean?
+  verificationJson   String?
+  cost               Float              @default(0)
+  // True when the part changed wasn't what was actually wrong.
+  misdiagnosed       Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  reservations PartReservation[]
+}
+
+model PartReservation {
+  id          String          @id @default(cuid())
+  workOrderId String
+  workOrder   RepairWorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Cascade)
+  partId      String
+  part        SparePart       @relation(fields: [partId], references: [id])
+  status      String          @default("RESERVED") // RESERVED | CONSUMED | RELEASED
+  createdAt   DateTime        @default(now())
+}
+
+model HardwareDiagnosticRun {
+  id          String   @id @default(cuid())
+  deviceId    String
+  device      Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  workOrderId String?
+  passed      Boolean
+  resultsJson String
+  actorName   String
+  createdAt   DateTime @default(now())
+}
+
+// ───────────────────────────── Software/OS issues and mailboxes ─────────────────────────────
+
+/// A software fault on one computer (Outlook profile, Teams cache, full disk, ...). Each
+/// kind has exactly one maintenance operation that clears it (src/lib/deviceIssues.ts).
+model DeviceIssue {
+  id        String    @id @default(cuid())
+  deviceId  String
+  device    Device    @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  kind      String
+  detail    String?
+  createdAt DateTime  @default(now())
+  clearedAt DateTime?
+  clearedBy String?
+
+  @@index([deviceId, kind])
+}
+
+model EmployeeMailbox {
+  id                String   @id @default(cuid())
+  employeeId        String   @unique
+  employee          Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  usedGB            Float    @default(12)
+  quotaGB           Float    @default(50)
+  archiveEnabled    Boolean  @default(false)
+  // Set by a compromised account's inbox rule; legitimate mail never forwards outside.
+  forwardingAddress String?
+  // Usernames with Full Access, comma-separated.
+  delegates         String   @default("")
+  updatedAt         DateTime @updatedAt
+}
+
+// ───────────────────────────── Technician mistakes ─────────────────────────────
+
+/// An administrative action that objectively harmed something: see mistakeService.ts.
+/// `check` is the validator condition that passes once the harm is undone.
+model TechnicianMistake {
+  id                String             @id @default(cuid())
+  sessionId         String?
+  session           SimulationSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  actorId           String?
+  actorName         String
+  auditEventId      String?            @unique
+  kind              String
+  risk              String // LOW | MEDIUM | HIGH
+  severity          String // MINOR | RECOVERABLE | SERIOUS
+  description       String
+  targetType        String
+  targetId          String?
+  check             String?
+  secondaryTicketId String?
+  createdAt         DateTime           @default(now())
+  correctedAt       DateTime?
+  // Downtime the mistake caused; fixed when it's corrected.
+  downtimeMs        Int                @default(0)
+
+  @@index([sessionId])
+}
+
+/// Live Technician Activity: the persistent, ordered troubleshooting timeline of a ticket.
+/// Written by ticketEventService (projected from TicketActivity, customer-visible
+/// comments and AuditEvent rows on the ticket's resources) and by the automation
+/// executor. `id` is the stream cursor (SSE Last-Event-ID); `dedupeKey` makes every
+/// projection idempotent across reconnects, retries and restarts.
+model TicketEvent {
+  id          Int      @id @default(autoincrement())
+  ticketId    String
+  ticket      Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  at          DateTime @default(now())
+  /// TICKET_CREATED | TICKET_ASSIGNED | INVESTIGATION_STARTED | DIAGNOSTIC_PERFORMED |
+  /// ISSUE_IDENTIFIED | CORRECTIVE_ACTION_STARTED | CORRECTIVE_ACTION_COMPLETED |
+  /// VERIFICATION_STARTED | VERIFICATION_PASSED | VERIFICATION_FAILED | TECHNICIAN_NOTE |
+  /// TICKET_RESOLVED | TICKET_CLOSED | TICKET_REOPENED | AUTOMATION_STOPPED | STATUS_CHANGED
+  category    String
+  /// Employee-facing wording (never secrets or internal security detail).
+  description String
+  /// Technician-facing detail (Service Desk only).
+  detail      String?
+  actorType   String // TECHNICIAN | AUTOMATION | SYSTEM | EMPLOYEE
+  actorName   String
+  /// The technician a ticket was assigned to when automation acted (never the actor).
+  onBehalfOf  String?
+  resource    String?
+  outcome     String   @default("INFO") // SUCCESS | FAILED | INFO | IN_PROGRESS
+  diagnostic  String?
+  visibility  String   @default("CUSTOMER") // CUSTOMER | INTERNAL
+  source      String // ACTIVITY | COMMENT | AUDIT | AUTOMATION
+  dedupeKey   String   @unique
+
+  @@index([ticketId, id])
+  @@index([at])
+}
+
+/// One automated-support workflow for a ticket (automationService). Persisted step by
+/// step so it survives restarts; `lockToken`/`lockedUntil` make each step single-owner.
+model AutomationRun {
+  id              String    @id @default(cuid())
+  ticketId        String    @unique
+  ticket          Ticket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  /// QUEUED | RUNNING | SUCCEEDED | FAILED | TAKEN_OVER
+  status          String    @default("QUEUED")
+  workflow        String
+  /// JSON: the planned steps ({ type, kind?, args? }[]).
+  planJson        String
+  stepIndex       Int       @default(0)
+  nextStepAt      DateTime  @default(now())
+  attempts        Int       @default(0)
+  lockToken       String?
+  lockedUntil     DateTime?
+  /// JSON: what the run observed and did, used for notes and takeover hand-off.
+  findingsJson    String    @default("[]")
+  actionsJson     String    @default("[]")
+  failureReason   String?
+  takenOverById   String?
+  takenOverByName String?
+  createdAt       DateTime  @default(now())
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  @@index([status, nextStepAt])
+}
+
+// ── Organization identity ──────────────────────────────────────────────────────────────
+// One row (id "org"): the simulated organization's names, domains and naming prefixes.
+// Everything that creates or displays an organizational identifier reads it (src/lib/org.ts);
+// `npm run org:migrate` is the only thing that changes it. formerJson lists earlier
+// identities so history written under them stays recognisable.
+model OrganizationSettings {
+  id              String   @id @default("org")
+  name            String
+  shortName       String
+  emailDomain     String
+  adDomain        String
+  hostnamePrefix  String
+  serviceDeskName String
+  portalName      String
+  formerJson      String   @default("[]")
+  revision        Int      @default(0)
+  updatedAt       DateTime @updatedAt
+}
+
+// A completed (or rolled-back) organization migration: what changed, and the verified
+// backup taken immediately before it. Written in the same transaction as the migration.
+model OrganizationMigration {
+  id           String    @id @default(cuid())
+  startedAt    DateTime  @default(now())
+  finishedAt   DateTime?
+  status       String // APPLIED
+  fromJson     String
+  toJson       String
+  countsJson   String
+  backupPath   String
+  backupSha256 String
+  ranBy        String
+}
+
+// ── Network monitoring (monitoringService.ts) ─────────────────────────────────────────
+// Sensors read live simulated state; nothing here is a separate source of truth for
+// whether something works. Removing a monitored device never touches the asset itself.
+
+/// Something being monitored: a NetworkResource, a Printer or a Device (kind + targetId).
+model MonitorDevice {
+  id           String          @id @default(cuid())
+  kind         String // RESOURCE | PRINTER | DEVICE
+  targetId     String
+  name         String
+  groupName    String // Network Infrastructure | Servers | Printers | Workstations
+  site         String
+  paused       Boolean         @default(false)
+  pausedReason String?
+  createdAt    DateTime        @default(now())
+  sensors      MonitorSensor[]
+
+  @@unique([kind, targetId])
+}
+
+model MonitorSensor {
+  id              String         @id @default(cuid())
+  monitorDeviceId String
+  monitorDevice   MonitorDevice  @relation(fields: [monitorDeviceId], references: [id], onDelete: Cascade)
+  // PING | CPU | MEMORY | DISK | NIC | DNS | DHCP | SERVICE | PRINTER | SMB | SHARES | DNS_RECORD
+  type            String
+  name            String
+  // Sensor-specific target (service name, etc.); "" when none.
+  target          String         @default("")
+  unit            String         @default("")
+  warnThreshold   Float?
+  critThreshold   Float?
+  paused          Boolean        @default(false)
+  // UP | DOWN | WARNING | PAUSED | UNKNOWN
+  status          String         @default("UNKNOWN")
+  lastValue       Float?
+  // Secondary channel: packet loss % (ping), errors (interfaces, file server), free leases (DHCP), free GB (memory/disk).
+  lastValue2      Float?
+  message         String?
+  lastCheckAt     DateTime?
+  lastUpAt        DateTime?
+  lastDownAt      DateTime?
+  statusSince     DateTime       @default(now())
+  lastSampleAt    DateTime?
+  createdAt       DateTime       @default(now())
+  samples         SensorSample[]
+  alerts          MonitorAlert[]
+
+  @@unique([monitorDeviceId, type, target])
+}
+
+/// Bounded history: one row per sensor per sample interval, pruned by age.
+model SensorSample {
+  id       Int           @id @default(autoincrement())
+  sensorId String
+  sensor   MonitorSensor @relation(fields: [sensorId], references: [id], onDelete: Cascade)
+  at       DateTime
+  value    Float?
+  value2   Float?
+  status   String
+
+  @@index([sensorId, at])
+  @@index([at])
+}
+
+model MonitorAlert {
+  id                 String         @id @default(cuid())
+  sensorId           String?
+  sensor             MonitorSensor? @relation(fields: [sensorId], references: [id], onDelete: SetNull)
+  deviceName         String
+  sensorName         String
+  targetKind         String
+  targetId           String
+  severity           String // WARNING | CRITICAL
+  status             String         @default("ACTIVE") // ACTIVE | RECOVERED
+  message            String
+  diagnostic         String?
+  lastValue          Float?
+  startedAt          DateTime       @default(now())
+  recoveredAt        DateTime?
+  acknowledgedAt     DateTime?
+  acknowledgedByName String?
+  ackNote            String?
+  majorIncidentId    String?
+  ticketId           String?
+
+  @@index([status])
+  @@index([targetId])
+}
