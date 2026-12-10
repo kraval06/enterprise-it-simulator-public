@@ -7,9 +7,9 @@ import { createElement, useId } from "react";
  * taskbar, Start menu, search, window title bars, and each Remote Desktop session's own
  * desktop, Start menu and taskbar) renders `<AppIcon iconKey=… />` from here, so an app
  * looks the same everywhere. All icons are inline SVG on a 32-unit grid: no external
- * assets, sharp at any size. They're drawn in the spirit of the Windows / Microsoft
- * equivalents (yellow folder, gear, blue PowerShell prompt, shield...) without copying
- * vendor artwork.
+ * assets, sharp at any size. Each is a generic symbol for what the tool does (folder, gear,
+ * terminal, shield, envelope, document...). None reproduces a vendor's logo, product icon,
+ * lettering or brand colour scheme.
  */
 export interface IconProps {
   size?: number;
@@ -204,14 +204,16 @@ const HardwareDiagnostics = svgIcon("hardware-diagnostics", () => (
 
 const PowerShell = svgIcon(
   "powershell",
-  (g) => (
+  () => (
     <>
-      <path d="M7.4 5h21.3c1 0 1.6.9 1.3 1.8l-5.5 19.4a2.2 2.2 0 0 1-2.1 1.8H1.3C.3 28-.3 27.1 0 26.2L5.4 6.8A2.2 2.2 0 0 1 7.4 5z" fill={`url(#${g("ps")})`} />
-      <path d="M8 10.5l7 5.5-9 6" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M14.5 22.5h7" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+      <rect x="2.5" y="5" width="27" height="22" rx="3" fill="#1E293B" stroke="#475569" />
+      <rect x="2.5" y="5" width="27" height="4.5" rx="2.5" fill="#334155" />
+      <circle cx="6.5" cy="7.3" r="0.9" fill="#94A3B8" />
+      <circle cx="9.5" cy="7.3" r="0.9" fill="#94A3B8" />
+      <path d="M8 14.5l4.5 3.5L8 21.5" fill="none" stroke="#38BDF8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M15 22h8" stroke="#E2E8F0" strokeWidth="2.2" strokeLinecap="round" />
     </>
-  ),
-  (g) => lin(g("ps"), "#3B82F6", "#1E3A8A", "1", "1")
+  )
 );
 
 const CommandPrompt = svgIcon("command-prompt", () => (
@@ -242,19 +244,13 @@ const RemoteDesktop = svgIcon(
 // ── Microsoft cloud admin centers ─────────────────────────────────────────────
 
 const EntraId = svgIcon(
-  "entra-id",
-  (g) => (
+  "identity-admin",
+  () => (
     <>
-      <path d="M16 2.5L3 19.5l13 10 13-10z" fill={`url(#${g("a")})`} />
-      <path d="M16 2.5l13 17-13 10z" fill={`url(#${g("b")})`} />
-      <path d="M16 2.5L9 19.5l7 10 7-10z" fill="#fff" opacity=".18" />
-      <circle cx="16" cy="18" r="3.4" fill="#fff" opacity=".9" />
-    </>
-  ),
-  (g) => (
-    <>
-      {lin(g("a"), "#22D3EE", "#2563EB", "1", "1")}
-      {lin(g("b"), "#3B82F6", "#1E3A8A", "1", "1")}
+      <rect x="2.5" y="6" width="27" height="20" rx="3" fill="#0369A1" />
+      <circle cx="10.5" cy="14" r="3.2" fill="#E0F2FE" />
+      <path d="M5.5 22.5a5 5 0 0 1 10 0z" fill="#E0F2FE" />
+      <path d="M18 12.5h8M18 16h8M18 19.5h5" stroke="#BAE6FD" strokeWidth="1.6" strokeLinecap="round" />
     </>
   )
 );
@@ -439,124 +435,125 @@ const AdminPanel = svgIcon(
 
 // ── Installed software (on remote computers) ──────────────────────────────────
 
-const Outlook = svgIcon(
-  "outlook",
-  (g) => (
-    <>
-      <rect x="12" y="5" width="18" height="22" rx="2" fill={`url(#${g("bg")})`} />
-      <path d="M12 12l9 6 9-6" fill="none" stroke="#BFDBFE" strokeWidth="1.4" />
-      <rect x="2" y="8" width="16" height="16" rx="2" fill="#0F5BB5" />
-      <ellipse cx="10" cy="16" rx="4" ry="4.8" fill="none" stroke="#fff" strokeWidth="2.2" />
-    </>
-  ),
-  (g) => lin(g("bg"), "#38BDF8", "#0369A1")
-);
+// Installed software is drawn as what it does (mail, documents, a browser...), never as a vendor's logo: no vendor
+// shapes, letters or brand colour schemes.
 
-const officeLetter = (name: string, letter: string, back: [string, string], tile: string) =>
-  svgIcon(
-    name,
-    (g) => (
-      <>
-        <rect x="12" y="5" width="18" height="22" rx="2" fill={`url(#${g("bg")})`} />
-        <path d="M18 10.5h9M18 15h9M18 19.5h9M18 24h9" stroke="#fff" strokeOpacity=".45" strokeWidth="1.3" />
-        <rect x="2" y="8" width="16" height="16" rx="2" fill={tile} />
-        <text x="10" y="20.2" textAnchor="middle" fontFamily="Segoe UI, Arial, sans-serif" fontSize="11" fontWeight="700" fill="#fff">{letter}</text>
-      </>
-    ),
-    (g) => lin(g("bg"), back[0], back[1])
-  );
-
-const Word = officeLetter("word", "W", ["#60A5FA", "#1D4ED8"], "#1E40AF");
-const Excel = officeLetter("excel", "X", ["#4ADE80", "#15803D"], "#166534");
-const ProjectApp = officeLetter("project", "P", ["#4ADE80", "#047857"], "#065F46");
-
-const Teams = svgIcon(
-  "teams",
-  (g) => (
-    <>
-      <circle cx="24" cy="8" r="3.4" fill="#7B83EB" />
-      <rect x="18.5" y="12.5" width="12" height="12" rx="4" fill="#7B83EB" />
-      <circle cx="16" cy="7" r="4.2" fill="#5059C9" />
-      <rect x="9" y="11.5" width="15" height="16" rx="3.5" fill={`url(#${g("bg")})`} />
-      <rect x="2" y="9" width="15" height="15" rx="2" fill="#4B53BC" />
-      <path d="M5.5 13h8M9.5 13v8" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
-    </>
-  ),
-  (g) => lin(g("bg"), "#7B83EB", "#5059C9")
-);
-
-const OneDrive = svgIcon("onedrive", () => (
+/** A page with a folded corner and a coloured header band: the shared base of the document-type icons. */
+const page = (band: string, body: React.ReactNode) => (
   <>
-    <path d="M12.5 11a8 8 0 0 1 14.6 3.5A5.5 5.5 0 0 1 26 25.5H11z" fill="#0364B8" />
-    <path d="M8.5 25.5A6.5 6.5 0 0 1 7.9 12.6a8 8 0 0 1 12.3 2.6L26 25.5z" fill="#0F78D4" />
-    <path d="M8.5 25.5a6.5 6.5 0 0 1-2.6-12.4l14.3 2.1L26 25.5z" fill="#28A8EA" />
+    <path d="M7 3h12.5L26 9.5V27a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#F8FAFC" stroke="#94A3B8" />
+    <path d="M19.5 3v6.5H26" fill="#E2E8F0" stroke="#94A3B8" strokeLinejoin="round" />
+    <rect x="5.5" y="12" width="20" height="3.2" fill={band} />
+    {body}
+  </>
+);
+
+const Outlook = svgIcon("mail", () => (
+  <>
+    <rect x="3" y="7" width="26" height="18" rx="2.5" fill="#0E7490" />
+    <path d="M4 9l12 9 12-9" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+    <path d="M4 24l9-7.5M28 24l-9-7.5" stroke="#67E8F9" strokeWidth="1.4" />
   </>
 ));
 
-const Microsoft365 = svgIcon(
-  "microsoft-365",
-  (g) => (
+const Word = svgIcon("documents", () =>
+  page("#4F46E5", <path d="M9 19h13M9 22.5h13M9 26h8" stroke="#64748B" strokeWidth="1.4" strokeLinecap="round" />)
+);
+
+const Excel = svgIcon("spreadsheets", () =>
+  page(
+    "#0D9488",
     <>
-      <path d="M13 3.5c2.2-1.4 5-.9 6.6 1l7.6 9c1.2 1.4 1.2 3.4 0 4.8l-4.4 5.2-11-13z" fill={`url(#${g("a")})`} />
-      <path d="M11.8 10.5l11 13-3.4 4c-1.6 1.9-4.4 2.4-6.6 1L5 23.7C3 22.4 2.2 20 3 17.8z" fill={`url(#${g("b")})`} />
-      <path d="M13 3.5L5 8.5C3.4 9.5 2.8 11.4 3 13.2v4.6l8.8-7.3z" fill={`url(#${g("c")})`} />
-    </>
-  ),
-  (g) => (
-    <>
-      {lin(g("a"), "#F97316", "#DB2777", "1", "1")}
-      {lin(g("b"), "#7C3AED", "#2563EB", "1", "1")}
-      {lin(g("c"), "#EF4444", "#C026D3", "0", "1")}
+      <rect x="8.5" y="17.5" width="14" height="9" fill="#fff" stroke="#0D9488" strokeWidth="1.1" />
+      <path d="M8.5 20.5h14M8.5 23.5h14M13.2 17.5v9M17.9 17.5v9" stroke="#0D9488" strokeWidth="1.1" />
     </>
   )
 );
 
-const Chrome = svgIcon("chrome", () => (
+const ProjectApp = svgIcon("project-plans", () =>
+  page(
+    "#9333EA",
+    <>
+      <rect x="8.5" y="18" width="7" height="2.2" rx="1" fill="#A855F7" />
+      <rect x="12" y="21.4" width="8" height="2.2" rx="1" fill="#F59E0B" />
+      <rect x="16.5" y="24.8" width="6" height="2.2" rx="1" fill="#10B981" />
+    </>
+  )
+);
+
+const Teams = svgIcon("team-chat", () => (
   <>
-    <circle cx="16" cy="16" r="13.5" fill="#22C55E" />
-    <path d="M16 2.5a13.5 13.5 0 0 1 11.7 6.75H16a6.75 6.75 0 0 0-5.85 3.4L4.3 9.25A13.5 13.5 0 0 1 16 2.5z" fill="#EF4444" />
-    <path d="M27.7 9.25A13.5 13.5 0 0 1 16 29.5l5.85-10.1A6.75 6.75 0 0 0 21.85 12.6z" fill="#FACC15" />
-    <circle cx="16" cy="16" r="6.3" fill="#fff" />
-    <circle cx="16" cy="16" r="4.9" fill="#3B82F6" />
+    <path d="M4 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4.5 3.8V18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#0284C7" />
+    <path d="M13 13h14a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-1.5v3.8L21 24.5h-8a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2z" fill="#38BDF8" stroke="#fff" strokeWidth="1.2" />
+    <path d="M6.5 10.5h10M6.5 13.5h6" stroke="#E0F2FE" strokeWidth="1.4" strokeLinecap="round" />
   </>
 ));
 
-const Slack = svgIcon("slack", () => (
+const OneDrive = svgIcon("cloud-storage", () => (
   <>
-    <rect x="12" y="2.5" width="5" height="13" rx="2.5" fill="#36C5F0" />
-    <rect x="2.5" y="15" width="13" height="5" rx="2.5" fill="#E01E5A" />
-    <rect x="15" y="16.5" width="5" height="13" rx="2.5" fill="#ECB22E" />
-    <rect x="16.5" y="12" width="13" height="5" rx="2.5" fill="#2EB67D" />
+    <path d="M9.5 25A6.5 6.5 0 0 1 8.6 12.1 8.5 8.5 0 0 1 25 13.6 5.7 5.7 0 0 1 24.5 25z" fill="#64748B" />
+    <path d="M16 23v-7.5M12.8 18.6L16 15.4l3.2 3.2" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </>
 ));
 
-const Zoom = svgIcon("zoom", () => (
+const Microsoft365 = svgIcon("office-suite", () => (
   <>
-    <rect x="2.5" y="2.5" width="27" height="27" rx="8" fill="#2D8CFF" />
-    <rect x="7" y="11" width="12.5" height="10" rx="2.5" fill="#fff" />
-    <path d="M20.5 14.5l4.5-3v9l-4.5-3z" fill="#fff" />
+    <path d="M16 3l12 6-12 6L4 9z" fill="#6366F1" />
+    <path d="M4 15.5l12 6 12-6" fill="none" stroke="#14B8A6" strokeWidth="2.4" strokeLinejoin="round" />
+    <path d="M4 21.5l12 6 12-6" fill="none" stroke="#F59E0B" strokeWidth="2.4" strokeLinejoin="round" />
   </>
 ));
 
-const AcrobatReader = svgIcon("acrobat-reader", () => (
+const Chrome = svgIcon("web-browser", () => (
   <>
-    <rect x="3" y="3" width="26" height="26" rx="6" fill="#DC2626" />
-    <path d="M9 23c2.5-4 4.5-9 4.5-13 0-1.5 1.5-1.5 1.5 0 0 4 3.5 8.5 8 10 1.2.4 1 1.6-.2 1.4-5-.8-10 .2-13.4 2.6" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round" />
+    <circle cx="16" cy="16" r="12.5" fill="#0EA5E9" />
+    <path d="M3.5 16h25M16 3.5c-4.2 4-4.2 21 0 25M16 3.5c4.2 4 4.2 21 0 25M6 9.5h20M6 22.5h20" fill="none" stroke="#E0F2FE" strokeWidth="1.3" />
+    <circle cx="16" cy="16" r="12.5" fill="none" stroke="#0369A1" strokeWidth="1.2" />
   </>
 ));
 
-const PowerBi = svgIcon("power-bi", () => (
+const Slack = svgIcon("chat-workspace", () => (
   <>
-    <rect x="17" y="4" width="8" height="24" rx="2" fill="#E8B400" />
-    <rect x="11.5" y="10" width="8" height="18" rx="2" fill="#F2C811" />
-    <rect x="6" y="16" width="8" height="12" rx="2" fill="#FCD34D" />
+    <path d="M6 5h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H13l-6 5v-5H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#059669" />
+    <circle cx="10.5" cy="14" r="1.9" fill="#fff" />
+    <circle cx="16" cy="14" r="1.9" fill="#fff" />
+    <circle cx="21.5" cy="14" r="1.9" fill="#fff" />
   </>
 ));
 
-const CreativeCloud = svgIcon("creative-cloud", () => (
+const Zoom = svgIcon("video-meetings", () => (
   <>
-    <rect x="3" y="3" width="26" height="26" rx="6" fill="#DA1F26" />
-    <path d="M12.5 12a4 4 0 1 0 0 8c3.5 0 3.5-8 7-8a4 4 0 1 1 0 8" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+    <rect x="2.5" y="9" width="18" height="14" rx="3" fill="#0F766E" />
+    <path d="M21.5 14l7-4.5v13l-7-4.5z" fill="#14B8A6" />
+    <circle cx="11.5" cy="16" r="3.6" fill="none" stroke="#CCFBF1" strokeWidth="1.6" />
+  </>
+));
+
+const AcrobatReader = svgIcon("pdf-reader", () =>
+  page(
+    "#E11D48",
+    <text x="15.5" y="25" textAnchor="middle" fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize="6.5" fontWeight="700" fill="#BE123C">PDF</text>
+  )
+);
+
+const PowerBi = svgIcon("analytics", () => (
+  <>
+    <rect x="3" y="4" width="26" height="24" rx="3" fill="#1E1B4B" />
+    <path d="M7 23.5h18" stroke="#6366F1" strokeWidth="1.2" />
+    <path d="M7.5 20l5-5 4 3 7-8" fill="none" stroke="#22D3EE" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="12.5" cy="15" r="1.5" fill="#F472B6" />
+    <circle cx="16.5" cy="18" r="1.5" fill="#F472B6" />
+    <circle cx="23.5" cy="10" r="1.5" fill="#F472B6" />
+  </>
+));
+
+const CreativeCloud = svgIcon("design-tools", () => (
+  <>
+    <path d="M16 3.5C8.5 3.5 3 9 3 15.5S8 27.5 14.5 27.5c2 0 2.6-1.4 1.8-2.8-.9-1.6.2-3.2 2-3.2H22c4 0 7-2.6 7-6.6C29 8.7 23.3 3.5 16 3.5z" fill="#F59E0B" />
+    <circle cx="9.5" cy="15" r="2" fill="#E11D48" />
+    <circle cx="12.5" cy="9.5" r="2" fill="#2563EB" />
+    <circle cx="19" cy="8.5" r="2" fill="#16A34A" />
+    <circle cx="23.5" cy="13" r="2" fill="#9333EA" />
   </>
 ));
 

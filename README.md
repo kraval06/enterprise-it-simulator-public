@@ -14,13 +14,16 @@ It is meant for people learning or practicing IT support and systems administrat
 and anyone who wants hands-on practice with directory, endpoint, network and ticketing work without access to a real
 corporate environment. Everything runs on your own computer; the whole IT environment is simulated.
 
-> **Disclaimer.** Enterprise IT Simulator is an independent, non-commercial training project. It is not affiliated
-> with, endorsed by, or sponsored by Microsoft, ServiceNow, Workday, SAP Concur, Oracle, or any other vendor whose
-> products are named or imitated in the simulation. Windows, Active Directory, Microsoft Entra ID, Intune and
-> Microsoft 365 are trademarks of Microsoft Corporation; other product names are trademarks of their respective owners
-> and are used only to describe what the simulation models. The organizations, people, devices and data in the
-> simulator are fictional; any resemblance to real organizations or persons is coincidental. No real systems are
-> contacted or changed.
+> **Disclaimer.** Enterprise IT Simulator is an independent training project. It is not affiliated with, endorsed by,
+> or sponsored by Microsoft, Google, Salesforce (Slack), Zoom, Adobe, ServiceNow, Workday, SAP, Oracle, or any other
+> company whose products are named or represented in the simulation. Microsoft, Windows, Active Directory, Microsoft
+> Entra, Microsoft Intune, Microsoft 365, Outlook, Teams, OneDrive, PowerShell and Power BI are trademarks of the
+> Microsoft group of companies; other names are trademarks of their respective owners and are used only to identify
+> the products the simulation represents. The simulator shows generic icons, not vendor logos. The organizations,
+> people, devices and data in the simulator are fictional; any resemblance to real organizations or persons is
+> coincidental. The enterprise environment is entirely simulated: its directory, devices, network and tools never
+> connect to or change real Active Directory, Entra ID, Intune, network equipment or workstations. (The application
+> itself uses ordinary connections for its own services, such as its database and, if configured, email.)
 
 ## Features
 

@@ -1025,7 +1025,8 @@ password checks on a freshly seeded throwaway database.
       active app scrolled into view, edge auto-scroll while dragging, never under the tray.
 - [x] Icon registry `src/components/icons/appIcons.tsx`: inline SVG, colourful, used by the
       desktop, taskbar, Start menu and search, window title bars, and every remote surface.
-      Not vendor artwork: drawn approximations.
+      Not vendor artwork: generic symbols for what each tool does (the vendor-style icons
+      and the Windows logo on the Start buttons were replaced for v1.0.0).
 - [x] Remote desktop shortcuts: every built-in Windows tool plus the shortcuts of the
       computer's own SUCCEEDED `SoftwareInstallation` rows (`src/lib/remoteApps.ts`).
       Installed apps open a window whose state comes from live device data
