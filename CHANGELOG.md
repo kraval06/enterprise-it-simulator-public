@@ -4,6 +4,23 @@ Significant milestones only — not every commit. Each entry says what became re
 it was verified, and what tests/build state it left behind. See `CHECKLIST.md` for the
 always-current, exhaustive status; this file is the chronological narrative.
 
+## v1.0.1: Documentation corrections (2026-12-10)
+
+A documentation-only patch release. No application code, behavior, dependencies, database schema, Docker or
+deployment configuration changed; internal identifiers (`MRTA_*` environment variables, the `io.mrta` Java package,
+the `mrta` database, roles and Compose project) are intentionally unchanged.
+
+- `CHECKLIST.md`: the fictional organization and domain now read Northstar Technologies / `corp.northstar.test`
+  (MRTA noted as the pre-rebrand default); a private working-copy path was replaced with a reference to this
+  repository; the organization-migration note distinguishes newly seeded databases from ones created before the
+  rebrand.
+- `ORG-MIGRATION.md`: says that databases created before the rebrand keep the MRTA identity until migrated, while a
+  newly seeded `prisma/dev.db` is Northstar.
+- `docs/REBRAND.md`: marked as a historical record of the maintainer's original working copy; the repository-history
+  statement now says the public history starts from a single initial commit rather than consisting of one.
+- `README.md`: links to GitHub Releases and `CHANGELOG.md`.
+- `package.json` and `package-lock.json`: version 1.0.1.
+
 ## v1.0.0: First public release (2026-12-10)
 
 The first versioned release. It collects the work recorded in the dated entries below; nothing in this entry is new

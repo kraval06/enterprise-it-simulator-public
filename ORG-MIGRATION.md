@@ -1,8 +1,8 @@
 # Organization migration (`npm run org:migrate`, `npm run org:restore`)
 
 A new database simulates **Northstar Technologies** by default (before the rebrand the default was Metro Regional
-Transit Authority, MRTA, which existing databases such as `prisma/dev.db` keep). The product's name, Enterprise IT
-Simulator, never depends on it. The organization's
+Transit Authority, MRTA, which databases created before the rebrand keep until migrated). The product's name,
+Enterprise IT Simulator, never depends on it. The organization's
 identity is no longer hard-coded: it lives in one database row (`OrganizationSettings`) and
 everything that names the organization reads it. These two terminal commands rename it in
 place, keeping all people, devices, tickets, history and passwords. There is intentionally
@@ -20,8 +20,8 @@ place, keeping all people, devices, tickets, history and passwords. There is int
 | Service Desk name | Northstar IT Service Desk | Portal, ticket timeline actor |
 | Portal name | Northstar IT Self-Service | Portal title (follows the short name unless customised) |
 
-The examples below rename the pre-rebrand MRTA identity (as in `prisma/dev.db`) to a Northstar one; any identity
-works the same way.
+The examples below rename the pre-rebrand MRTA identity (as in a database created before the rebrand) to a Northstar
+one; any identity works the same way. A newly seeded `prisma/dev.db` is already Northstar.
 
 Code reads it with `org()` and the builders in `src/lib/org.ts` (`emailFor`, `upnFor`,
 `distinguishedName`, `ouPath`, `srv("DC01")`, `fqdn`, `headquarters`, …). Scenario text uses

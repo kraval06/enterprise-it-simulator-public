@@ -24,7 +24,8 @@ session-by-session narrative.
   Every *unimplemented* button opens a window that honestly states "not implemented yet
   — Phase N" (see `src/components/desktop/NotImplemented.tsx` and `appRegistry.tsx`) —
   there are no fake success toasts or disconnected forms anywhere in the codebase.
-- ✅ Fictional org only — `corp.mrta.test`, no real tenant/API dependencies.
+- ✅ Fictional org only — `corp.northstar.test` (`corp.mrta.test` before the rebrand), no real tenant/API
+  dependencies.
 
 ## 2. Technology Stack
 
@@ -197,7 +198,8 @@ rules, printers/drivers, Windows Update, restart/shutdown, driver diagnosis):**
 
 ## 4. Active Directory Users and Computers
 
-- ✅ Domain: `corp.mrta.test`, fictional org "Metro Regional Transit Authority"
+- ✅ Domain: `corp.northstar.test`, fictional org "Northstar Technologies" (before the rebrand the default was
+  `corp.mrta.test`, "Metro Regional Transit Authority"; see `docs/REBRAND.md`)
 - ✅ 17 Organizational Units seeded, including all of: Headquarters, Information
   Technology, Human Resources, Finance, Operations, Transportation, Customer Service,
   Network Services, Field Support, Disabled Accounts, Computers, Servers, Security
@@ -910,7 +912,7 @@ output).
 - ✅ Rule 9 (automated tests for critical workflows) — `tests/admin-workflows.test.ts`,
   5/5 passing, exercises real service functions against the real DB, not mocks
 - ✅ Rule 10 (launchable locally with clear setup) — `README.md` has exact commands
-- ✅ Rule 11 (all source/config provided) — yes, full repo in `~/mrta-helpdesk-simulator`
+- ✅ Rule 11 (all source/config provided) — yes, full source in this repository
 - ✅ Rule 12 (track incomplete features explicitly) — this document
 - ✅ Rule 13 (don't claim done until tested) — every ✅ above was verified this session,
   either by automated test or live curl walkthrough recorded in the transcript
@@ -1181,7 +1183,8 @@ Schema: `20261111200000_ticket_events_and_automation_runs` (two CREATE TABLEs).
 
 ## 28. Organization migration utility (session 29)
 
-Full procedure: `ORG-MIGRATION.md`. The real `prisma/dev.db` is still MRTA.
+Full procedure: `ORG-MIGRATION.md`. A newly seeded `prisma/dev.db` is Northstar; databases created before the
+rebrand keep MRTA until migrated.
 
 - [x] Central organization settings (`OrganizationSettings` row, additive migration
       `20261111210000_organization_settings`): name, short name, email domain, AD domain,

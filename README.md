@@ -51,6 +51,9 @@ corporate environment. Everything runs on your own computer; the whole IT enviro
 All of these act on simulated data only: the simulator does not connect to real Active Directory, Entra ID, Intune,
 printers, networks or computers.
 
+Releases are published on [GitHub Releases](https://github.com/kraval06/enterprise-it-simulator-public/releases);
+[CHANGELOG.md](CHANGELOG.md) describes what changed in each version.
+
 `CHECKLIST.md` lists what is implemented, item by item, including partial items (🟡) and known simplifications;
 `CHANGELOG.md` is the chronological record. Some early `CHECKLIST.md` sections were written before the move to Spring
 Boot and PostgreSQL and describe the legacy backend.
