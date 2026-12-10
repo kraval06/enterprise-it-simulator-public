@@ -111,7 +111,7 @@ Never point Prisma at the Postgres database: Flyway alone owns that schema.
 |---|---|---|
 | Backend unit + integration | `scripts/backend.sh test` | Testcontainers starts its own Postgres; ~3 min |
 | One backend test class | `scripts/backend.sh test -Dtest=SnapshotIT` | |
-| Legacy TypeScript tests | `npm test` | throwaway SQLite in the temp dir; never touches `prisma/dev.db` |
+| Legacy TypeScript tests | `npm test` | throwaway SQLite in the temp dir; never touches `prisma/dev.db`. Needs `MRTA_ADMIN_PASSWORD` (any value, in `.env` or the shell) for the seeded administrator; not `AUTH_SECRET`, Docker or other services |
 | Type check, lint | `npx tsc --noEmit -p .`, `npx eslint src prisma/seed.ts tests` | |
 | Browser walk-through, Spring | `npm run build && npm run test:browser` | needs the compose backend; creates and deletes its own account's environment |
 | Browser walk-through, legacy | `npm run build:legacy && npm run test:browser:legacy` | on a copy of `dev.db` |

@@ -1,7 +1,7 @@
 {
   "name": "enterprise-it-simulator",
   "description": "An interactive enterprise IT training platform for realistic help desk troubleshooting, systems administration, and infrastructure management.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "license": "MIT",
   "engines": {

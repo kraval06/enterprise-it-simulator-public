@@ -4,6 +4,53 @@ Significant milestones only — not every commit. Each entry says what became re
 it was verified, and what tests/build state it left behind. See `CHECKLIST.md` for the
 always-current, exhaustive status; this file is the chronological narrative.
 
+## v1.0.0: First public release (2026-12-10)
+
+The first versioned release. It collects the work recorded in the dated entries below; nothing in this entry is new
+behavior beyond them. The whole IT environment is simulated: no real directory, endpoint, network or computer is
+contacted or changed.
+
+- **Cross-platform local installation.** `npm install` then `npm run setup` on Windows, macOS and Linux, needing only
+  Node.js 22+ and Docker (Docker Desktop, or Docker Engine with Compose 2.20+). `npm run stop`, `npm run status` and
+  `npm run reset` (typed confirmation) manage the installation; ports are configurable and busy ports are reported,
+  never freed. No `.env`, Java, Maven, PostgreSQL or separate Prisma install is needed to run it.
+- **Docker-based stack and database initialization.** PostgreSQL 17, the Spring Boot 4.2 backend (Java 21) and the
+  Next.js 16 frontend run as their own Docker Compose project with their own volumes. Flyway creates the schema, and
+  the baseline training organization (the fictional Northstar Technologies) is installed on the first run; later runs
+  keep every account, environment and snapshot. A production compose file (Caddy, amd64/arm64 images) is included;
+  deployment on a live cloud instance has not been validated.
+- **Accounts and authentication.** Platform accounts (email and a password of 12+ characters, bcrypt), sessions
+  stored in PostgreSQL that end 7 days after sign-in, account settings and deletion, and Platform Administrators.
+  Registered accounts are deleted after 7 consecutive days without qualifying activity.
+- **Local email and password reset.** Without a mail server, verification and password-reset mail stays in a
+  development outbox that only the local computer can read (`npm run dev:outbox`); reset links work once, for one
+  hour. Email verification is off locally and can be required where SMTP is configured.
+- **Guest demo mode.** "Try Guest Demo" creates a temporary, restricted account with its own environment, signed
+  straight into the simulator and deleted after 24 hours.
+- **Simulated enterprise IT tools.** A Windows 11-style desktop; Active Directory Users and Computers with Group
+  Policy; an Entra-style admin center; an Intune-style console with compliance evaluation; Remote Desktop sessions
+  with per-device tools; a PowerShell/CMD terminal; network administration and monitoring; printers; file shares with
+  share and NTFS permissions; a Knowledge Base; an employee self-service portal; administrator and technician staff
+  logins.
+- **Troubleshooting scenarios and training.** A Service Desk fed by 100+ scenarios, each applying a real simulated
+  fault with a resolution check; Easy/Medium/Hard sessions with adaptive ticket arrival, hints and scored results;
+  major incidents and Automated Support. The "Drive-map GPO targeted to the wrong group" scenario now picks only
+  employees its fault can affect, in both backends, with a regression test (entry below).
+- **Windows compatibility.** Line endings for container files fixed through `.gitattributes`; npm scripts, the
+  baseline build and `npm test` run tools through Node instead of shell shims; SQLite paths and URLs work with Windows
+  paths; Prisma Client is generated when `npm install` left it missing; the organization tools' open-database check
+  works on Windows and refuses to proceed when it can't check.
+- **Security and isolation.** One isolated environment per trainee (ownership checks, scoped queries, composite keys
+  and PostgreSQL row-level security that the application's database role can't bypass); the local stack binds to
+  `127.0.0.1` only and never acts on other Docker projects; the development outbox and local mail links are refused
+  outside a loopback connection or in production configuration; vulnerable transitive npm dependencies updated;
+  concurrency failures under load fixed in both backends.
+- **Known platform-testing limitations.** The full fresh installation with Docker has been rehearsed end to end on
+  macOS. On Windows, automated CI covers dependency installation, the installer scripts, the baseline build and
+  `npm test`, but GitHub's Windows runners can't run Linux containers, so the Docker installation on Windows Docker
+  Desktop **has not yet been validated end to end**. On Linux, CI runs the lint, builds and both test suites, but a
+  fresh `npm run setup` installation has not been rehearsed end to end. See `README.md`, "Known limitations".
+
 ## 2026-12-10: "Drive-map GPO targeted to the wrong group" picks only people it can affect
 
 - The scenario retargets a department's drive item to the share's Read group. Its picker didn't exclude employees

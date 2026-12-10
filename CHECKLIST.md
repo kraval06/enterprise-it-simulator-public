@@ -30,20 +30,31 @@ session-by-session narrative.
 
 - ✅ Frontend: React 19 + TypeScript + Tailwind CSS v4
 - ✅ Framework: Next.js 16 (App Router)
-- ✅ Backend: Next.js Route Handlers (`src/app/api/**`)
-- ✅ Database: Prisma 6.19.3 ORM
-- 🟡 **SQLite is the active database** (the spec's documented fallback), not Postgres.
-  Schema uses only SQLite-compatible Prisma features so the swap is mechanical — see
-  `docker-compose.yml` for the optional local Postgres container and exact swap steps.
-  Postgres has not been tested against this schema yet.
+- ✅ Backend (default, since the 2026-12-02 migration): Spring Boot 4.2 on Java 21 (`backend/`)
+- ✅ **Database: PostgreSQL 17** for the default application. `npm run setup` and
+  `docker-compose.yml` run it in Docker; Flyway owns the schema
+  (`backend/src/main/resources/db/migration/`), with one isolated environment per trainee
+  (composite keys, scoped queries, row-level security). The backend's integration tests
+  start their own PostgreSQL 17 through Testcontainers.
+- ✅ **SQLite remains in use for the legacy backend and some tooling only**: the legacy
+  Next.js Route Handlers (`src/app/api/**`, Prisma 6.19.3 ORM, `prisma/dev.db`, selected
+  with `MRTA_BACKEND=legacy` for rollback); `npm test`, which runs the legacy service tests
+  on a throwaway SQLite database; the baseline build, which seeds a throwaway SQLite
+  database that `npm run setup` then imports into PostgreSQL; and the legacy organization
+  migration tools (`org:migrate` / `org:restore`). Prisma is never pointed at PostgreSQL.
+  (Until the migration, SQLite was the only database; the sections below describe that
+  legacy implementation where they name Prisma or SQLite.)
 - 🟡 UI: Tailwind + Lucide icons implemented. shadcn/ui components were **not** adopted —
   hand-rolled Tailwind components were used instead for speed; functionally equivalent,
   but no shadcn primitives are in the tree.
 - ✅ State management: Zustand (`src/store/windowStore.ts`, `toastStore.ts`)
 - ✅ Desktop interface: custom Windows-11-inspired window manager (`src/components/desktop`)
 - ✅ Terminal: xterm.js (`src/components/apps/terminal/`, section 10)
-- ✅ Authentication: local simulated administrator login (bcrypt + signed JWT session)
-- ✅ Docker Compose present (optional, Postgres)
+- ✅ Authentication: platform accounts with sessions stored in PostgreSQL (Spring Session
+  JDBC), then the simulated organization's login; the legacy backend has only the local
+  simulated administrator login (bcrypt + signed JWT session)
+- ✅ Docker Compose: the default way to run the application (PostgreSQL, backend,
+  frontend); `deploy/compose.prod.yml` for production
 - ✅ No paid APIs/subscriptions required
 
 ## 3. Windows 11 Desktop Simulation
@@ -855,7 +866,7 @@ the UI flows were also exercised in headless Chrome against the production build
   job queue/table polled independently of any request — device check-ins (the
   passive `lastCheckIn` bump, distinct from the manual "Sync" action above) still
   complete instantly. A real job queue is a bigger
-  architectural change; see `TOMORROW.md`'s "genuinely optional" section.
+  architectural change; it was a "genuinely optional" item in the development backlog (not published).
 - ✅ Persists across browser refresh and server restart — **verified live this session**
   (killed and restarted the production server mid-session; all mutations survived)
 
@@ -924,7 +935,8 @@ Device Manager drivers, Registry Editor, `sfc`/`DISM`, service startup types, an
 limited employee persona (self-service portal). **Phase 7 ✅** — every item tracked for it
 in this checklist is implemented and verified. Remaining 🟡 entries elsewhere are
 documented simplifications (e.g. synchronous simulated latency instead of a job queue,
-SQLite instead of Postgres), not missing features.
+SQLite instead of Postgres, since resolved: the default backend has used PostgreSQL since
+the 2026-12-02 Spring Boot migration), not missing features.
 
 ## 21. Acceptance Tests
 
@@ -964,7 +976,7 @@ GPO-to-Computers-OU linking gap have all also been closed. What remains (tracked
 honestly, not hidden) is narrower still: some deeper modeling gaps noted inline throughout this
 document (local users/groups, individual firewall rules, domain join/removal as an
 interactive action, a real background job queue rather than request/response-
-synchronous simulated latency). See `TOMORROW.md` for the prioritized remainder.
+synchronous simulated latency). The prioritized remainder was kept in a development backlog that is not published.
 
 ## 23. Advanced Enterprise Troubleshooting Expansion (session 24)
 
