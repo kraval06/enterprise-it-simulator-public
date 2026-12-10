@@ -7,16 +7,17 @@
  */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PrismaClient, type Operator } from "@prisma/client";
+import { nodeCli, sqliteFileUrl } from "../scripts/lib/node-cli.mjs";
 import { PRODUCT_NAME } from "../src/lib/product";
 import { appTitle, domainProblem, emailFor, fqdn, hostnamePrefixProblem, identityProblems, org, srv, upnFor, type OrgIdentity } from "../src/lib/org";
 import { ensureOrganization, identityOf, loadOrganization } from "../src/server/services/organizationService";
 import { applyMigration, identifierReplacer, MigrationError, planMigration } from "../src/server/services/organizationMigrationService";
-import { createVerifiedBackup, listBackups, processesHolding, restoreBackup, sha256File, sqlitePathFromUrl, summarizeDatabase, verifyBackup } from "../src/server/services/databaseBackupService";
+import { checkDatabaseHolders, createVerifiedBackup, listBackups, restoreBackup, sha256File, sqlitePathFromUrl, summarizeDatabase, verifyBackup } from "../src/server/services/databaseBackupService";
 import { generateScenarioTicket } from "../src/server/scenarios/engine";
 import { createRng } from "../src/lib/rng";
 import { ensureSystemOperator } from "../src/server/services/systemOperator";
@@ -82,7 +83,8 @@ async function migrate(to: OrgIdentity, label: string) {
 /** Run an npm script as a child process with piped answers. */
 function runCli(script: string, args: string[], input: string, env: Record<string, string>): Promise<{ code: number; out: string }> {
   return new Promise((resolve) => {
-    const child = spawn(join(ROOT, "node_modules", ".bin", "tsx"), [join(ROOT, "scripts", script), ...args], { cwd: ROOT, env: { ...process.env, ...env }, stdio: ["pipe", "pipe", "pipe"] });
+    const tsx = nodeCli("tsx", [join(ROOT, "scripts", script), ...args], { root: ROOT }); // node + tsx's entry point, on every OS
+    const child = spawn(tsx.command, tsx.args, { cwd: ROOT, env: { ...process.env, ...env }, stdio: ["pipe", "pipe", "pipe"] });
     let out = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (out += d));
@@ -156,7 +158,7 @@ test("[org] identifier rules: exact identifiers only; asset tags and env names u
 test("[org] dry run: the CLI previews and leaves the database byte-identical", async () => {
   const copy = await copyDb("dry-run");
   const sum = sha256File(copy);
-  const { code, out } = await runCli("org-migrate.ts", ["--dry-run"], "Northstar Regional Services\nNorthstar\nnorthstar.example\ncorp.northstar.example\nNST\n\n", { DATABASE_URL: `file:${copy}`, MRTA_BACKUP_DIR: join(work, "dry-backups") });
+  const { code, out } = await runCli("org-migrate.ts", ["--dry-run"], "Northstar Regional Services\nNorthstar\nnorthstar.example\ncorp.northstar.example\nNST\n\n", { DATABASE_URL: sqliteFileUrl(copy), MRTA_BACKUP_DIR: join(work, "dry-backups") });
   assert.equal(code, 0, out);
   assert.match(out, /Employee identities affected \.+ \d+/);
   assert.match(out, /Computer hostnames \(AD \+ Intune\) \.+ \d+/);
@@ -165,7 +167,7 @@ test("[org] dry run: the CLI previews and leaves the database byte-identical", a
   assert.equal(sha256File(copy), sum, "byte-identical after the dry run");
   assert.equal(existsSync(join(work, "dry-backups")), false, "a dry run takes no backup");
   // Invalid answers are re-asked, not accepted.
-  const bad = await runCli("org-migrate.ts", ["--dry-run"], "X\nX\nbad_domain.example\nx.example\nx.example\nTOOLONGPREFIX\nXX\n\n", { DATABASE_URL: `file:${copy}` });
+  const bad = await runCli("org-migrate.ts", ["--dry-run"], "X\nX\nbad_domain.example\nx.example\nx.example\nTOOLONGPREFIX\nXX\n\n", { DATABASE_URL: sqliteFileUrl(copy) });
   assert.match(bad.out, /letters, digits and hyphens/);
   assert.match(bad.out, /15-character/);
   assert.equal(sha256File(copy), sum);
@@ -365,20 +367,26 @@ test("[org] backups: verified, refused when tampered, restorable; the restore CL
   // A tampered backup is refused.
   const tampered = { ...first, file: join(work, "tampered.db") };
   copyFileSync(first.file, tampered.file);
-  spawnSync("sqlite3", [tampered.file, "UPDATE Employee SET jobTitle = jobTitle || ' ' WHERE rowid = 1"]);
+  // Through Prisma rather than the sqlite3 command-line tool, which isn't installed everywhere (Windows).
+  const tamper = new PrismaClient({ datasources: { db: { url: sqliteFileUrl(tampered.file) } } });
+  try {
+    assert.equal(await tamper.$executeRawUnsafe(`UPDATE Employee SET jobTitle = jobTitle || ' ' WHERE rowid = 1`), 1);
+  } finally {
+    await tamper.$disconnect();
+  }
   assert.ok((await verifyBackup(tampered)).some((p) => /checksum/.test(p)));
   await assert.rejects(restoreBackup(tampered, target), /does not verify/);
 
   // The CLI: lists, shows both sides, needs RESTORE, takes a safety backup, verifies.
   const cliDb = await copyDb("restore-cli");
-  const env = { DATABASE_URL: `file:${cliDb}`, MRTA_BACKUP_DIR: join(work, "backups") };
+  const env = { DATABASE_URL: sqliteFileUrl(cliDb), MRTA_BACKUP_DIR: join(work, "backups") };
   const cancelled = await runCli("org-restore.ts", [], `${backups.length}\nno\n`, env);
   assert.match(cancelled.out, /What will be overwritten[\s\S]*Polaris Services Agency[\s\S]*Will be replaced by[\s\S]*Metro Regional Transit Authority/);
   assert.match(cancelled.out, /Cancelled\. Nothing was changed/);
   const done = await runCli("org-restore.ts", [], `${backups.length}\nRESTORE\n`, env);
   assert.equal(done.code, 0, done.out);
   assert.match(done.out, /Restored and verified: Metro Regional Transit Authority/);
-  const check = new PrismaClient({ datasources: { db: { url: `file:${cliDb}` } } });
+  const check = new PrismaClient({ datasources: { db: { url: sqliteFileUrl(cliDb) } } });
   try {
     assert.equal((await summarizeDatabase(check)).organization?.shortName, "MRTA");
   } finally {
@@ -387,15 +395,37 @@ test("[org] backups: verified, refused when tampered, restorable; the restore CL
   assert.ok(listBackups(join(work, "backups")).some((b) => /before restoring/.test(b.reason)), "a safety backup of the overwritten database was taken");
 });
 
+// This copy is Polaris (the live DB's identity), so these answers are a real change.
+const NORTHSTAR_ANSWERS = "Northstar Regional Services\nNorthstar\nnorthstar.example\ncorp.northstar.example\nNST\n\nNorthstar\n";
+
+test("[org] the CLI refuses, changing nothing, when it can't check whether the database is open (no lsof)", async (t) => {
+  // Windows asks the Restart Manager through PowerShell at its system path, which PATH doesn't affect; its failure
+  // cases are covered in tests/database-safety.test.ts.
+  if (process.platform === "win32") return t.skip("macOS/Linux: lsof");
+  const db = await copyDb("cli-no-check");
+  const sum = sha256File(db);
+  const env = { DATABASE_URL: sqliteFileUrl(db), MRTA_BACKUP_DIR: join(work, "no-check-backups"), PATH: mkdtempSync(join(work, "empty-path-")) };
+  const refused = await runCli("org-migrate.ts", [], NORTHSTAR_ANSWERS, env);
+  assert.notEqual(refused.code, 0);
+  assert.match(refused.out, /Couldn't check whether another program has the database open: the lsof command isn't installed[\s\S]*Nothing was changed/);
+  assert.equal(sha256File(db), sum, "byte-identical");
+  assert.equal(existsSync(join(work, "no-check-backups")), false, "not even a backup was taken");
+});
+
 test("[org] the CLI refuses to apply while another process has the database open, then applies on confirmation", async () => {
   const db = await copyDb("cli-apply");
-  const env = { DATABASE_URL: `file:${db}`, MRTA_BACKUP_DIR: join(work, "cli-backups") };
-  const answers = "Northstar Regional Services\nNorthstar\nnorthstar.example\ncorp.northstar.example\nNST\n\nNorthstar\n";
-  // This copy is Polaris (the live DB's identity), so these answers are a real change.
-  const holder = spawn("tail", ["-f", db], { stdio: "ignore" });
+  const env = { DATABASE_URL: sqliteFileUrl(db), MRTA_BACKUP_DIR: join(work, "cli-backups") };
+  const answers = NORTHSTAR_ANSWERS;
+  // Another process holding the file open: a Node process (portable; was `tail -f`) that reports once it has it.
+  // Detected with lsof on macOS/Linux and the Restart Manager on Windows.
+  const holder = spawn(process.execPath, ["-e", "require('node:fs').openSync(process.argv[1], 'r'); console.log('open'); setInterval(() => {}, 1 << 30);", db], { stdio: ["ignore", "pipe", "ignore"] });
   try {
-    await new Promise((r) => setTimeout(r, 300));
-    assert.ok(processesHolding(db).some((p) => p.pid === holder.pid));
+    await new Promise<void>((resolve, reject) => {
+      holder.stdout!.once("data", () => resolve());
+      holder.once("exit", (code) => reject(new Error(`the file-holding process exited early (${code})`)));
+    });
+    const check = checkDatabaseHolders(db);
+    assert.ok(check.ok && check.holders.some((p) => p.pid === holder.pid), JSON.stringify(check));
     const sum = sha256File(db);
     const refused = await runCli("org-migrate.ts", [], answers, env);
     assert.notEqual(refused.code, 0);
@@ -413,7 +443,7 @@ test("[org] the CLI refuses to apply while another process has the database open
   assert.match(applied.out, /integrity ok · counts match · sha256 [0-9a-f]{64}/);
   const manifest = listBackups(join(work, "cli-backups"))[0];
   assert.ok(manifest && JSON.parse(readFileSync(`${manifest.file}.json`, "utf8")).sha256 === manifest.sha256);
-  const check = new PrismaClient({ datasources: { db: { url: `file:${db}` } } });
+  const check = new PrismaClient({ datasources: { db: { url: sqliteFileUrl(db) } } });
   try {
     assert.equal((await summarizeDatabase(check)).organization?.shortName, "Northstar");
     assert.equal(await check.device.count({ where: { hostname: { startsWith: "PLR-" } } }), 0);

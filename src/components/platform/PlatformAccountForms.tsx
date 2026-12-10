@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { api, ApiError, hardNavigate } from "./platformApi";
+import DevMailShortcut from "./DevMailShortcut";
+import type { DevMailHelp } from "@/lib/backend";
 
 const input = "w-full rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#1e3799] focus:outline-none";
 const submit = "flex w-full items-center justify-center gap-2 rounded bg-[#1e3799] py-2 text-sm font-semibold text-white hover:bg-[#0c2461] disabled:opacity-60";
@@ -14,7 +16,7 @@ function message(err: unknown) {
 }
 
 /** "Forgot password": asks for a reset link. The answer never says whether the address has an account. */
-export function ForgotPasswordForm() {
+export function ForgotPasswordForm({ devMail = null }: { devMail?: DevMailHelp | null }) {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -26,6 +28,7 @@ export function ForgotPasswordForm() {
         <p className="text-sm text-slate-600">
           If <strong>{email}</strong> has an account, a link to choose a new password is on its way. It works once and expires in 1 hour.
         </p>
+        <DevMailShortcut help={devMail} email={email} kind="reset" />
         <p className="text-sm"><Link className="text-[#1e3799] underline" href="/platform/login">Back to sign-in</Link></p>
       </div>
     );

@@ -45,8 +45,8 @@ class RequiredEmailVerificationIT extends PostgresIntegrationTest {
         // A wrong password still gets the generic answer (an unverified address isn't revealed).
         assertThat(new ApiClient(port).post("/api/v1/auth/login", Map.of("email", email, "password", "wrong password!!")).status()).isEqualTo(401);
 
-        // The development outbox (on in this test) shows the mail, link included.
-        var outbox = new ApiClient(port).get("/api/v1/dev/outbox?to=" + email);
+        // The development outbox (on in this test) shows the mail, link included, to a direct local client.
+        var outbox = new ApiClient(port).get("/dev/outbox?format=json&to=" + email);
         assertThat(outbox.status()).isEqualTo(200);
         Matcher m = Pattern.compile("verify-email\\?token=([A-Za-z0-9_-]+)").matcher(outbox.body());
         assertThat(m.find()).isTrue();

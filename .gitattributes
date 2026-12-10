@@ -1,0 +1,21 @@
+# Line endings. The repository stores LF. Without this file, Git for Windows (core.autocrlf=true by default) checks text
+# files out with CRLF, and files that run inside Linux containers break: backend/mvnw ("/bin/sh^M: bad interpreter")
+# during the backend image build, docker/postgres/init-roles.sql meta-commands, and the shell scripts.
+# Everything is checked out as LF on every platform (every editor in use handles LF), except Windows batch files.
+* text=auto eol=lf
+
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary: never touched.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.jar binary
+*.db binary

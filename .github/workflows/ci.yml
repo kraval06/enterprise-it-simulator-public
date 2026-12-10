@@ -1,5 +1,5 @@
-# Continuous integration: lint, both frontend builds, the legacy (Node/Prisma/SQLite) test suite and the Spring Boot
-# backend tests. Every job runs on a fresh GitHub-hosted runner with throwaway data only:
+# Continuous integration: lint, the local installer on Windows and macOS (plus the legacy test suite on Windows), both
+# frontend builds, the legacy (Node/Prisma/SQLite) test suite and the Spring Boot backend tests. Every job runs on a fresh GitHub-hosted runner with throwaway data only:
 #   - the legacy tests seed a temporary SQLite database in the OS temp dir (scripts/run-tests.mjs);
 #   - the Spring tests start their own Postgres 17 and SeaweedFS (S3) containers through Testcontainers;
 #   - the passwords and secrets below are generated per run and are not real credentials.
@@ -43,6 +43,47 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npx prisma generate
       - run: npm run lint
+
+  installer:
+    # What `npm install` + `npm run setup` rely on, on the platforms people install from. These runners can't run the
+    # Linux containers themselves (macOS runners have no Docker; Windows runners use Windows containers), so this checks
+    # line endings as checked out there, the cross-platform npm scripts, setup's refusal without Linux Docker, the
+    # launcher's decisions, and the baseline build (Prisma + SQLite). On Windows it also runs the whole legacy test
+    # suite (npm test: a temporary SQLite database, no Docker or other services). No containers, no secrets.
+    name: Local installer (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      # Git for Windows' default (core.autocrlf=true) applies, so .gitattributes is what keeps container files LF.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsx --test tests/local-stack.test.ts tests/dev-mail-local-only.test.ts tests/node-cli.test.ts tests/prisma-client.test.ts
+      # Starts from an ungenerated Prisma Client (what a failed generate during npm install leaves): the baseline build
+      # must generate it itself, as `npm run setup` relies on. No separate `prisma generate` step on purpose.
+      - run: node scripts/ci/installer-check.mjs --simulate-ungenerated-client
+      # The seed needs an administrator password and the app an AUTH_SECRET: random, masked, for this run only (as in
+      # the Linux legacy-tests job). Git Bash on Windows runners.
+      - name: Generate throwaway test credentials
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          pw="CI-$(openssl rand -hex 16)"; echo "::add-mask::$pw"; echo "MRTA_ADMIN_PASSWORD=$pw" >> "$GITHUB_ENV"
+          secret="$(openssl rand -hex 32)"; echo "::add-mask::$secret"; echo "AUTH_SECRET=$secret" >> "$GITHUB_ENV"
+      # Migrates and seeds a temporary SQLite database, runs tests/*.test.ts, then deletes it.
+      # (macOS is left out: Linux already runs the suite below.)
+      - name: Legacy test suite (npm test)
+        if: runner.os == 'Windows'
+        run: npm test
 
   frontend-build:
     name: Frontend build (${{ matrix.backend }})

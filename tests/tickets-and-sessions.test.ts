@@ -11,6 +11,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { nodeCli } from "../scripts/lib/node-cli.mjs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PrismaClient, type Operator, type Ticket } from "@prisma/client";
@@ -432,7 +433,8 @@ test("[14.7] the closure countdown is a persisted server-side deadline: a separa
   await runLifecycleSweep(() => new Date(Date.now() - 61_000));
   assert.equal((await reload(ticket.id)).status, "RESOLVED");
   const script = `import { runLifecycleSweep } from "./src/server/services/ticketLifecycleService"; runLifecycleSweep().then((r) => { console.log(JSON.stringify(r)); process.exit(0); });`;
-  const { stdout } = await promisify(execFile)("npx", ["tsx", "-e", script], { cwd: process.cwd() });
+  const tsx = nodeCli("tsx", ["-e", script], { root: process.cwd() }); // node + tsx's entry point: no npx/.cmd shim
+  const { stdout } = await promisify(execFile)(tsx.command, tsx.args, { cwd: process.cwd() });
   assert.ok(JSON.parse(stdout.trim().split("\n").pop()!).closed.includes(ticket.number));
   assert.equal((await reload(ticket.id)).status, "CLOSED");
 });

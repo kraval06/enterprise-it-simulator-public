@@ -25,7 +25,7 @@ async function main() {
   const { DEFAULT_ORG, domainProblem, hostnamePrefixProblem, identityProblems, shortNameProblem, textProblem, setOrgCache } = await import("@/lib/org");
   const { readOrganization, identityOf } = await import("@/server/services/organizationService");
   const { planMigration, applyMigration, MigrationError } = await import("@/server/services/organizationMigrationService");
-  const { createVerifiedBackup, defaultBackupDir, processesHolding, sqlitePathFromUrl } = await import("@/server/services/databaseBackupService");
+  const { createVerifiedBackup, databaseInUseProblem, defaultBackupDir, sqlitePathFromUrl } = await import("@/server/services/databaseBackupService");
 
   const url = process.env.DATABASE_URL;
   if (!url) throw new CliAbort("DATABASE_URL is not set (see .env).");
@@ -106,11 +106,9 @@ async function main() {
       return 1;
     }
 
-    // Block concurrent writers: nothing else may have the database open.
-    const holders = processesHolding(dbPath);
-    if (holders.length) {
-      throw new CliAbort(`The database is open in another process — stop the simulator first (Ctrl+C in its terminal, or kill the PID), then run this again. Nothing was changed.\n${holders.map((h) => `  PID ${h.pid} ${h.command}`).join("\n")}`);
-    }
+    // Block concurrent writers: nothing else may have the database open, and "couldn't check" also refuses.
+    const inUse = databaseInUseProblem(dbPath);
+    if (inUse) throw new CliAbort(inUse);
 
     hr("Backup");
     const manifest = await createVerifiedBackup(db, dbPath, backupDir, `before organization migration ${plan.from.shortName} → ${target.shortName}`, `before-org-migration-${target.shortName}`);

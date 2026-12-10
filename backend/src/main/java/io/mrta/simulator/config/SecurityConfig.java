@@ -65,8 +65,11 @@ class SecurityConfig {
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         // Starting a guest demo (challenge, then create); ending one needs the guest's own session.
                         .requestMatchers("/api/v1/guest/info", "/api/v1/guest/challenge", "/api/v1/guest/start").permitAll()
-                        // Development outbox: answers 404 unless mrta.mail.dev-outbox is on (never in production).
-                        .requestMatchers("/api/v1/dev/outbox").permitAll()
+                        // Development mail aids (outbox, local mail links): 404 unless switched on (never in production), and
+                        // then only for a client on this computer connecting directly (LocalOnly checks the connection
+                        // itself). Outside /api so no proxy routes to them. The old /api/v1/dev/outbox always answers 404.
+                        // mail-help only says which aid, if any, the sign-up pages may offer.
+                        .requestMatchers("/dev/outbox", "/dev/local-mail-link", "/api/v1/dev/outbox", "/api/v1/dev/mail-help").permitAll()
                         // Protected platform administration. Never grants access to anyone's environment.
                         .requestMatchers("/api/v1/admin/**").hasRole("PLATFORM_ADMIN")
                         .requestMatchers("/error").permitAll()

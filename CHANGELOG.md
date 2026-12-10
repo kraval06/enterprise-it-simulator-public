@@ -4,6 +4,84 @@ Significant milestones only — not every commit. Each entry says what became re
 it was verified, and what tests/build state it left behind. See `CHECKLIST.md` for the
 always-current, exhaustive status; this file is the chronological narrative.
 
+## 2026-12-10: Cross-platform test runner and organization tools (Windows)
+
+- **`npm test` runs on Windows, macOS and Linux.** `scripts/run-tests.mjs` starts prisma and tsx as
+  `node <entry point>` (`scripts/lib/node-cli.mjs`) instead of `node_modules/.bin` shims, which on Windows are `.cmd`
+  files Node can't start without a shell. The test database URL uses forward slashes. Order, arguments, output and
+  exit codes are unchanged. The baseline build uses the same helper.
+- Tests no longer start `npx`, `.bin/tsx`, `sqlite3` or `tail`: tools run through Node, a backup is tampered with
+  through Prisma, and a Node process holds a file open.
+- **SQLite URLs** come from one helper (`scripts/lib/sqlite-url.mjs`), also in `databaseBackupService`: `file:C:/…`
+  on Windows. `sqlitePathFromUrl` returns the platform's own path form.
+- **`org:migrate` / `org:restore` no longer skip their safety check on Windows.** Before, `lsof` was missing there,
+  so the check found "nobody" and the command went ahead. `checkDatabaseHolders()` asks the Windows Restart Manager
+  (via the system's Windows PowerShell 5.1) on Windows and `lsof` elsewhere. Whenever it can't get an answer (no
+  `lsof`, PowerShell missing, blocked or failing, unexpected output, timeout) it reports why, and both commands
+  refuse with "Couldn't check whether another program has the database open … Nothing was changed". They never
+  close programs or touch data to get past it. On macOS/Linux with `lsof` nothing changes. Without `lsof` they now
+  refuse instead of proceeding.
+- **Prisma Client is generated when missing.** A clean `npm install` can leave only `@prisma/client`'s placeholder:
+  its postinstall ignores a failed `prisma generate` (Windows CI). The seed then failed with "@prisma/client did not
+  initialize yet". The baseline build (and so `npm run setup`) and `npm test` now check
+  `node_modules/.prisma/client` first (`scripts/lib/prisma-client.mjs`: missing, placeholder, or generated from
+  another schema) and generate it with the same Node-run helper. A current client is left alone. CI starts the Windows
+  and macOS installer check from the placeholder state (`--simulate-ungenerated-client`), with no separate generate
+  step.
+- CI: the Windows installer job also runs `npm test` (no Docker), including the real Restart Manager check.
+  New tests: `tests/node-cli.test.ts` and `tests/database-safety.test.ts` (Windows and Unix paths, every failure
+  case of both checks, a real holder process), plus an end-to-end refusal when the check can't run.
+
+## 2026-12-10: One-command local install (Windows and macOS)
+
+- **`npm install` then `npm run setup`** (`scripts/local-stack.mjs`) needs only Node.js 22+ and Docker Desktop. It
+  builds and starts Postgres, the backend and the frontend, waits until they're healthy, installs the baseline
+  organization if it's missing, and prints and opens the address. Also `npm run stop` (data kept), `npm run status`, and
+  `npm run reset` (typed confirmation).
+- **Isolation:** its own Compose project (`enterprise-it-simulator`, recorded in the git-ignored `.local-setup.json`), so
+  its containers, network and volumes are separate. The `mrta`/`mrta-prod` names are refused, and every action first
+  checks that the project's containers were created from this folder. Busy ports are reported with the container or
+  program holding them, never freed. Ports are configurable (`--frontend-port`, `--backend-port`, `--db-port`; Compose
+  `MRTA_FRONTEND_PORT`/`MRTA_BACKEND_PORT`/`MRTA_POSTGRES_PORT`, same defaults as before).
+- **Windows:**
+  - `.gitattributes` keeps files that run in Linux containers LF (`backend/mvnw` broke the image build under
+    Git's default `core.autocrlf`) and batch files CRLF.
+  - `build-baseline.mjs` runs Prisma/tsx through Node instead of `.bin` shims.
+  - `npm run dev` found Next.js via `URL.pathname` (`/C:/…`).
+  - The `KEY=value cmd` npm scripts use `scripts/with-env.mjs`.
+- **`npm run dev`** checks its port first (the setup's web app may hold 3000) and warns when no backend answers. Pages
+  redirect to `/backend-unavailable` instead of crashing when the backend can't be reached (`backendGet`; the root
+  layout and optional lookups use `{ soft: true }`).
+- Local Postgres is a small image (`docker/postgres/Dockerfile`) with `init-roles.sql` copied in, instead of a bind
+  mount: when the Docker VM can't see the folder (found in the rehearsal: Colima, a checkout outside the home folder),
+  the mount became an empty directory, the roles were never created and the backend couldn't sign in.
+  `deploy/compose.prod.yml` is unchanged.
+- `npm run dev:outbox` reads the setup's stack (or `--project <name>`), never a guessed one.
+- The frontend image's `.dockerignore` allowlist includes `scripts/lib/sqlite-url.mjs`, which
+  `databaseBackupService` imports. Without it `next build` failed inside Docker, and so `npm run setup` did, while local
+  builds passed. Found in the fresh-install rehearsal. A test now checks that every file `src/` imports from outside
+  `src/` is allowlisted.
+- CI: an `installer` job on `windows-latest` and `macos-latest` checks line endings as checked out there, the env
+  wrapper, setup's refusal without Linux Docker, the launcher tests (`tests/local-stack.test.ts`) and the baseline build.
+
+## 2026-12-09: Local mail links for development
+
+- `MRTA_DEV_LOCAL_MAIL_LINKS=true` (backend run on the host, no SMTP): after sign-up or "Forgot password", a "Local
+  development" box continues straight to the queued confirmation/reset link (`/dev/local-mail-link`, a redirect, no
+  new token path). Local-only, enforced by the backend: real TCP peer on loopback (forwarded headers ignored), no proxy
+  headers, loopback `Host`, path outside `/api`; the backend refuses to start with it next to SMTP, the prod profile or a
+  non-localhost frontend origin. With only the development outbox on (Docker), the box links to the outbox filtered to
+  the address. See `docs/EMAIL.md`.
+- **The development outbox is local-only.** It moved from `/api/v1/dev/outbox` (proxied by the Next.js dev server, so
+  readable from any LAN device when `npm run dev` listens on `0.0.0.0`) to `/dev/outbox` on the backend, with the same
+  direct-loopback checks (`LocalOnly`). The old path answers 404, and `/platform/dev-outbox` no longer fetches mail. In Docker,
+  `npm run dev:outbox` reads it from inside the container. The backend refuses to start with `MRTA_DEV_OUTBOX` on under
+  the prod profile or a non-localhost frontend origin. Tests: `DevOutboxIT` (incl. a real connection from this
+  machine's LAN address), `tests/dev-mail-local-only.test.ts`; the browser smoke asserts the proxied path is 404.
+- Tests: `LocalMailLinkGuardTest` (activation, loopback/proxy/Host checks, spoofed X-Forwarded-For), `LocalMailLinkIT`
+  (register, verify, reset, sign in, reused/expired tokens, refused proxied/rebinding requests, no token in audit),
+  `LocalMailLinkDisabledIT` (default settings: everything 404).
+
 ## 2026-12-02: Publication preparation
 
 - **Generic administrator.** The legacy backend's default administrator is the fictional `admin` / "IT Administrator"

@@ -330,6 +330,8 @@ await step(15, "Test security boundaries", async () => {
   // Platform administration: refused to trainees; the first administrator is made with deploy/grant-admin.sh.
   await is("platform administration as a trainee", (await B.admin.send("GET", "/api/v1/admin/accounts")).status, [403]);
   await is("development mail outbox in production", (await anon.send("GET", "/api/v1/dev/outbox")).status, [404]);
+  await is("direct development outbox in production", (await anon.send("GET", "/dev/outbox?format=json")).status, [404]);
+  await is("local mail links in production", (await anon.send("GET", "/dev/local-mail-link?to=a%40example.test&kind=reset")).status, [404]);
   must(run("deploy/grant-admin.sh", [A.email], { env: deployEnv }), "grant-admin.sh");
   await sleep(11_000); // a session picks up a new role within 10 seconds
   const adminList = await A.admin.send("GET", "/api/v1/admin/accounts");

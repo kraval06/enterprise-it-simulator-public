@@ -11,7 +11,7 @@ import SpringFetchBridge from "@/components/platform/SpringFetchBridge";
 /** Spring mode: the active environment's organization; the default branding on platform pages. */
 async function loadOrganization(): Promise<OrgConfig> {
   if (!springMode()) return loadLegacyOrganization();
-  const r = await backendGet<OrgConfig>("/api/v1/sim/organization");
+  const r = await backendGet<OrgConfig>("/api/v1/sim/organization", { soft: true });
   const o = r.body ?? DEFAULT_ORG;
   setOrgCache(o);
   return o;

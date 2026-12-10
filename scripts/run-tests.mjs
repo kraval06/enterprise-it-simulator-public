@@ -19,17 +19,26 @@ import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { nodeCli, sqliteFileUrl } from "./lib/node-cli.mjs";
+import { ensurePrismaClient } from "./lib/prisma-client.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const bin = (name) => join(root, "node_modules", ".bin", name);
+// prisma and tsx run as `node <their entry point>`, not through the .bin shims (sh scripts, or .cmd on Windows): same on every OS.
+const tool = (pkg, args) => nodeCli(pkg, args, { root });
 const dir = mkdtempSync(join(tmpdir(), "mrta-test-db-"));
 // The tests run as the generic default administrator whatever the local .env names (defined-but-empty values are
 // never overridden by .env loading, and mean "use the default").
-const env = { ...process.env, MRTA_BACKEND: "legacy", DATABASE_URL: `file:${join(dir, "test.db")}`, MRTA_ADMIN_USERNAME: "", MRTA_ADMIN_FIRST_NAME: "", MRTA_ADMIN_LAST_NAME: "" };
+const env = { ...process.env, MRTA_BACKEND: "legacy", DATABASE_URL: sqliteFileUrl(join(dir, "test.db")), MRTA_ADMIN_USERNAME: "", MRTA_ADMIN_FIRST_NAME: "", MRTA_ADMIN_LAST_NAME: "" };
 
-function run(command, args) {
-  const result = spawnSync(command, args, { cwd: root, env, stdio: "inherit" });
+/** Exit status of a tool run; 1 when it couldn't start or was killed by a signal (the message says which). */
+function finished(result, { command, args }) {
+  if (result.error) console.error(`Couldn't run ${command} ${args.join(" ")}: ${result.error.message}`);
   return result.status ?? 1;
+}
+
+function run(pkg, args) {
+  const cmd = tool(pkg, args);
+  return finished(spawnSync(cmd.command, cmd.args, { cwd: root, env, stdio: "inherit" }), cmd);
 }
 
 const requested = process.argv.slice(2);
@@ -43,17 +52,24 @@ const files = requested.length
 const FIXTURE_ORG = `INSERT INTO "OrganizationSettings" ("id", "name", "shortName", "emailDomain", "adDomain", "hostnamePrefix", "serviceDeskName", "portalName", "updatedAt")
 VALUES ('org', 'Metro Regional Transit Authority', 'MRTA', 'corp.mrta.test', 'corp.mrta.test', 'MRTA', 'MRTA IT Service Desk', 'MRTA IT Self-Service', CURRENT_TIMESTAMP);`;
 
-function runInput(command, args, input) {
-  const result = spawnSync(command, args, { cwd: root, env, input, stdio: ["pipe", "inherit", "inherit"] });
-  return result.status ?? 1;
+function runInput(pkg, args, input) {
+  const cmd = tool(pkg, args);
+  return finished(spawnSync(cmd.command, cmd.args, { cwd: root, env, input, stdio: ["pipe", "inherit", "inherit"] }), cmd);
 }
 
 let status = 1;
 try {
-  status = run(bin("prisma"), ["migrate", "deploy"]);
-  if (status === 0) status = runInput(bin("prisma"), ["db", "execute", "--stdin", "--schema", "prisma/schema.prisma"], FIXTURE_ORG);
-  if (status === 0) status = run(bin("tsx"), ["prisma/seed.ts"]);
-  if (status === 0) status = run(bin("tsx"), ["--import", "./tests/support/load-organization.mts", "--test", "--test-concurrency=1", ...files]);
+  // The seed and the tests import @prisma/client: generate it first if `npm install` didn't (scripts/lib/prisma-client.mjs).
+  try {
+    ensurePrismaClient(root, { env });
+    status = 0;
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : err);
+  }
+  if (status === 0) status = run("prisma", ["migrate", "deploy"]);
+  if (status === 0) status = runInput("prisma", ["db", "execute", "--stdin", "--schema", "prisma/schema.prisma"], FIXTURE_ORG);
+  if (status === 0) status = run("tsx", ["prisma/seed.ts"]);
+  if (status === 0) status = run("tsx", ["--import", "./tests/support/load-organization.mts", "--test", "--test-concurrency=1", ...files]);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

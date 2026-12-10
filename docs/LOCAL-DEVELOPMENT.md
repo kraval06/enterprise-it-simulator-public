@@ -26,18 +26,40 @@ The UI is the same code in both modes; only where `/api/*` goes differs. `MRTA_B
 ## 1. The whole application with one command
 
 ```bash
+npm install
+npm run setup                    # Windows, macOS, Linux: needs only Node.js 22+ and Docker Desktop
+```
+
+`npm run setup` (`scripts/local-stack.mjs`) builds and starts Postgres, the backend and the frontend as their own Compose
+project (`enterprise-it-simulator`, in the git-ignored `.local-setup.json`, with its own volumes), waits until they're
+healthy, installs the baseline template if the database has none, and opens `http://localhost:3000/platform/login`.
+It's safe to repeat. Other commands: `npm run stop` (data kept), `npm run status`, and `npm run reset` (deletes this
+project's containers and volumes after you type its name). Busy ports are reported, never freed:
+`npm run setup -- --frontend-port 3100 --backend-port 8180 --db-port 5533` (remembered). The scripts check that the
+project's containers were created from this folder, and they refuse the `mrta` project name.
+
+Read verification and password-reset mail with `npm run dev:outbox` (local computer only).
+
+### Plain `docker compose` (the `mrta` project)
+
+The commands below use `docker-compose.yml` directly, under its own project name `mrta` (separate from `npm run
+setup`'s). Only one of the two can hold the default ports at a time.
+
+```bash
 docker compose up --build        # Postgres, Spring Boot backend, Next.js frontend
 open http://localhost:3000/platform/login
 ```
 
 - Register a platform account (any email address and a 12+ character password). Your first environment is built from
   the baseline. Set the simulated administrator's password on the platform page, then **Open the simulator**.
-- Every port binds to 127.0.0.1 only: frontend `3000`, backend `8080`, Postgres `5433`.
+- Every port binds to 127.0.0.1 only: frontend `3000`, backend `8080`, Postgres `5433` (`MRTA_FRONTEND_PORT`,
+  `MRTA_BACKEND_PORT`, `MRTA_POSTGRES_PORT` change them).
 - Passwords in `docker-compose.yml` are development defaults; override them in a gitignored `.env`.
-- The very first start of an empty database needs the baseline template: `scripts/migration/run-tool.sh install-baseline
-  --mrta.import.source=backend/target/legacy-baseline.db` (build that file with
-  `node scripts/migration/build-baseline.mjs backend/target/legacy-baseline.db`). Without it, a new environment shows
-  "Setting up your environment failed: No 'baseline' template is installed" (install it, then **Try again**).
+- The very first start of an empty database needs the baseline template: `MRTA_COMPOSE_FILE=docker-compose.yml
+  deploy/install-baseline.sh` (bash), or use `npm run setup`, which does it on every platform. Without it, a new
+  environment shows "Setting up your environment failed: No 'baseline' template is installed" (install it, then
+  **Try again**).
+- `npm run dev:outbox -- --project mrta` reads this stack's outbox.
 
 Stop and start:
 
@@ -58,6 +80,10 @@ docker compose stop frontend     # free port 3000
 npm run dev                      # Spring is the default
 ```
 
+With `npm run setup`'s stack instead: leave it running and use another port (`npm run dev -- -p 3001`). Its backend is on
+`127.0.0.1:8080`, which `npm run dev` uses by default. `npm run dev` is only the web app: it checks that its port is free,
+and it warns when no backend answers. Pages then show a "backend isn't responding" notice instead of an error.
+
 **Backend outside Docker** (debugger, quick restarts):
 
 ```bash
@@ -65,6 +91,11 @@ docker compose up -d postgres
 docker compose stop backend
 scripts/backend.sh run           # ./mvnw spring-boot:run against 127.0.0.1:5433
 ```
+
+Without SMTP, verification and password-reset mail is only queued: read it with `npm run dev:outbox` (works with the
+backend in Docker or on the host; local computer only). Add `MRTA_DEV_LOCAL_MAIL_LINKS=true` to
+`scripts/backend.sh run` to get a "Continue" button on the sign-up and forgot-password pages. It works only in a
+browser on this computer, and never in Docker or production. See [EMAIL.md](EMAIL.md#local-mail-links-backend-outside-docker).
 
 **Legacy backend** (the old single-database app, unchanged):
 

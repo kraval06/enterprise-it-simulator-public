@@ -24,6 +24,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { readOutbox } from "./dev-outbox.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const PORT = Number(process.env.SMOKE_PORT ?? 3100);
@@ -842,10 +843,13 @@ if (SPRING) {
     await pFill('input[type="email"]', PLATFORM_EMAIL);
     await pClickText(/^Send reset link$/);
     await waitFor(async () => /Check your email/.test(await pText()), 15_000, "the confirmation");
-    // No SMTP in development: the mail is in the development outbox.
-    const outbox = await pApi(`/api/v1/dev/outbox?to=${encodeURIComponent(PLATFORM_EMAIL)}`);
-    if (outbox.status !== 200) throw new Error(`dev outbox ${outbox.status} (start the backend with MRTA_DEV_OUTBOX=true)`);
-    const mail = outbox.body.find((m) => m.subject === "Reset your password");
+    // The browser (through the frontend server) can't read the outbox: it holds one-time links.
+    expectError(/status of 404 .*\/api\/v1\/dev\/outbox/);
+    const proxied = await pApi(`/api/v1/dev/outbox?to=${encodeURIComponent(PLATFORM_EMAIL)}`);
+    if (proxied.status !== 404) throw new Error(`the outbox is reachable through the frontend (${proxied.status})`);
+    // No SMTP in development: read the mail the way a developer does (direct loopback, or inside the container).
+    const outbox = await readOutbox({ to: PLATFORM_EMAIL, backendUrl: SPRING_URL, project: process.env.MRTA_COMPOSE_PROJECT ?? "mrta" });
+    const mail = outbox.find((m) => m.subject === "Reset your password");
     const link = /(\/platform\/reset-password\?token=[A-Za-z0-9_-]+)/.exec(mail?.body ?? "")?.[1];
     if (!link) throw new Error("no reset link in the outbox");
     await plat.tab.goto(link);

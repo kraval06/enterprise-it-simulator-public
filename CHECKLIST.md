@@ -1197,7 +1197,8 @@ Full procedure: `ORG-MIGRATION.md`. The real `prisma/dev.db` is still MRTA.
       browser smoke passes on a migrated copy (`SMOKE_SOURCE_DB`, `SMOKE_HOST_PREFIX`).
 - [ ] Asset tags, Knowledge Base titles, edited KB articles, unprefixed hosts (e.g.
       `PRINTSRV01`) and external addresses are not renamed (reported in the preview).
-- [ ] The simulator must be stopped to migrate or restore; `lsof` is required (macOS/Linux).
+- [ ] The simulator must be stopped to migrate or restore. The open-database check needs `lsof`
+      (macOS/Linux) or Windows PowerShell 5.1 (Windows); without it both commands refuse.
 - [ ] SQLite only. Internal `MRTA_*` env vars, cookie/storage keys and docs keep "MRTA".
 
 ## 29. Network Monitoring and the file server as real infrastructure (session 30)

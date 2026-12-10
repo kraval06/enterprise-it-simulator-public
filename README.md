@@ -69,38 +69,111 @@ project name) date from the project's original name and are intentionally unchan
 Further reading: `docs/LEARNING-GUIDE.md` (how the backend works), `docs/LOCAL-DEVELOPMENT.md`,
 `docs/DEPLOYMENT.md`, `docs/ACCOUNTS-AND-RETENTION.md`, `docs/EMAIL.md`, and the migration record in `docs/migration/`.
 
-## Prerequisites
+## Quick start (Windows, macOS and Linux)
 
-- **Docker** with the Compose plugin (Docker Desktop, Colima, or Docker Engine on Linux), with about 4 GB of memory.
-- **Node.js 22** and npm (the frontend in development, the tests, and building the baseline organization).
-- **JDK 21** only to run the backend or its tests outside Docker (`scripts/backend.sh`).
+You need two things:
 
-## Quick start (local)
+- **Node.js 22 or newer**: [nodejs.org](https://nodejs.org) (the LTS installer).
+- **Docker Desktop**: [docker.com](https://www.docker.com/products/docker-desktop/), installed and **running**. On
+  Windows, use the default WSL 2 backend and Linux containers. Give Docker at least 4 GB of memory (Settings >
+  Resources) and expect about 10 GB of disk for the images. On Linux, Docker Engine with the Compose plugin (2.20 or
+  newer) works too, and so does Colima on macOS.
+
+A JDK is only needed to run the backend's own tests outside Docker (`scripts/backend.sh`).
+
+Then, in a terminal (PowerShell on Windows, Terminal on macOS or Linux), with the same commands everywhere:
 
 ```bash
-git clone <repository URL> enterprise-it-simulator
-cd enterprise-it-simulator
-npm ci
-cp .env.example .env        # set AUTH_SECRET and MRTA_ADMIN_PASSWORD to your own local values
-
-docker compose up -d --build   # PostgreSQL, Spring Boot backend, Next.js frontend (the first build takes a while)
-
-# Once, on a new database: build and install the baseline organization that environments are cloned from.
-MRTA_COMPOSE_FILE=docker-compose.yml deploy/install-baseline.sh
+git clone https://github.com/kraval06/enterprise-it-simulator-public.git   # or download and unzip the repository
+cd enterprise-it-simulator-public
+npm install
+npm run setup
 ```
 
-Then open `http://localhost:3000/platform/login`:
+`npm run setup` builds and starts PostgreSQL, the backend and the web app in Docker, creates the database, installs the
+baseline training organization the first time, and opens **http://localhost:3000/platform/login**. The first run takes
+several minutes, mostly building the images. Later runs take seconds. You don't install Java or PostgreSQL, and you
+don't configure anything: there is no `.env` to create for this.
 
-1. Register a platform account, or use **Try Guest Demo**. Locally, verification and password-reset mail is shown at
-   `http://localhost:3000/platform/dev-outbox` instead of being sent.
-2. Your environment is created from the baseline. Set the simulated administrator's password on the platform page,
-   then **Open the simulator**.
+1. **Create Account** (any email address and a password of 12+ characters), or **Try Guest Demo**.
+2. On the platform page, set your environment's simulated administrator password, then **Open the simulator** and sign
+   in as `admin`.
 3. Pick a workload (Easy, Medium or Hard) and start working tickets.
 
-Every port binds to `127.0.0.1` only (frontend 3000, backend 8080, PostgreSQL 5433). The passwords in
-`docker-compose.yml` are development defaults; override them in your gitignored `.env`.
+### Day to day
 
-Frontend work with hot reload, the legacy backend and every test command are described in `docs/LOCAL-DEVELOPMENT.md`.
+| Command | What it does |
+|---|---|
+| `npm run setup` | Starts everything (again). Safe to repeat; your data is kept. |
+| `npm run stop` | Stops everything. Accounts, environments and snapshots are kept. |
+| `npm run status` | Shows what is running and on which ports. |
+| `npm run reset` | **Deletes** this installation's containers and data, after you type its name to confirm. Then `npm run setup` starts fresh. |
+| `npm run dev:outbox` | Shows the email the simulator would have sent (see below). |
+
+The installation is its own Docker Compose project (`enterprise-it-simulator`, recorded in the git-ignored
+`.local-setup.json`) with its own volumes. These commands never stop, change or delete any other Docker container,
+volume or project, and they act only on containers created from this folder.
+
+### Email, verification and forgotten passwords
+
+A local installation has no mail server, so messages stay in a local outbox. They contain one-time links, so only
+your own computer can read them:
+
+```bash
+npm run dev:outbox                       # every message, newest first
+npm run dev:outbox -- you@example.com    # only messages to that address
+```
+
+**Forgot your password?** On the sign-in page, choose **Forgot your password?** and enter your address. Then run
+`npm run dev:outbox -- you@example.com` and open the **reset-password** link it prints (it works once, for one hour).
+Choose a new password, then sign in. Email verification is off locally, so a new account can sign in straight away.
+Other devices on your network can't read the outbox or its links. See [docs/EMAIL.md](docs/EMAIL.md).
+
+### Ports
+
+The app uses `localhost` ports **3000** (web app), **8080** (backend) and **5433** (PostgreSQL), reachable only from
+your computer. If one is taken, `npm run setup` says which and by what, and changes nothing. Free it, or choose others,
+which are remembered:
+
+```bash
+npm run setup -- --frontend-port 3100 --backend-port 8180 --db-port 5533
+```
+
+### Working on the code
+
+`npm run setup` runs the complete application. `npm run dev` is the web app alone with hot reload, for frontend work:
+it needs a backend that is already running, and port 3000 free. For example, start everything with `npm run setup`,
+then run `npm run dev -- -p 3001` and open http://localhost:3001. Without a backend, pages show "The simulator's
+backend isn't responding" with these instructions. Backend work, tests and the other development setups:
+[docs/LOCAL-DEVELOPMENT.md](docs/LOCAL-DEVELOPMENT.md).
+
+### Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| "Docker isn't running" | Start Docker Desktop and wait until it reports that it's running, then `npm run setup` again. |
+| "Docker is in Windows-containers mode" | Docker Desktop tray menu > **Switch to Linux containers…** |
+| "These ports are already in use" | Stop the program named in the message, or use `--frontend-port` / `--backend-port` / `--db-port`. |
+| The first build stops with an out-of-memory error | Give Docker more memory (Settings > Resources, 4 GB or more), then `npm run setup` again. |
+| "The backend isn't responding" | It may still be starting: wait a minute and reload. Then `npm run status`. Logs: `docker compose -p enterprise-it-simulator logs backend`. |
+| `npm run dev` says port 3000 is in use | The setup's web app is running there: use it, `npm run stop`, or `npm run dev -- -p 3001`. |
+| A new environment says "Setting up your environment failed" | Run `npm run setup` again: it installs the baseline organization if it's missing. |
+| Start over completely | `npm run reset`, then `npm run setup`. |
+
+
+### Known limitations
+
+- **Tested platforms.** The full Docker installation (`npm run setup`, sign-up, guest demo, password reset, restart) is
+  rehearsed on macOS. On Windows, CI covers the installer scripts, the baseline build and the test suite, but GitHub's
+  Windows runners can't run Linux containers, so the Docker part on Windows Docker Desktop isn't tested automatically.
+- **Resources.** The first `npm run setup` builds three images: allow 10–20 minutes, about 4 GB of memory for Docker
+  and about 10 GB of disk.
+- **Mail.** There is no mail server locally: verification and reset messages are read with `npm run dev:outbox`, on
+  the same computer only.
+- **Developer scripts.** `scripts/backend.sh`, `scripts/migration/run-tool.sh` and `deploy/*.sh` need a Unix shell
+  (macOS, Linux or WSL). Installing, running and `npm test` don't.
+- **Organization rename tools** (`npm run org:migrate` / `org:restore`, legacy backend) refuse to run when they can't
+  check that nothing else has the database open: they need `lsof` on macOS/Linux and Windows PowerShell on Windows.
 
 ### Legacy backend (rollback only)
 
@@ -113,6 +186,8 @@ npm run dev:legacy                                # http://localhost:3000/login
 The legacy backend has one organization and simulated logins only: the administrator (`admin`, "IT Administrator",
 password from `MRTA_ADMIN_PASSWORD`; the identity can be changed with `MRTA_ADMIN_USERNAME`, `MRTA_ADMIN_FIRST_NAME` and
 `MRTA_ADMIN_LAST_NAME`, see `.env.example`) and a technician (`tech` / `Tech123!`).
+`npm run dev` and `npm run dev:legacy` (on Windows, macOS and Linux) also print the addresses at which other computers on
+your network can reach the development server.
 
 ## Accounts, guest demos and data retention
 
