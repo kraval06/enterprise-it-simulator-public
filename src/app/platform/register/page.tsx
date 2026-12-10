@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { backendGet, springMode } from "@/lib/backend";
+import { backendGet, devMailHelp, springMode } from "@/lib/backend";
 import PlatformShell from "@/components/platform/PlatformShell";
 import PlatformAuthForm from "@/components/platform/PlatformAuthForm";
 
@@ -10,7 +10,7 @@ export default async function PlatformRegisterPage() {
   if (me.status === 200 && !me.body?.guest) redirect("/platform");
   return (
     <PlatformShell>
-      <PlatformAuthForm mode="register" />
+      <PlatformAuthForm mode="register" devMail={await devMailHelp()} />
     </PlatformShell>
   );
 }

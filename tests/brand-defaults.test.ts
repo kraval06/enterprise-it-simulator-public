@@ -11,6 +11,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PrismaClient } from "@prisma/client";
+import { sqliteFileUrl } from "../scripts/lib/node-cli.mjs";
 import { prisma } from "../src/lib/prisma";
 import { DEFAULT_ORG, appTitle, headquarters, siteAliases } from "../src/lib/org";
 import { PRODUCT_NAME, PRODUCT_TAGLINE } from "../src/lib/product";
@@ -23,7 +24,7 @@ const clients: PrismaClient[] = [];
 async function freshCopy(name: string) {
   const path = join(work, `${name}.db`);
   await prisma.$executeRawUnsafe(`VACUUM INTO '${path.replace(/'/g, "''")}'`);
-  const db = new PrismaClient({ datasources: { db: { url: `file:${path}` } } });
+  const db = new PrismaClient({ datasources: { db: { url: sqliteFileUrl(path) } } });
   clients.push(db);
   return db;
 }

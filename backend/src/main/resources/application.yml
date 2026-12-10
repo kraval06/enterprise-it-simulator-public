@@ -151,8 +151,16 @@ mrta:
       username: ${MRTA_SMTP_USERNAME:}
       password: ${MRTA_SMTP_PASSWORD:}
       starttls: ${MRTA_SMTP_STARTTLS:true}
-    # Development only: GET /api/v1/dev/outbox shows the outbox (links included) without signing in.
+    # Development only: http://127.0.0.1:8080/dev/outbox shows the outbox (links included), to this computer only (a
+    # direct loopback connection; never through the frontend or a proxy). In Docker: npm run dev:outbox. Refuses to start
+    # with the prod profile or a non-localhost MRTA_FRONTEND_ORIGIN.
     dev-outbox: ${MRTA_DEV_OUTBOX:false}
+    # Local development only: the sign-up and forgot-password pages offer to open the queued link straight away, for a
+    # browser on the computer running the backend (outside Docker). Refuses to start with SMTP configured, the prod
+    # profile, or a non-localhost MRTA_FRONTEND_ORIGIN. See docs/EMAIL.md.
+    local-links: ${MRTA_DEV_LOCAL_MAIL_LINKS:false}
+    # Where the browser reaches it; empty: http://127.0.0.1:<server.port>/dev/local-mail-link.
+    local-links-url: ${MRTA_DEV_LOCAL_MAIL_LINKS_URL:}
     retention: P2D
 
 logging:

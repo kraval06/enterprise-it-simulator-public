@@ -4,6 +4,144 @@ Significant milestones only — not every commit. Each entry says what became re
 it was verified, and what tests/build state it left behind. See `CHECKLIST.md` for the
 always-current, exhaustive status; this file is the chronological narrative.
 
+## v1.0.0: First public release (2026-12-10)
+
+The first versioned release. It collects the work recorded in the dated entries below; nothing in this entry is new
+behavior beyond them. The whole IT environment is simulated: no real directory, endpoint, network or computer is
+contacted or changed.
+
+- **Cross-platform local installation.** `npm install` then `npm run setup` on Windows, macOS and Linux, needing only
+  Node.js 22+ and Docker (Docker Desktop, or Docker Engine with Compose 2.20+). `npm run stop`, `npm run status` and
+  `npm run reset` (typed confirmation) manage the installation; ports are configurable and busy ports are reported,
+  never freed. No `.env`, Java, Maven, PostgreSQL or separate Prisma install is needed to run it.
+- **Docker-based stack and database initialization.** PostgreSQL 17, the Spring Boot 4.2 backend (Java 21) and the
+  Next.js 16 frontend run as their own Docker Compose project with their own volumes. Flyway creates the schema, and
+  the baseline training organization (the fictional Northstar Technologies) is installed on the first run; later runs
+  keep every account, environment and snapshot. A production compose file (Caddy, amd64/arm64 images) is included;
+  deployment on a live cloud instance has not been validated.
+- **Accounts and authentication.** Platform accounts (email and a password of 12+ characters, bcrypt), sessions
+  stored in PostgreSQL that end 7 days after sign-in, account settings and deletion, and Platform Administrators.
+  Registered accounts are deleted after 7 consecutive days without qualifying activity.
+- **Local email and password reset.** Without a mail server, verification and password-reset mail stays in a
+  development outbox that only the local computer can read (`npm run dev:outbox`); reset links work once, for one
+  hour. Email verification is off locally and can be required where SMTP is configured.
+- **Guest demo mode.** "Try Guest Demo" creates a temporary, restricted account with its own environment, signed
+  straight into the simulator and deleted after 24 hours.
+- **Simulated enterprise IT tools.** A Windows 11-style desktop; Active Directory Users and Computers with Group
+  Policy; an Entra-style admin center; an Intune-style console with compliance evaluation; Remote Desktop sessions
+  with per-device tools; a PowerShell/CMD terminal; network administration and monitoring; printers; file shares with
+  share and NTFS permissions; a Knowledge Base; an employee self-service portal; administrator and technician staff
+  logins.
+- **Troubleshooting scenarios and training.** A Service Desk fed by 100+ scenarios, each applying a real simulated
+  fault with a resolution check; Easy/Medium/Hard sessions with adaptive ticket arrival, hints and scored results;
+  major incidents and Automated Support. The "Drive-map GPO targeted to the wrong group" scenario now picks only
+  employees its fault can affect, in both backends, with a regression test (entry below).
+- **Windows compatibility.** Line endings for container files fixed through `.gitattributes`; npm scripts, the
+  baseline build and `npm test` run tools through Node instead of shell shims; SQLite paths and URLs work with Windows
+  paths; Prisma Client is generated when `npm install` left it missing; the organization tools' open-database check
+  works on Windows and refuses to proceed when it can't check.
+- **Security and isolation.** One isolated environment per trainee (ownership checks, scoped queries, composite keys
+  and PostgreSQL row-level security that the application's database role can't bypass); the local stack binds to
+  `127.0.0.1` only and never acts on other Docker projects; the development outbox and local mail links are refused
+  outside a loopback connection or in production configuration; vulnerable transitive npm dependencies updated;
+  concurrency failures under load fixed in both backends.
+- **Known platform-testing limitations.** The full fresh installation with Docker has been rehearsed end to end on
+  macOS. On Windows, automated CI covers dependency installation, the installer scripts, the baseline build and
+  `npm test`, but GitHub's Windows runners can't run Linux containers, so the Docker installation on Windows Docker
+  Desktop **has not yet been validated end to end**. On Linux, CI runs the lint, builds and both test suites, but a
+  fresh `npm run setup` installation has not been rehearsed end to end. See `README.md`, "Known limitations".
+
+## 2026-12-10: "Drive-map GPO targeted to the wrong group" picks only people it can affect
+
+- The scenario retargets a department's drive item to the share's Read group. Its picker didn't exclude employees
+  who are also in that Read group (directly or through nesting), for example Read access approved before they
+  joined the team. They keep the drive, so the engine rejected the fault, and the scenario failed instead of
+  choosing someone else. A rerun on the same database picked the same person. This was seen intermittently in CI
+  (Windows and macOS), because earlier suites seed some of their random choices from the clock.
+- Fixed in both backends: the picker leaves those employees out before it shuffles (`notInReadGroup` in
+  `scenarios/shares.ts`, `NOT_IN_READ_GROUP` in `ShareScenarios.java`). The other drive-map scenarios are unchanged.
+- Regression test in `tests/zz-operations.test.ts`. Each team in turn is left as the only one without the extra
+  Read membership; the fault must never be rejected, and every ticket must come from that team with a real fault.
+  It fails without the fix.
+
+## 2026-12-10: Cross-platform test runner and organization tools (Windows)
+
+- **`npm test` runs on Windows, macOS and Linux.** `scripts/run-tests.mjs` starts prisma and tsx as
+  `node <entry point>` (`scripts/lib/node-cli.mjs`) instead of `node_modules/.bin` shims, which on Windows are `.cmd`
+  files Node can't start without a shell. The test database URL uses forward slashes. Order, arguments, output and
+  exit codes are unchanged. The baseline build uses the same helper.
+- Tests no longer start `npx`, `.bin/tsx`, `sqlite3` or `tail`: tools run through Node, a backup is tampered with
+  through Prisma, and a Node process holds a file open.
+- **SQLite URLs** come from one helper (`scripts/lib/sqlite-url.mjs`), also in `databaseBackupService`: `file:C:/…`
+  on Windows. `sqlitePathFromUrl` returns the platform's own path form.
+- **`org:migrate` / `org:restore` no longer skip their safety check on Windows.** Before, `lsof` was missing there,
+  so the check found "nobody" and the command went ahead. `checkDatabaseHolders()` asks the Windows Restart Manager
+  (via the system's Windows PowerShell 5.1) on Windows and `lsof` elsewhere. Whenever it can't get an answer (no
+  `lsof`, PowerShell missing, blocked or failing, unexpected output, timeout) it reports why, and both commands
+  refuse with "Couldn't check whether another program has the database open … Nothing was changed". They never
+  close programs or touch data to get past it. On macOS/Linux with `lsof` nothing changes. Without `lsof` they now
+  refuse instead of proceeding.
+- **Prisma Client is generated when missing.** A clean `npm install` can leave only `@prisma/client`'s placeholder:
+  its postinstall ignores a failed `prisma generate` (Windows CI). The seed then failed with "@prisma/client did not
+  initialize yet". The baseline build (and so `npm run setup`) and `npm test` now check
+  `node_modules/.prisma/client` first (`scripts/lib/prisma-client.mjs`: missing, placeholder, or generated from
+  another schema) and generate it with the same Node-run helper. A current client is left alone. CI starts the Windows
+  and macOS installer check from the placeholder state (`--simulate-ungenerated-client`), with no separate generate
+  step.
+- CI: the Windows installer job also runs `npm test` (no Docker), including the real Restart Manager check.
+  New tests: `tests/node-cli.test.ts` and `tests/database-safety.test.ts` (Windows and Unix paths, every failure
+  case of both checks, a real holder process), plus an end-to-end refusal when the check can't run.
+
+## 2026-12-10: One-command local install (Windows and macOS)
+
+- **`npm install` then `npm run setup`** (`scripts/local-stack.mjs`) needs only Node.js 22+ and Docker Desktop. It
+  builds and starts Postgres, the backend and the frontend, waits until they're healthy, installs the baseline
+  organization if it's missing, and prints and opens the address. Also `npm run stop` (data kept), `npm run status`, and
+  `npm run reset` (typed confirmation).
+- **Isolation:** its own Compose project (`enterprise-it-simulator`, recorded in the git-ignored `.local-setup.json`), so
+  its containers, network and volumes are separate. The `mrta`/`mrta-prod` names are refused, and every action first
+  checks that the project's containers were created from this folder. Busy ports are reported with the container or
+  program holding them, never freed. Ports are configurable (`--frontend-port`, `--backend-port`, `--db-port`; Compose
+  `MRTA_FRONTEND_PORT`/`MRTA_BACKEND_PORT`/`MRTA_POSTGRES_PORT`, same defaults as before).
+- **Windows:**
+  - `.gitattributes` keeps files that run in Linux containers LF (`backend/mvnw` broke the image build under
+    Git's default `core.autocrlf`) and batch files CRLF.
+  - `build-baseline.mjs` runs Prisma/tsx through Node instead of `.bin` shims.
+  - `npm run dev` found Next.js via `URL.pathname` (`/C:/…`).
+  - The `KEY=value cmd` npm scripts use `scripts/with-env.mjs`.
+- **`npm run dev`** checks its port first (the setup's web app may hold 3000) and warns when no backend answers. Pages
+  redirect to `/backend-unavailable` instead of crashing when the backend can't be reached (`backendGet`; the root
+  layout and optional lookups use `{ soft: true }`).
+- Local Postgres is a small image (`docker/postgres/Dockerfile`) with `init-roles.sql` copied in, instead of a bind
+  mount: when the Docker VM can't see the folder (found in the rehearsal: Colima, a checkout outside the home folder),
+  the mount became an empty directory, the roles were never created and the backend couldn't sign in.
+  `deploy/compose.prod.yml` is unchanged.
+- `npm run dev:outbox` reads the setup's stack (or `--project <name>`), never a guessed one.
+- The frontend image's `.dockerignore` allowlist includes `scripts/lib/sqlite-url.mjs`, which
+  `databaseBackupService` imports. Without it `next build` failed inside Docker, and so `npm run setup` did, while local
+  builds passed. Found in the fresh-install rehearsal. A test now checks that every file `src/` imports from outside
+  `src/` is allowlisted.
+- CI: an `installer` job on `windows-latest` and `macos-latest` checks line endings as checked out there, the env
+  wrapper, setup's refusal without Linux Docker, the launcher tests (`tests/local-stack.test.ts`) and the baseline build.
+
+## 2026-12-09: Local mail links for development
+
+- `MRTA_DEV_LOCAL_MAIL_LINKS=true` (backend run on the host, no SMTP): after sign-up or "Forgot password", a "Local
+  development" box continues straight to the queued confirmation/reset link (`/dev/local-mail-link`, a redirect, no
+  new token path). Local-only, enforced by the backend: real TCP peer on loopback (forwarded headers ignored), no proxy
+  headers, loopback `Host`, path outside `/api`; the backend refuses to start with it next to SMTP, the prod profile or a
+  non-localhost frontend origin. With only the development outbox on (Docker), the box links to the outbox filtered to
+  the address. See `docs/EMAIL.md`.
+- **The development outbox is local-only.** It moved from `/api/v1/dev/outbox` (proxied by the Next.js dev server, so
+  readable from any LAN device when `npm run dev` listens on `0.0.0.0`) to `/dev/outbox` on the backend, with the same
+  direct-loopback checks (`LocalOnly`). The old path answers 404, and `/platform/dev-outbox` no longer fetches mail. In Docker,
+  `npm run dev:outbox` reads it from inside the container. The backend refuses to start with `MRTA_DEV_OUTBOX` on under
+  the prod profile or a non-localhost frontend origin. Tests: `DevOutboxIT` (incl. a real connection from this
+  machine's LAN address), `tests/dev-mail-local-only.test.ts`; the browser smoke asserts the proxied path is 404.
+- Tests: `LocalMailLinkGuardTest` (activation, loopback/proxy/Host checks, spoofed X-Forwarded-For), `LocalMailLinkIT`
+  (register, verify, reset, sign in, reused/expired tokens, refused proxied/rebinding requests, no token in audit),
+  `LocalMailLinkDisabledIT` (default settings: everything 404).
+
 ## 2026-12-02: Publication preparation
 
 - **Generic administrator.** The legacy backend's default administrator is the fictional `admin` / "IT Administrator"

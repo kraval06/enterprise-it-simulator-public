@@ -6,6 +6,7 @@ import { activeRemoteWindow, REMOTE_APPS, type RemoteAppId, type RemoteDesktopAc
 import type { RemoteLaunchable } from "@/lib/remoteApps";
 import { AppIcon } from "@/components/icons/appIcons";
 import TaskbarStrip from "@/components/shared/TaskbarStrip";
+import { StartGlyph } from "@/components/desktop/StartGlyph";
 import { arrangeIcons, iconsPerColumn, moveIconTo, type GridCell } from "@/components/desktop/desktopIconLayout";
 
 /** Title and icon for any remote window id: the device's own list first, built-in tools as a fallback. */
@@ -232,17 +233,6 @@ function DesktopIcons({ apps, deviceId, dispatch }: { apps: RemoteLaunchable[]; 
   );
 }
 
-function WindowsLogo() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
-      <rect x="0.5" y="0.5" width="6.8" height="6.8" fill="#0078D4" />
-      <rect x="8.2" y="0.5" width="6.8" height="6.8" fill="#0078D4" />
-      <rect x="0.5" y="8.2" width="6.8" height="6.8" fill="#0078D4" />
-      <rect x="8.2" y="8.2" width="6.8" height="6.8" fill="#0078D4" />
-    </svg>
-  );
-}
-
 /** The remote computer's own desktop: wallpaper, shortcuts, Start menu, windows and taskbar. */
 export default function RemoteDesktopShell({ state, dispatch, hostname, deviceId, apps, renderApp }: { state: RemoteDesktopState; dispatch: (a: RemoteDesktopAction) => void; hostname: string; deviceId: string; apps: RemoteLaunchable[]; renderApp: (id: RemoteAppId) => React.ReactNode }) {
   const active = activeRemoteWindow(state);
@@ -270,7 +260,7 @@ export default function RemoteDesktopShell({ state, dispatch, hostname, deviceId
           onClick={() => dispatch({ type: "setStart", open: !state.startOpen })}
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded hover:bg-slate-200 ${state.startOpen ? "bg-slate-200" : ""}`}
         >
-          <WindowsLogo />
+          <StartGlyph />
         </button>
         <TaskbarStrip items={items} slot={44} theme="light" ariaLabel={`Open apps on ${hostname}`} testId="remote-taskbar-apps" onActivate={(id) => dispatch({ type: "focus", appId: id as RemoteAppId })} />
         <span className="ml-auto shrink-0 pl-2 font-mono text-[11px] text-slate-500">{hostname}</span>

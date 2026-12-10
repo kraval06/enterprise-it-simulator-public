@@ -11,6 +11,9 @@
 !prisma/schema.prisma
 !scripts/lan-addresses.mjs
 !scripts/lan-addresses.d.mts
+# Imported by src/server/services/databaseBackupService.ts (type-checked by next build).
+!scripts/lib/sqlite-url.mjs
+!scripts/lib/sqlite-url.d.mts
 # Never, even if a rule above is widened later.
 **/.env*
 **/*.db

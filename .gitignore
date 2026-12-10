@@ -71,3 +71,13 @@ CLAUDE.local.md
 *.key
 id_rsa*
 id_ed25519*
+*.admin-password
+
+# Logs and test reports
+*.log
+logs/
+/test-results/
+/playwright-report/
+
+# npm run setup: this installation's Docker project name and ports (scripts/local-stack.mjs)
+/.local-setup.json

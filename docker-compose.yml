@@ -1,5 +1,9 @@
 # Local development stack for the Spring Boot migration (docs/migration/).
 #
+#   npm run setup                         RECOMMENDED: the whole application as its own Compose project (not "mrta"),
+#                                         with its own volumes, baseline installed; npm run stop / npm run reset
+#                                         (scripts/local-stack.mjs). The commands below use the "mrta" project.
+#
 #   docker compose up --build            the whole application: Postgres, Spring Boot, Next.js on http://localhost:3000
 #   docker compose up -d postgres        Postgres only (run the backend with scripts/backend.sh run)
 #   docker compose up -d backend         Postgres + Spring Boot (run the frontend with npm, docs/LOCAL-DEVELOPMENT.md)
@@ -22,7 +26,8 @@ x-logging: &logging
 
 services:
   postgres:
-    image: postgres:17-alpine
+    # postgres:17-alpine with docker/postgres/init-roles.sql built in (docker/postgres/Dockerfile).
+    build: ./docker/postgres
     restart: unless-stopped
     logging: *logging
     environment:
@@ -35,12 +40,11 @@ services:
       MRTA_DB_OWNER_PASSWORD: ${MRTA_DB_OWNER_PASSWORD:-mrta_owner_dev}
       MRTA_DB_APP_PASSWORD: ${MRTA_DB_APP_PASSWORD:-mrta_app_dev}
     ports:
-      - "127.0.0.1:5433:5432"
+      - "127.0.0.1:${MRTA_POSTGRES_PORT:-5433}:5432"
     volumes:
       # pg17c_data: created with the C collation. The older pg17_data volume (locale collation,
       # test data only) is no longer used; remove it with `docker volume rm` when convenient.
       - pg17c_data:/var/lib/postgresql/data
-      - ./docker/postgres/init-roles.sql:/docker-entrypoint-initdb.d/init-roles.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d mrta"]
       interval: 5s
@@ -58,12 +62,13 @@ services:
       MRTA_DB_URL: jdbc:postgresql://postgres:5432/mrta
       MRTA_DB_OWNER_PASSWORD: ${MRTA_DB_OWNER_PASSWORD:-mrta_owner_dev}
       MRTA_DB_APP_PASSWORD: ${MRTA_DB_APP_PASSWORD:-mrta_app_dev}
-      MRTA_FRONTEND_ORIGIN: http://localhost:3000
+      MRTA_FRONTEND_ORIGIN: http://localhost:${MRTA_FRONTEND_PORT:-3000}
       MRTA_SNAPSHOT_DIR: /data/snapshots
       MRTA_AUTOMATION_ENABLED: ${MRTA_AUTOMATION_ENABLED:-true}
       # Background jobs (ticket lifecycle, arrivals, monitoring…); harnesses that compare a frozen copy turn them off.
       MRTA_HEARTBEAT_ENABLED: ${MRTA_HEARTBEAT_ENABLED:-true}
-      # No SMTP locally: verification and password-reset mail is readable at http://localhost:3000/platform/dev-outbox.
+      # No SMTP locally: verification and password-reset mail stays in the outbox. Read it with `npm run dev:outbox` (it runs
+      # inside this container, the only place the backend can tell the reader is on this computer).
       MRTA_DEV_OUTBOX: ${MRTA_DEV_OUTBOX:-true}
       # Locally every browser reaches the API through the Next.js server, i.e. from one address, so the per-address
       # guest-demo limit (production: 3 an hour, per real client address via Caddy) is roomier here.
@@ -72,7 +77,7 @@ services:
     volumes:
       - snapshots:/data/snapshots
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:${MRTA_BACKEND_PORT:-8080}:8080"
     # JVM heap is 50% of this (Dockerfile); the rest is metaspace, code cache, thread stacks and the job pools.
     mem_limit: 1g
     stop_grace_period: 30s

@@ -14,6 +14,7 @@ import Clock from "@/components/desktop/Clock";
 import { useToastStore } from "@/store/toastStore";
 import { NetworkFlyout, VolumeFlyout, ClockFlyout, useTrayVolume } from "@/components/desktop/TrayFlyouts";
 import { org } from "@/lib/org";
+import { StartGlyph } from "@/components/desktop/StartGlyph";
 
 type Flyout = "network" | "volume" | "clock" | null;
 
@@ -78,7 +79,7 @@ export default function Taskbar() {
           }`}
           aria-label="Start"
         >
-          <WindowsLogo />
+          <StartGlyph />
         </button>
         {/* Windows-11 style: the taskbar search box opens the Start menu with its search
             field focused — one search implementation, one app registry. */}
@@ -135,16 +136,5 @@ export default function Taskbar() {
       {flyout === "volume" && <VolumeFlyout volume={volume} setVolume={setVolume} />}
       {flyout === "clock" && <ClockFlyout />}
     </div>
-  );
-}
-
-function WindowsLogo() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <rect x="0.5" y="0.5" width="6.8" height="6.8" fill="#4FC3F7" />
-      <rect x="8.2" y="0.5" width="6.8" height="6.8" fill="#4FC3F7" />
-      <rect x="0.5" y="8.2" width="6.8" height="6.8" fill="#4FC3F7" />
-      <rect x="8.2" y="8.2" width="6.8" height="6.8" fill="#4FC3F7" />
-    </svg>
   );
 }

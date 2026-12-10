@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getCurrentOperator } from "@/lib/auth";
 import { accountListEnabled, signInAccounts } from "@/server/services/operatorService";
 import LoginForm, { type SignInAccount } from "./LoginForm";
+import IndependenceNotice from "@/components/shared/IndependenceNotice";
 import { backendGet, springMode } from "@/lib/backend";
 import GuestResumeButton from "@/components/platform/GuestResumeButton";
 import { GUEST_NOTICE } from "@/lib/accountPolicy";
@@ -32,22 +33,25 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           "linear-gradient(135deg, #0a3d62 0%, #0c2461 45%, #1e3799 100%)",
       }}
     >
-      {guest ? (
-        <div className="flex w-full max-w-md flex-col gap-4 px-4">
-          <section aria-label="Guest demo sign-in" className="rounded-lg bg-white/95 p-5 text-slate-800 shadow-2xl">
-            <h1 className="text-lg font-semibold">Your guest demo</h1>
-            <p className="mt-1 text-sm text-slate-600">
-              You&apos;re signed out of the simulated organization. Continue as its administrator; no password needed. {GUEST_NOTICE}
-            </p>
-            <div className="mt-3">
-              <GuestResumeButton />
-            </div>
-          </section>
+      <div className="flex w-full flex-col items-center gap-3 py-8">
+        {guest ? (
+          <div className="flex w-full max-w-md flex-col gap-4 px-4">
+            <section aria-label="Guest demo sign-in" className="rounded-lg bg-white/95 p-5 text-slate-800 shadow-2xl">
+              <h1 className="text-lg font-semibold">Your guest demo</h1>
+              <p className="mt-1 text-sm text-slate-600">
+                You&apos;re signed out of the simulated organization. Continue as its administrator; no password needed. {GUEST_NOTICE}
+              </p>
+              <div className="mt-3">
+                <GuestResumeButton />
+              </div>
+            </section>
+            <LoginForm notice={reason?.slice(0, 200) ?? null} accounts={accounts} />
+          </div>
+        ) : (
           <LoginForm notice={reason?.slice(0, 200) ?? null} accounts={accounts} />
-        </div>
-      ) : (
-        <LoginForm notice={reason?.slice(0, 200) ?? null} accounts={accounts} />
-      )}
+        )}
+        <IndependenceNotice />
+      </div>
       {springMode() && (
         <a href="/platform" className="fixed right-4 top-4 rounded bg-white/15 px-3 py-1.5 text-sm text-white hover:bg-white/25">
           Training platform

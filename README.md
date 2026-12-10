@@ -10,13 +10,20 @@ organization (domain `corp.northstar.test`, computers such as `NST-LT0148`). Eve
 persisted change to that organization's state, not a decorative mockup: a ticket is resolved by fixing the actual
 simulated fault, and a validator checks the fix against the stored state.
 
-> **Disclaimer.** Enterprise IT Simulator is an independent, non-commercial training project. It is not affiliated
-> with, endorsed by, or sponsored by Microsoft, ServiceNow, Workday, SAP Concur, Oracle, or any other vendor whose
-> products are named or imitated in the simulation. Windows, Active Directory, Microsoft Entra ID, Intune and
-> Microsoft 365 are trademarks of Microsoft Corporation; other product names are trademarks of their respective owners
-> and are used only to describe what the simulation models. The organizations, people, devices and data in the
-> simulator are fictional; any resemblance to real organizations or persons is coincidental. No real systems are
-> contacted or changed.
+It is meant for people learning or practicing IT support and systems administration: help desk trainees, students,
+and anyone who wants hands-on practice with directory, endpoint, network and ticketing work without access to a real
+corporate environment. Everything runs on your own computer; the whole IT environment is simulated.
+
+> **Disclaimer.** Enterprise IT Simulator is an independent training project. It is not affiliated with, endorsed by,
+> or sponsored by Microsoft, Google, Salesforce (Slack), Zoom, Adobe, ServiceNow, Workday, SAP, Oracle, or any other
+> company whose products are named or represented in the simulation. Microsoft, Windows, Active Directory, Microsoft
+> Entra, Microsoft Intune, Microsoft 365, Outlook, Teams, OneDrive, PowerShell and Power BI are trademarks of the
+> Microsoft group of companies; other names are trademarks of their respective owners and are used only to identify
+> the products the simulation represents. The simulator shows generic icons, not vendor logos. The organizations,
+> people, devices and data in the simulator are fictional; any resemblance to real organizations or persons is
+> coincidental. The enterprise environment is entirely simulated: its directory, devices, network and tools never
+> connect to or change real Active Directory, Entra ID, Intune, network equipment or workstations. (The application
+> itself uses ordinary connections for its own services, such as its database and, if configured, email.)
 
 ## Features
 
@@ -35,11 +42,18 @@ simulated fault, and a validator checks the fix against the stored state.
   file shares with share and NTFS permissions.
 - **Training**: Easy/Medium/Hard help desk sessions with adaptive ticket arrival, hints, a scored results dashboard,
   Automated Support, a knowledge base and a self-service employee portal.
+- **Administration**: an Admin Control Panel for the simulated organization, with administrator and technician staff
+  logins, employee portal accounts and a ticket generator.
 - **Platform**: accounts with email verification and password reset, one isolated environment per trainee
   (PostgreSQL row-level security), snapshots and restore, temporary guest demos, and an inactivity-based data
   retention policy.
 
-`CHECKLIST.md` lists what is implemented, item by item; `CHANGELOG.md` is the chronological record.
+All of these act on simulated data only: the simulator does not connect to real Active Directory, Entra ID, Intune,
+printers, networks or computers.
+
+`CHECKLIST.md` lists what is implemented, item by item, including partial items (🟡) and known simplifications;
+`CHANGELOG.md` is the chronological record. Some early `CHECKLIST.md` sections were written before the move to Spring
+Boot and PostgreSQL and describe the legacy backend.
 
 ## Architecture
 
@@ -69,50 +83,146 @@ project name) date from the project's original name and are intentionally unchan
 Further reading: `docs/LEARNING-GUIDE.md` (how the backend works), `docs/LOCAL-DEVELOPMENT.md`,
 `docs/DEPLOYMENT.md`, `docs/ACCOUNTS-AND-RETENTION.md`, `docs/EMAIL.md`, and the migration record in `docs/migration/`.
 
-## Prerequisites
+## Quick start (Windows, macOS and Linux)
 
-- **Docker** with the Compose plugin (Docker Desktop, Colima, or Docker Engine on Linux), with about 4 GB of memory.
-- **Node.js 22** and npm (the frontend in development, the tests, and building the baseline organization).
-- **JDK 21** only to run the backend or its tests outside Docker (`scripts/backend.sh`).
+You need two things:
 
-## Quick start (local)
+- **Node.js 22 or newer** (includes npm): [nodejs.org](https://nodejs.org) (the LTS installer).
+- **Docker Desktop**: [docker.com](https://www.docker.com/products/docker-desktop/), installed and **running**, with
+  Docker Compose 2.20 or newer (current Docker Desktop includes it). On Windows, use the default WSL 2 backend and Linux
+  containers. Give Docker at least 4 GB of memory (Settings > Resources) and expect about 10 GB of disk for the images.
+  On Linux, Docker Engine with the Compose plugin works too, and so does Colima on macOS.
+
+Git is optional (you can download the repository as a ZIP instead). You don't install Java, Maven, PostgreSQL or
+Prisma: Java, Maven and PostgreSQL run inside the Docker images, and `npm install` provides Prisma. A JDK 21 is only
+needed to run the backend's own tests outside Docker (`scripts/backend.sh`). See [Known limitations](#known-limitations)
+for which platforms have been tested end to end.
+
+Then, in a terminal (PowerShell on Windows, Terminal on macOS or Linux), with the same commands everywhere:
 
 ```bash
-git clone <repository URL> enterprise-it-simulator
-cd enterprise-it-simulator
-npm ci
-cp .env.example .env        # set AUTH_SECRET and MRTA_ADMIN_PASSWORD to your own local values
-
-docker compose up -d --build   # PostgreSQL, Spring Boot backend, Next.js frontend (the first build takes a while)
-
-# Once, on a new database: build and install the baseline organization that environments are cloned from.
-MRTA_COMPOSE_FILE=docker-compose.yml deploy/install-baseline.sh
+git clone https://github.com/kraval06/enterprise-it-simulator-public.git   # or download and unzip the repository
+cd enterprise-it-simulator-public
+npm install
+npm run setup
 ```
 
-Then open `http://localhost:3000/platform/login`:
+`npm run setup` builds and starts PostgreSQL, the backend and the web app in Docker, creates the database, installs the
+baseline training organization the first time, and opens **http://localhost:3000/platform/login**. The first run takes
+10–20 minutes, mostly building the images. Later runs take seconds. You don't configure anything: there is no `.env`
+to create for this. (Add `-- --no-open` to skip opening the browser.)
 
-1. Register a platform account, or use **Try Guest Demo**. Locally, verification and password-reset mail is shown at
-   `http://localhost:3000/platform/dev-outbox` instead of being sent.
-2. Your environment is created from the baseline. Set the simulated administrator's password on the platform page,
-   then **Open the simulator**.
+1. **Create Account** (any email address and a password of 12+ characters), or **Try Guest Demo**, which signs you
+   straight into a temporary simulator and skips step 2.
+2. On the platform page, set your environment's simulated administrator password, then **Open the simulator** and sign
+   in as `admin`.
 3. Pick a workload (Easy, Medium or Hard) and start working tickets.
 
-Every port binds to `127.0.0.1` only (frontend 3000, backend 8080, PostgreSQL 5433). The passwords in
-`docker-compose.yml` are development defaults; override them in your gitignored `.env`.
+Each new account's environment is a private copy of the baseline organization, which `npm run setup` installs into
+the database on the first run. Running `npm run setup` again later keeps every account, environment and snapshot; it
+installs the baseline only when the database doesn't have one.
 
-Frontend work with hot reload, the legacy backend and every test command are described in `docs/LOCAL-DEVELOPMENT.md`.
+### Day to day
+
+| Command | What it does |
+|---|---|
+| `npm run setup` | Starts everything (again); also the way to restart after `npm run stop`. Safe to repeat; your data is kept. |
+| `npm run stop` | Stops everything. Accounts, environments and snapshots are kept. |
+| `npm run status` | Shows the Docker project name, the ports, and the state of each container. |
+| `npm run reset` | **Deletes** this installation's containers and volumes (every account, environment and snapshot), after you type its name to confirm. The built images and your files in this folder are kept. Then `npm run setup` starts fresh. |
+| `npm run dev:outbox` | Shows the email the simulator would have sent (see below). |
+
+The installation is its own Docker Compose project (`enterprise-it-simulator`, or `enterprise-it-simulator-2` and so
+on if that name is already used on your computer; recorded in the git-ignored `.local-setup.json`) with its own
+volumes. These commands never stop, change or delete any other Docker container, volume or project, and they act only
+on containers created from this folder. The containers restart automatically when Docker starts, unless you stopped
+them with `npm run stop`.
+
+### Email, verification and forgotten passwords
+
+A local installation has no mail server, so messages stay in a local outbox. They contain one-time links, so only
+your own computer can read them:
+
+```bash
+npm run dev:outbox                       # every message, newest first
+npm run dev:outbox -- you@example.com    # only messages to that address
+```
+
+**Forgot your password?** On the sign-in page, choose **Forgot your password?** and enter your address. Then run
+`npm run dev:outbox -- you@example.com` and open the **reset-password** link it prints (it works once, for one hour).
+Choose a new password, then sign in. Email verification is off locally, so a new account can sign in straight away.
+Other devices on your network can't read the outbox or its links. See [docs/EMAIL.md](docs/EMAIL.md).
+
+### Ports
+
+The app uses `localhost` ports **3000** (web app), **8080** (backend) and **5433** (PostgreSQL), reachable only from
+your computer. If one is taken, `npm run setup` says which and by what, and changes nothing. Free it, or choose others,
+which are remembered:
+
+```bash
+npm run setup -- --frontend-port 3100 --backend-port 8180 --db-port 5533
+```
+
+### Working on the code
+
+`npm run setup` runs the complete application. `npm run dev` is the web app alone with hot reload, for frontend work:
+it needs a backend that is already running, and port 3000 free. For example, start everything with `npm run setup`,
+then run `npm run dev -- -p 3001` and open http://localhost:3001. Without a backend, pages show "The simulator's
+backend isn't responding" with these instructions. Backend work, tests and the other development setups:
+[docs/LOCAL-DEVELOPMENT.md](docs/LOCAL-DEVELOPMENT.md).
+
+### Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| "Docker isn't running" | Start Docker Desktop and wait until it reports that it's running, then `npm run setup` again. |
+| "Docker is in Windows-containers mode" | Docker Desktop tray menu > **Switch to Linux containers…** |
+| "These ports are already in use" | Stop the program named in the message, or use `--frontend-port` / `--backend-port` / `--db-port`. |
+| The first build stops with an out-of-memory error | Give Docker more memory (Settings > Resources, 4 GB or more), then `npm run setup` again. |
+| "The backend isn't responding" | It may still be starting: wait a minute and reload. Then `npm run status`. Logs: `docker compose -p enterprise-it-simulator logs backend` (use the project name `npm run status` shows). |
+| `npm run dev` says port 3000 is in use | The setup's web app is running there: use it, `npm run stop`, or `npm run dev -- -p 3001`. |
+| A new environment says "Setting up your environment failed" | Run `npm run setup` again: it installs the baseline organization if it's missing. |
+| Start over completely | `npm run reset`, then `npm run setup`. |
+
+
+### Known limitations
+
+- **Tested platforms.**
+  - *macOS:* the full fresh installation with Docker (`npm install`, `npm run setup`, sign-up, guest demo, password
+    reset, restart) has been rehearsed end to end.
+  - *Windows:* automated CI on GitHub's Windows runners covers `npm install`, the installer scripts and their checks,
+    the baseline build and `npm test`. Those runners can't run Linux containers, so the Docker part of
+    `npm run setup` on Windows Docker Desktop has **not yet been validated end to end**. Reports are welcome.
+  - *Linux:* CI runs the lint, builds and both test suites on Linux, but a fresh `npm run setup` installation on Linux
+    has not been rehearsed end to end either.
+- **Resources.** The first `npm run setup` builds three images: allow 10–20 minutes, about 4 GB of memory for Docker
+  and about 10 GB of disk.
+- **Mail.** There is no mail server locally: verification and reset messages are read with `npm run dev:outbox`, on
+  the same computer only.
+- **Developer scripts.** `scripts/backend.sh`, `scripts/backend-test-summary.sh`, `scripts/migration/run-tool.sh`,
+  `deploy/*.sh` and the deployment acceptance test (which calls `deploy/*.sh`) need a Unix shell (macOS, Linux or WSL).
+  Installing, running and `npm test` don't.
+- **Local security.** The local installation is for one person on their own computer, not for hosting: its ports bind
+  to `127.0.0.1` only, it uses fixed development database passwords from `docker-compose.yml`, and email verification
+  is off. `npm run dev` and `npm run dev:legacy`, by contrast, listen on every network interface so other computers
+  on your network can reach the development server; use them only on a network you trust.
+- **Organization rename tools** (`npm run org:migrate` / `org:restore`, legacy backend) refuse to run when they can't
+  check that nothing else has the database open: they need `lsof` on macOS/Linux and Windows PowerShell on Windows.
 
 ### Legacy backend (rollback only)
 
 ```bash
-cp .env.example .env                              # set AUTH_SECRET and MRTA_ADMIN_PASSWORD
-npx prisma migrate deploy && npm run db:seed      # creates and seeds prisma/dev.db (db:seed wipes an existing one)
-npm run dev:legacy                                # http://localhost:3000/login
+cp .env.example .env              # then edit .env: set AUTH_SECRET and MRTA_ADMIN_PASSWORD
+npx prisma migrate deploy         # creates prisma/dev.db
+npm run db:seed                   # seeds it (db:seed wipes an existing one)
+npm run dev:legacy                # http://localhost:3000/login
 ```
 
 The legacy backend has one organization and simulated logins only: the administrator (`admin`, "IT Administrator",
 password from `MRTA_ADMIN_PASSWORD`; the identity can be changed with `MRTA_ADMIN_USERNAME`, `MRTA_ADMIN_FIRST_NAME` and
-`MRTA_ADMIN_LAST_NAME`, see `.env.example`) and a technician (`tech` / `Tech123!`).
+`MRTA_ADMIN_LAST_NAME`, see `.env.example`) and a technician (`tech` / `Tech123!`, a fixed, publicly known password).
+`npm run dev` and `npm run dev:legacy` (on Windows, macOS and Linux) also print the addresses at which other computers on
+your network can reach the development server.
 
 ## Accounts, guest demos and data retention
 
@@ -126,16 +236,25 @@ Details, configuration and safeguards: `docs/ACCOUNTS-AND-RETENTION.md`.
 
 ## Testing
 
+Run `npm install` first. `npm test` and `npm run test:browser` seed a simulated administrator, so they need
+`MRTA_ADMIN_PASSWORD` (any value of your choosing, used only for test data). Set it in a git-ignored `.env`
+(`cp .env.example .env`, then edit it) or in your shell; nothing generates it for you, and without it `npm test` stops
+with "MRTA_ADMIN_PASSWORD is not set". `npm test` doesn't need `AUTH_SECRET`, Docker or any other service.
+
 ```bash
-scripts/backend.sh test        # backend unit and integration tests (Testcontainers PostgreSQL; Docker and JDK 21)
-npm test                       # legacy service tests on a throwaway seeded SQLite database
-npm run build                  # type-check, lint and build the frontend (Spring mode)
+npm test                       # legacy service tests on a throwaway seeded SQLite database (Windows, macOS, Linux)
+npm run lint                   # ESLint
+npm run build                  # type-check and build the frontend (Spring mode); Next.js 16 builds don't lint
 npm run build:legacy           # the same for the legacy backend
+scripts/backend.sh test        # backend unit and integration tests: Unix shell, JDK 21 and a running Docker
 npm run test:browser           # after a build: headless Chrome walk-through against a running Spring backend
 node scripts/migration/acceptance/deploy-acceptance.mjs   # production-stack rehearsal in a throwaway compose project
 ```
 
-`docs/LOCAL-DEVELOPMENT.md` lists every test command, the acceptance suites and the legacy/Spring parity harness.
+`scripts/backend.sh test` uses Testcontainers, which starts its own PostgreSQL. `npm run test:browser` needs Google
+Chrome (set `CHROME_PATH` if it isn't in the default macOS location) and serves the build on port 3100 (`SMOKE_PORT`
+changes it). The deployment acceptance test needs Docker and a Unix shell. `docs/LOCAL-DEVELOPMENT.md` lists every
+test command, the acceptance suites and the legacy/Spring parity harness.
 
 ## Deployment
 
@@ -150,8 +269,8 @@ under Docker). The OCI-specific steps have not been run end to end.
 
 The feature set is complete for the project's original scope, and the migration from the original Next.js/SQLite
 backend to Spring Boot and PostgreSQL is finished (`docs/migration/04-FINAL-REPORT.md`). This is a personal learning
-project, not a supported product: there are no releases, and interfaces and data formats may change. Known
-simplifications and open items are tracked in `CHECKLIST.md`.
+project, not a supported product: there is no support commitment, and interfaces and data formats may change between
+versions. Known simplifications and open items are tracked in `CHECKLIST.md`.
 
 ## License
 

@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { backendGet, springMode } from "@/lib/backend";
+import { backendGet, devMailHelp, springMode } from "@/lib/backend";
 import PlatformShell from "@/components/platform/PlatformShell";
 import PlatformAuthForm from "@/components/platform/PlatformAuthForm";
 
@@ -19,7 +19,7 @@ export default async function PlatformLoginPage({ searchParams }: { searchParams
   const notice = Object.keys(NOTICES).find((k) => params[k] === "1");
   return (
     <PlatformShell>
-      <PlatformAuthForm mode="login" notice={notice ? NOTICES[notice] : undefined} />
+      <PlatformAuthForm mode="login" notice={notice ? NOTICES[notice] : undefined} devMail={await devMailHelp()} />
     </PlatformShell>
   );
 }

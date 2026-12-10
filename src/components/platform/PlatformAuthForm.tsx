@@ -6,9 +6,11 @@ import { Loader2 } from "lucide-react";
 import { api, ApiError, hardNavigate, type Environment, type Me } from "./platformApi";
 import GuestDemoButton from "./GuestDemoButton";
 import RetentionNotice from "./RetentionNotice";
+import DevMailShortcut from "./DevMailShortcut";
+import type { DevMailHelp } from "@/lib/backend";
 
 /** Platform sign-in / registration. Not the simulated organization's login (that is /login). */
-export default function PlatformAuthForm({ mode, notice }: { mode: "login" | "register"; notice?: string }) {
+export default function PlatformAuthForm({ mode, notice, devMail = null }: { mode: "login" | "register"; notice?: string; devMail?: DevMailHelp | null }) {
   const [email, setEmail] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
@@ -62,6 +64,7 @@ export default function PlatformAuthForm({ mode, notice }: { mode: "login" | "re
           <button className="text-sm text-[#1e3799] underline" onClick={resend}>Send the link again</button>
         )}
         {error && <p className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+        <DevMailShortcut help={devMail} email={email} kind="verify" />
         <p className="text-sm"><Link className="text-[#1e3799] underline" href="/platform/login">Go to sign-in</Link></p>
       </div>
     );
@@ -109,6 +112,7 @@ export default function PlatformAuthForm({ mode, notice }: { mode: "login" | "re
           )}
         </p>
       )}
+      {checkEmail && mode === "login" && <DevMailShortcut help={devMail} email={email} kind="verify" />}
       <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded bg-[#1e3799] py-2 text-sm font-semibold text-white hover:bg-[#0c2461] disabled:opacity-60">
         {busy && <Loader2 className="h-4 w-4 animate-spin" />}
         {mode === "register" ? "Create account and environment" : "Sign in"}

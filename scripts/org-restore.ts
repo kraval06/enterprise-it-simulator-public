@@ -13,7 +13,7 @@ import { CliAbort, Prompter, ROOT, flag, hr, loadDotEnv, option } from "./lib/or
 async function main() {
   loadDotEnv();
   const { PrismaClient } = await import("@prisma/client");
-  const { createVerifiedBackup, defaultBackupDir, listBackups, processesHolding, restoreBackup, sqlitePathFromUrl, summarizeDatabase, verifyBackup } = await import("@/server/services/databaseBackupService");
+  const { createVerifiedBackup, defaultBackupDir, listBackups, databaseInUseProblem, restoreBackup, sqlitePathFromUrl, summarizeDatabase, verifyBackup } = await import("@/server/services/databaseBackupService");
   type Summary = Awaited<ReturnType<typeof summarizeDatabase>>;
 
   const url = process.env.DATABASE_URL;
@@ -63,8 +63,9 @@ async function main() {
       console.log("Cancelled. Nothing was changed.");
       return 1;
     }
-    const holders = processesHolding(dbPath);
-    if (holders.length) throw new CliAbort(`The database is open in another process — stop the simulator first, then run this again. Nothing was changed.\n${holders.map((h) => `  PID ${h.pid} ${h.command}`).join("\n")}`);
+    // Nothing else may have the database open, and "couldn't check" also refuses.
+    const inUse = databaseInUseProblem(dbPath);
+    if (inUse) throw new CliAbort(inUse);
 
     hr("Safety backup of the current database");
     const safety = await createVerifiedBackup(db, dbPath, backupDir, `before restoring ${chosen.file}`, "before-restore");

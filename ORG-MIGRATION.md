@@ -68,7 +68,10 @@ values.
 After the preview you type the new short name to confirm (anything else cancels). Then:
 
 1. **Concurrent writes are blocked.** The command refuses while any other process has the
-   database (or its journal) open — stop the simulator first. Inside the transaction the
+   database (or its journal) open — stop the simulator first. It asks `lsof` on macOS/Linux and
+   the Windows Restart Manager (through the built-in Windows PowerShell) on Windows. If it can't
+   find out (no `lsof`, PowerShell unavailable or blocked), it refuses too and changes nothing:
+   it never closes another program or proceeds on a guess. Inside the transaction the
    first statement is a write, so SQLite holds the write lock for the whole migration.
 2. **Backup.** `VACUUM INTO` makes a consistent snapshot in `~/mrta-db-backups` (or
    `MRTA_BACKUP_DIR`, or `--backup-dir <dir>`).
@@ -146,7 +149,8 @@ npm run org:restore -- --backup-dir <dir>
 3. Shows what will be overwritten: the current database's organization and counts vs the
    backup's. Warns if the backup predates schema migrations (then run
    `npx prisma migrate deploy` after restoring).
-4. Requires typing `RESTORE`; refuses while another process has the database open.
+4. Requires typing `RESTORE`; refuses while another process has the database open, or when
+   that can't be checked (same check as above).
 5. Takes a verified safety backup of the current database (so the restore can be undone).
 6. Copies the backup next to the database, checks the copy's checksum, renames it over the
    database atomically, removes any stale journal, and verifies the result matches the

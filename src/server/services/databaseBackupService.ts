@@ -7,15 +7,19 @@
  * described by a JSON manifest next to it. Restores only accept a manifest whose checksum
  * and integrity still verify, and always take a verified backup of the database they
  * overwrite first.
+ *
+ * Nothing here may change a database while another program has it open. checkDatabaseHolders() finds out (lsof on
+ * macOS/Linux, the Windows Restart Manager on Windows) and says so when it can't, and the tools then refuse.
  */
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { closeSync, copyFileSync, existsSync, fsyncSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, isAbsolute, join, resolve } from "node:path";
+import path, { basename, dirname, join } from "node:path";
 import { PrismaClient } from "@prisma/client";
 import { DEFAULT_ORG, type OrgIdentity } from "@/lib/org";
 import { identityOf, readOrganization } from "@/server/services/organizationService";
+import { sqliteFileUrl } from "../../../scripts/lib/sqlite-url.mjs";
 
 export const MANIFEST_TOOL = "mrta-org-backup";
 
@@ -36,11 +40,14 @@ export interface BackupManifest {
   summary: DatabaseSummary;
 }
 
-/** SQLite file behind a Prisma DATABASE_URL ("file:./dev.db" is relative to prisma/). */
-export function sqlitePathFromUrl(url: string, schemaDir: string): string {
+/**
+ * SQLite file behind a Prisma DATABASE_URL ("file:./dev.db" is relative to prisma/), in the platform's own form:
+ * `file:C:/Users/x/dev.db` → `C:\Users\x\dev.db` on Windows. `p` is for tests (path.win32 / path.posix).
+ */
+export function sqlitePathFromUrl(url: string, schemaDir: string, p: path.PlatformPath = path): string {
   if (!url.startsWith("file:")) throw new Error(`Only SQLite databases are supported (DATABASE_URL must start with file:), got "${url.split(":")[0]}:".`);
   const raw = url.slice(5).split("?")[0];
-  return isAbsolute(raw) ? raw : resolve(schemaDir, raw);
+  return p.isAbsolute(raw) ? p.resolve(raw) : p.resolve(schemaDir, raw);
 }
 
 export function defaultBackupDir() {
@@ -51,27 +58,152 @@ export function sha256File(path: string) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
 
-/** Other processes holding the database (or its rollback journal) open: e.g. a running dev server. */
-export function processesHolding(dbPath: string): { pid: number; command: string }[] {
-  const files = [dbPath, `${dbPath}-journal`, `${dbPath}-wal`].filter((f) => existsSync(f));
-  if (!files.length) return [];
-  let out = "";
-  try {
-    out = execFileSync("lsof", ["-F", "pc", ...files], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-  } catch (err) {
-    // lsof exits 1 when nothing holds the files.
-    out = (err as { stdout?: string }).stdout ?? "";
-  }
-  const found: { pid: number; command: string }[] = [];
-  let pid = 0;
-  for (const line of out.split("\n")) {
-    if (line.startsWith("p")) pid = Number(line.slice(1));
-    else if (line.startsWith("c") && pid && pid !== process.pid && !found.some((f) => f.pid === pid)) found.push({ pid, command: line.slice(1) });
-  }
-  return found;
+export interface DatabaseHolder {
+  pid: number;
+  command: string;
+}
+/** Either who has the database open (possibly nobody), or why that couldn't be established. */
+export type HolderCheck = { ok: true; holders: DatabaseHolder[] } | { ok: false; reason: string };
+export type CommandRunner = (command: string, args: string[], env?: Record<string, string>) => { status: number | null; stdout: string; stderr: string; error?: NodeJS.ErrnoException };
+export interface HolderCheckOptions {
+  platform?: NodeJS.Platform;
+  run?: CommandRunner;
+  /** This process: its own connection doesn't count. */
+  selfPid?: number;
+  exists?: (file: string) => boolean;
 }
 
-const clientFor = (path: string) => new PrismaClient({ datasources: { db: { url: `file:${path}` } } });
+const runCommand: CommandRunner = (command, args, env) => {
+  const r = spawnSync(command, args, { encoding: "utf8", env: env ? { ...process.env, ...env } : process.env, stdio: ["ignore", "pipe", "pipe"], timeout: 120_000, windowsHide: true, maxBuffer: 4 * 1024 * 1024 });
+  return { status: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "", error: r.error as NodeJS.ErrnoException | undefined };
+};
+
+const lastLine = (text: string) => text.trim().split(/\r?\n/).at(-1) ?? "";
+
+/** Marks output from the Windows check that ran to the end (anything else is a failure, never "nobody"). */
+export const WINDOWS_CHECK_SENTINEL = "MRTA-OPEN-FILE-CHECK-OK";
+
+/**
+ * The Windows Restart Manager (what Explorer uses for "the file is open in …") lists every process with any of the
+ * files open, whatever their sharing mode. Run by Windows PowerShell 5.1, which every Windows 10/11 has; the paths come
+ * in an environment variable ("|" can't occur in a Windows path), so nothing is quoted on a command line.
+ */
+export const WINDOWS_CHECK = `
+$ErrorActionPreference = 'Stop'
+try {
+  Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class MrtaOpenFiles {
+  [StructLayout(LayoutKind.Sequential)]
+  struct RM_UNIQUE_PROCESS { public int dwProcessId; public System.Runtime.InteropServices.ComTypes.FILETIME ProcessStartTime; }
+  [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+  struct RM_PROCESS_INFO {
+    public RM_UNIQUE_PROCESS Process;
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)] public string strAppName;
+    [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)] public string strServiceShortName;
+    public int ApplicationType; public uint AppStatus; public uint TSSessionId;
+    [MarshalAs(UnmanagedType.Bool)] public bool bRestartable;
+  }
+  [DllImport("rstrtmgr.dll", CharSet = CharSet.Unicode)] static extern int RmStartSession(out uint handle, int flags, StringBuilder key);
+  [DllImport("rstrtmgr.dll")] static extern int RmEndSession(uint handle);
+  [DllImport("rstrtmgr.dll", CharSet = CharSet.Unicode)] static extern int RmRegisterResources(uint handle, uint nFiles, string[] files, uint nApps, RM_UNIQUE_PROCESS[] apps, uint nServices, string[] services);
+  [DllImport("rstrtmgr.dll")] static extern int RmGetList(uint handle, out uint needed, ref uint count, [In, Out] RM_PROCESS_INFO[] info, ref uint reasons);
+  public static string[] Holders(string[] files) {
+    uint handle;
+    int rc = RmStartSession(out handle, 0, new StringBuilder(64));
+    if (rc != 0) throw new Exception("RmStartSession failed (" + rc + ")");
+    try {
+      rc = RmRegisterResources(handle, (uint)files.Length, files, 0, null, 0, null);
+      if (rc != 0) throw new Exception("RmRegisterResources failed (" + rc + ")");
+      uint needed = 0, count = 0, reasons = 0;
+      RM_PROCESS_INFO[] info = null;
+      for (int attempt = 0; ; attempt++) {
+        rc = RmGetList(handle, out needed, ref count, info, ref reasons);
+        if (rc == 0) break;
+        if (rc != 234 || attempt == 5) throw new Exception("RmGetList failed (" + rc + ")"); // 234: ERROR_MORE_DATA
+        count = needed;
+        info = new RM_PROCESS_INFO[count];
+      }
+      List<string> list = new List<string>();
+      for (int i = 0; i < count; i++) list.Add(info[i].Process.dwProcessId + "\\t" + info[i].strAppName);
+      return list.ToArray();
+    } finally { RmEndSession(handle); }
+  }
+}
+'@
+  $files = @($env:MRTA_OPEN_FILE_CHECK -split '\\|' | Where-Object { $_ -ne '' })
+  $holders = [MrtaOpenFiles]::Holders($files)
+  foreach ($h in $holders) { [Console]::Out.WriteLine($h) }
+  [Console]::Out.WriteLine('${WINDOWS_CHECK_SENTINEL}')
+} catch {
+  [Console]::Error.WriteLine($_.Exception.Message)
+  exit 3
+}
+`;
+
+/**
+ * Which other processes have the database (or its journal/WAL) open, e.g. a running dev server, or `ok: false` with
+ * the reason when that can't be established (no lsof, PowerShell unavailable, an error). Callers must then refuse:
+ * "couldn't check" is never treated as "nobody".
+ */
+export function checkDatabaseHolders(dbPath: string, options: HolderCheckOptions = {}): HolderCheck {
+  const { platform = process.platform, run = runCommand, selfPid = process.pid, exists = existsSync } = options;
+  const files = [dbPath, `${dbPath}-journal`, `${dbPath}-wal`].filter((f) => exists(f));
+  if (!files.length) return { ok: true, holders: [] };
+  const found: DatabaseHolder[] = [];
+  const add = (pid: number, command: string) => {
+    if (pid && pid !== selfPid && !found.some((f) => f.pid === pid)) found.push({ pid, command });
+  };
+
+  if (platform === "win32") {
+    const powershell = path.win32.join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
+    const r = run(powershell, ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand", Buffer.from(WINDOWS_CHECK, "utf16le").toString("base64")], { MRTA_OPEN_FILE_CHECK: files.join("|") });
+    if (r.error) return { ok: false, reason: `Windows PowerShell couldn't be started to ask Windows which programs have the database open (${r.error.code ?? r.error.message})` };
+    const lines = r.stdout.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (r.status !== 0 || lines.at(-1) !== WINDOWS_CHECK_SENTINEL) {
+      return { ok: false, reason: `Windows couldn't report which programs have the database open (${lastLine(r.stderr) || `exit ${r.status ?? "killed"}`})` };
+    }
+    for (const line of lines.slice(0, -1)) {
+      const m = /^(\d+)\t(.*)$/.exec(line);
+      if (!m) return { ok: false, reason: `unexpected answer from the Windows check: ${line.slice(0, 120)}` };
+      add(Number(m[1]), m[2] || "unknown program");
+    }
+    return { ok: true, holders: found };
+  }
+
+  // macOS, Linux and other Unix systems: lsof. It exits 1 when nothing holds the files.
+  const r = run("lsof", ["-F", "pc", ...files]);
+  if (r.error) {
+    return { ok: false, reason: r.error.code === "ENOENT" ? "the lsof command isn't installed (it's how this tool sees which programs have the database open); install it, then run this again" : `lsof couldn't be run (${r.error.code ?? r.error.message})` };
+  }
+  if (r.status !== 0 && r.status !== 1) return { ok: false, reason: `lsof failed (${lastLine(r.stderr) || `exit ${r.status ?? "killed"}`})` };
+  let pid = 0;
+  for (const line of r.stdout.split("\n")) {
+    if (line.startsWith("p")) pid = Number(line.slice(1));
+    else if (line.startsWith("c")) add(pid, line.slice(1));
+  }
+  return { ok: true, holders: found };
+}
+
+/**
+ * Why the database at `dbPath` mustn't be changed right now, or null when it's safe: another program has it open, or
+ * that couldn't be checked. The organization tools refuse with this message; they never close anything themselves.
+ */
+export function databaseInUseProblem(dbPath: string, options?: HolderCheckOptions): string | null {
+  const check = checkDatabaseHolders(dbPath, options);
+  if (!check.ok) {
+    return `Couldn't check whether another program has the database open: ${check.reason}. To protect your data this tool only changes the database when it can confirm nothing else is using it. Nothing was changed.`;
+  }
+  if (check.holders.length) {
+    return `The database is open in another process — stop the simulator first (Ctrl+C in its terminal, or kill the PID), then run this again. Nothing was changed.\n${check.holders.map((h) => `  PID ${h.pid} ${h.command}`).join("\n")}`;
+  }
+  return null;
+}
+
+const clientFor = (file: string) => new PrismaClient({ datasources: { db: { url: sqliteFileUrl(file) } } });
 
 export async function summarizeDatabase(db: PrismaClient): Promise<DatabaseSummary> {
   let organization: OrgIdentity | null = null;
