@@ -4,6 +4,19 @@ Significant milestones only — not every commit. Each entry says what became re
 it was verified, and what tests/build state it left behind. See `CHECKLIST.md` for the
 always-current, exhaustive status; this file is the chronological narrative.
 
+## 2026-12-10: "Drive-map GPO targeted to the wrong group" picks only people it can affect
+
+- The scenario retargets a department's drive item to the share's Read group. Its picker didn't exclude employees
+  who are also in that Read group (directly or through nesting), for example Read access approved before they
+  joined the team. They keep the drive, so the engine rejected the fault, and the scenario failed instead of
+  choosing someone else. A rerun on the same database picked the same person. This was seen intermittently in CI
+  (Windows and macOS), because earlier suites seed some of their random choices from the clock.
+- Fixed in both backends: the picker leaves those employees out before it shuffles (`notInReadGroup` in
+  `scenarios/shares.ts`, `NOT_IN_READ_GROUP` in `ShareScenarios.java`). The other drive-map scenarios are unchanged.
+- Regression test in `tests/zz-operations.test.ts`. Each team in turn is left as the only one without the extra
+  Read membership; the fault must never be rejected, and every ticket must come from that team with a real fault.
+  It fails without the fix.
+
 ## 2026-12-10: Cross-platform test runner and organization tools (Windows)
 
 - **`npm test` runs on Windows, macOS and Linux.** `scripts/run-tests.mjs` starts prisma and tsx as

@@ -1,7 +1,7 @@
 import { scenario, type PickedSpec } from "@/server/scenarios/factory";
 import { audit } from "@/server/scenarios/helpers";
 import { DENY_GROUP, DEPARTMENT_DRIVES_GPO, FILE_SHARES } from "@/server/scenarios/referenceData";
-import { effectiveShareAccess } from "@/server/services/fileShareService";
+import { effectiveGroupIds, effectiveShareAccess } from "@/server/services/fileShareService";
 import { applyUserPolicy, drivesFor } from "@/server/services/driveMapService";
 import { volumeUsage } from "@/server/services/fileServerService";
 import { refreshConnectivity } from "@/server/services/connectivityService";
@@ -68,11 +68,17 @@ async function healthyServer(ctx: ScenarioContext, share: FileShare) {
   return server;
 }
 
+type PickOpts = {
+  departmentGpoOnly?: boolean;
+  /** Only people who aren't (even through nesting) in the share's Read group: they'd keep a drive targeted to it. */
+  notInReadGroup?: boolean;
+};
+
 /**
  * A department member with exactly Modify on their department share and a working drive
  * letter for it from Group Policy, on their own online computer.
  */
-async function pickShareUser(ctx: ScenarioContext, opts: { departmentGpoOnly?: boolean } = {}): Promise<ShareTarget | null> {
+async function pickShareUser(ctx: ScenarioContext, opts: PickOpts = {}): Promise<ShareTarget | null> {
   const tx = ctx.tx;
   const exclude = (await tx.securityGroup.findMany({ where: { name: { in: ["IT-SystemAdmins", DENY_GROUP] } }, select: { id: true } })).map((g) => g.id);
   for (const def of ctx.rng.shuffle([...DEPT_SHARES])) {
@@ -92,7 +98,9 @@ async function pickShareUser(ctx: ScenarioContext, opts: { departmentGpoOnly?: b
       },
       orderBy: { id: "asc" },
     });
-    for (const employee of ctx.rng.shuffle(members.filter((m) => !ctx.busy.has(m.id))).slice(0, 6)) {
+    const free = members.filter((m) => !ctx.busy.has(m.id));
+    const eligible = opts.notInReadGroup ? (await Promise.all(free.map(async (m) => ((await effectiveGroupIds(m.id, tx)).has(read.id) ? null : m)))).filter((m) => m !== null) : free;
+    for (const employee of ctx.rng.shuffle(eligible).slice(0, 6)) {
       const device = await tx.device.findFirst({ where: { assignedEmployeeId: employee.id, retired: false, deviceType: { in: ["WINDOWS_LAPTOP", "WINDOWS_DESKTOP"] } }, orderBy: { hostname: "asc" } });
       if (!device || device.onlineStatus !== "ONLINE" || ctx.busy.has(device.id)) continue;
       if ((await effectiveShareAccess(employee.id, share.id, tx)).level !== "MODIFY") continue;
@@ -137,9 +145,9 @@ const data = (t: ShareTarget, extra: Record<string, string> = {}) => ({
   ...extra,
 });
 
-const pick = (opts: { departmentGpoOnly?: boolean } = {}) => (ctx: ScenarioContext) => pickShareUser(ctx, opts);
+const pick = (opts: PickOpts = {}) => (ctx: ScenarioContext) => pickShareUser(ctx, opts);
 
-type Spec = Omit<PickedSpec<ShareTarget>, "on" | "pick" | "category"> & { pickOpts?: { departmentGpoOnly?: boolean } };
+type Spec = Omit<PickedSpec<ShareTarget>, "on" | "pick" | "category"> & { pickOpts?: PickOpts };
 const share = (s: Spec): ScenarioDefinition => scenario({ on: "picked", category: "File Services", pick: pick(s.pickOpts), ...s });
 
 const SET_DRIVE_GPO = (ctx: ScenarioContext) => ctx.tx.groupPolicyObject.findUnique({ where: { name: DEPARTMENT_DRIVES_GPO } });
@@ -238,7 +246,7 @@ export const SHARE_SCENARIOS: ScenarioDefinition[] = [
 
   // 5 ── GPO mapping not applying
   share({
-    id: "fs_gpo_targeting_wrong", title: "Drive-map GPO targeted to the wrong group", subcategory: "Group Policy", tier: "ADVANCED", symptom: "drive_missing", pickOpts: { departmentGpoOnly: true },
+    id: "fs_gpo_targeting_wrong", title: "Drive-map GPO targeted to the wrong group", subcategory: "Group Policy", tier: "ADVANCED", symptom: "drive_missing", pickOpts: { departmentGpoOnly: true, notInReadGroup: true },
     consoles: ["Active Directory > Group Policy", "Windows PowerShell"],
     rootCause: "The {letter}: item in \"{gpo}\" was re-targeted to {readGroup} instead of {modifyGroup}. {name} is only in the Modify chain, so after their policy refreshed the drive was no longer created.",
     paths: ["Group Policy > {gpo} > Drive maps: target {letter}: to {modifyGroup}, then gpupdate /force on {host} (or sign out and in)"],

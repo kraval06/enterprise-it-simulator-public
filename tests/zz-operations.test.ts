@@ -37,6 +37,8 @@ import { ACTION_RISK, riskOf } from "../src/lib/adminRisk";
 import { DEVICE_CATEGORIES } from "../src/lib/driverCatalog";
 import { MODEL_PROFILES, modelsWithoutPart, partFits } from "../src/lib/hardwareProfiles";
 import { createRng } from "../src/lib/rng";
+import { FILE_SHARES } from "../src/server/scenarios/referenceData";
+import { effectiveGroupIds, effectiveShareAccess } from "../src/server/services/fileShareService";
 import { solveTicket } from "./helpers/solveTicket";
 import { primaryAdmin } from "../src/server/services/administratorAccount";
 
@@ -108,6 +110,47 @@ test("employee descriptions don't give away the root cause or the fix", async ()
     const blob = `${t.shortDescription} ${t.description}`.toLowerCase();
     assert.doesNotMatch(blob, /\bgroup policy\b|\bou\b|code \d\d|blocker|\bsmart\b|\bgpo\b/, `${s.id}: ${blob}`);
   }
+});
+
+test("drive-map GPO targeting: never picks someone who also holds the Read group (the fault couldn't take effect)", async (ctx) => {
+  // Someone in both their department's Modify chain and its Read group (Read approved earlier, say) keeps the
+  // drive when the item is retargeted to Read: the engine rejects that fault, and the scenario used to fail with
+  // it instead of choosing someone else. Here every team but one gets that extra membership.
+  const rejected: string[] = [];
+  ctx.mock.method(console, "warn", (msg: unknown) => {
+    if (String(msg).includes("fs_gpo_targeting_wrong")) rejected.push(String(msg));
+  });
+  const shares = FILE_SHARES.filter((d) => d.department && d.letter);
+  let produced = 0;
+  for (const kept of shares) {
+    await fresh();
+    const added: { employeeId: string; groupId: string }[] = [];
+    try {
+      for (const def of shares.filter((d) => d !== kept)) {
+        const share = await prisma.fileShare.findFirstOrThrow({ where: { OR: [{ key: def.name }, { name: def.name }] } });
+        const read = await prisma.securityGroup.findUniqueOrThrow({ where: { name: `FS-${def.name}-Read` } });
+        const members = await prisma.employee.findMany({ where: { deletedAt: null, groupMemberships: { some: { group: { name: def.department! } }, none: { groupId: read.id } } }, select: { id: true } });
+        for (const m of members) {
+          if ((await effectiveShareAccess(m.id, share.id)).level !== "MODIFY") continue;
+          await prisma.groupMembership.create({ data: { employeeId: m.id, groupId: read.id } });
+          added.push({ employeeId: m.id, groupId: read.id });
+        }
+      }
+      assert.ok(added.length > 0);
+      // A team can have nobody available at all (computers offline after earlier suites): that's a null, not a rejection.
+      const t = await generateScenarioTicket({ actor: system, sessionId, scenarioIds: ["fs_gpo_targeting_wrong"], rng: createRng(7) });
+      if (!t) continue;
+      produced++;
+      const d = dataOf(t);
+      assert.equal(d.share, kept.name, "the target comes from the team without the extra Read membership");
+      assert.ok(!(await effectiveGroupIds(d.employeeId)).has((await prisma.securityGroup.findUniqueOrThrow({ where: { name: d.readGroup } })).id));
+      assert.equal((await validateResolution(t.resolutionCheck)).ok, false, "the fault took effect");
+    } finally {
+      for (const a of added) await prisma.groupMembership.deleteMany({ where: a });
+    }
+  }
+  assert.deepEqual(rejected, [], "the fault was never applied to someone it couldn't affect");
+  assert.ok(produced > 0, "at least one team had someone to pick");
 });
 
 test("diversity: recently used scenarios and categories are damped, but nothing is removed", () => {

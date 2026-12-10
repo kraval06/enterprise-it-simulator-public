@@ -84,14 +84,17 @@ class ShareScenarios implements FactoryScenarios.Faults {
     }
 
     private static final List<String> GPO_ONLY = List.of("fs_gpo_targeting_wrong", "fs_share_renamed", "fs_wrong_drive_letter");
+    /** Retargets the drive to the Read group: someone already in it (even through nesting) would keep the drive. */
+    private static final List<String> NOT_IN_READ_GROUP = List.of("fs_gpo_targeting_wrong");
 
     @Override
     public Map<String, Picker> pickers() {
         Map<String, Picker> p = new LinkedHashMap<>();
         for (String id : faults().keySet()) {
             boolean gpoOnly = GPO_ONLY.contains(id);
+            boolean notInRead = NOT_IN_READ_GROUP.contains(id);
             p.put(id, ctx -> {
-                ShareTarget t = pickShareUser(ctx, gpoOnly);
+                ShareTarget t = pickShareUser(ctx, gpoOnly, notInRead);
                 return t == null ? null : new Picked(t.employee(), t.device(), t);
             });
         }
@@ -145,7 +148,7 @@ class ShareScenarios implements FactoryScenarios.Faults {
     }
 
     /** A department member with exactly Modify on their department share and a working GPO drive for it, on their own online computer. */
-    ShareTarget pickShareUser(ScenarioContext ctx, boolean departmentGpoOnly) {
+    ShareTarget pickShareUser(ScenarioContext ctx, boolean departmentGpoOnly, boolean notInReadGroup) {
         String denyGroup = s.denyGroupName();
         List<String> exclude = db.list("select g.id from SecurityGroup g where g.environmentId = :env and g.name in :n", String.class, "n", List.of("IT-SystemAdmins", denyGroup));
         String departmentGpo = s.cat().path("reference").path("departmentDrivesGpo").asString();
@@ -166,7 +169,8 @@ class ShareScenarios implements FactoryScenarios.Faults {
                     + " and exists (select 1 from Device d where d.environmentId = e.environmentId and d.assignedEmployeeId = e.id and d.retired = false and d.onlineStatus = 'ONLINE'"
                     + " and d.deviceType in ('WINDOWS_LAPTOP', 'WINDOWS_DESKTOP')) order by e.id", Employee.class,
                     exclude.isEmpty() ? new Object[] {"dept", dept.getId()} : new Object[] {"dept", dept.getId(), "ex", exclude});
-            List<Employee> free = members.stream().filter(m -> !ctx.busy().contains(m.getId())).toList();
+            List<Employee> free = members.stream().filter(m -> !ctx.busy().contains(m.getId()))
+                    .filter(m -> !notInReadGroup || !access.effectiveGroupIds(m.getId()).contains(read.getId())).toList();
             for (Employee employee : ctx.rng().shuffle(free).stream().limit(6).toList()) {
                 Device device = drives.primaryDeviceFor(employee.getId());
                 if (device == null || !"ONLINE".equals(device.getOnlineStatus()) || ctx.busy().contains(device.getId())) continue;
