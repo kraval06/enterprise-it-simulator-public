@@ -2,6 +2,10 @@
 
 Date: 2026-12-02 · Branch: `springboot-migration` (local only, not pushed) · Nothing deployed or purchased.
 
+> **Historical record.** This document describes the rebrand as it was done in the maintainer's original working copy.
+> The branch, databases and verification results below refer to that copy, not to a fresh clone of this repository,
+> which seeds Northstar Technologies from the start.
+
 **Enterprise IT Simulator** — *An interactive enterprise IT training platform for realistic help desk
 troubleshooting, systems administration, and infrastructure management.*
 
@@ -147,7 +151,7 @@ Harness fixes found along the way:
 |---|---|---|
 | Secrets | None in tracked files or in any commit: no keys or tokens matching common formats; the real `AUTH_SECRET` and `MRTA_ADMIN_PASSWORD` values from `.env` appear nowhere in Git. `.env`, `deploy/.env`, `*.db` are ignored. Tracked passwords are local-development defaults (`postgres_dev`, `mrta_app_dev` in `docker-compose.yml`/`.env.example`) and test fixtures | Fine to publish. Production credentials are generated on the server (`docs/DEPLOYMENT.md`, `openssl rand`) |
 | Personal identity | The creator's name was the legacy backend's default administrator and appeared in the baseline sanitizer's replacement table | Resolved for publication: the default administrator is the generic, fictional `admin` / "IT Administrator" (configurable with `MRTA_ADMIN_*`); the sanitizer replaces whatever administrator identity a seed has, with no names in code. The creator is credited in the README and LICENSE |
-| Commit metadata | The development history's commits carry the author's name and machine-generated e-mail addresses | The public repository is published as a fresh repository with a single commit and a privacy-safe author identity; the development history is not included |
+| Commit metadata | The development history's commits carry the author's name and machine-generated e-mail addresses | The public repository was published as a fresh repository whose history starts from a single initial commit (2026-12-02) with a privacy-safe author identity; the earlier development history is not included |
 | Employer data | No real employer or customer data; no real e-mail addresses or domains in tracked files (all are `.test`/`.example`/`.invalid`) | — |
 | Former brand in history | Earlier commits and docs (`CHANGELOG`, `docs/migration/*`, `CHECKLIST.md`) describe the MRTA era; the original developer data is MRTA | Historical record, left as is |
 | License | No LICENSE file | Resolved: MIT (`LICENSE`); `package.json` stays `"private": true` (no npm publishing) |
