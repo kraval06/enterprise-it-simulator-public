@@ -227,6 +227,18 @@ export function pnpFor(p: ModelProfile): ProfilePnp[] {
   return rows;
 }
 
+/**
+ * Models with this component and a spare part that fits it. A replacement fault is only
+ * repairable on these: a computer without an asset record (or of a model the catalog doesn't
+ * know) has no model for a model-specific part to fit.
+ */
+export function repairableModels(kind: ComponentKind): string[] {
+  return MODEL_PROFILES.filter((m) => {
+    const component = componentsFor(m, "probe", 16, 512).find((c) => c.kind === kind);
+    return !!component && SPARE_PARTS.some((p) => p.kind === kind && partFits({ kind: p.kind, compatibleModels: p.models, spec: p.spec }, component, m.model).fits);
+  }).map((m) => m.model);
+}
+
 /** Models with no spare for this component, such as soldered memory: a fault there can't be repaired. */
 export function modelsWithoutPart(kind: ComponentKind): string[] {
   return MODEL_PROFILES.filter((m) => {

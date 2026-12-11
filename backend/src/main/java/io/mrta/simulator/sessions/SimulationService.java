@@ -348,6 +348,8 @@ public class SimulationService {
             bulk("update SparePart p set p.reserved = 0 where p.environmentId = :env and p.reserved > 0");
             infra.resetInfrastructure();
             bulk("update MajorIncident i set i.status = 'CLOSED', i.closedAt = :now where i.environmentId = :env and i.status not in ('RESOLVED', 'CLOSED')", "now", now);
+            // Last: drive maps applied while a now-repaired fault was in place are brought up to date.
+            shareRepairs.refreshGpoDriveSnapshots(now);
 
             bulk("update TicketGeneratorState s set s.totalGenerated = 0, s.lastGeneratedAt = null, s.updatedAt = :now where s.environmentId = :env", "now", now);
             SimOperator op = db.find(SimOperator.class, actor.id());

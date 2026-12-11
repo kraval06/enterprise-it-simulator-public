@@ -53,8 +53,10 @@ let sessionId: string;
 const BAD_DNS = "8.8.8.8,8.8.4.4";
 const at = (base: Date, ms: number) => () => new Date(base.getTime() + ms);
 
+// A fixed seed per call (not the clock), so the people and devices a run picks can be reproduced.
+let generated = 0;
 async function generate(scenarioId: string): Promise<Ticket> {
-  const ticket = await generateScenarioTicket({ actor: system, sessionId, scenarioIds: [scenarioId], rng: createRng(Date.now() % 100000) });
+  const ticket = await generateScenarioTicket({ actor: system, sessionId, scenarioIds: [scenarioId], rng: createRng(1000 + ++generated) });
   assert.ok(ticket, `scenario ${scenarioId} produced a ticket`);
   return ticket!;
 }

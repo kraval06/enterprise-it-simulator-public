@@ -99,9 +99,11 @@ public class TicketResolutionService {
         if (ids.isEmpty()) return List.of();
         List<AuditEvent> rows = db.top(25, "select a from AuditEvent a, SimOperator o where a.environmentId = :env and o.environmentId = :env and o.id = a.actorId"
                 + " and a.success = true and a.timestamp >= :since and a.timestamp <= :until and (a.targetId in :ids or a.relatedId in :ids)"
-                + " and (o.system = false or o.username = :auto) order by a.timestamp desc, a.id desc", AuditEvent.class,
-                "since", since, "until", until, "ids", ids, "auto", SystemOperators.AUTOMATION_USERNAME);
-        return rows.stream().filter(r -> !NON_CORRECTIVE.contains(r.getAction()))
+                // Look-only actions are left out in the query, before the limit: any number of them after the fix must not
+                // push the fix itself out of the newest 25.
+                + " and a.action not in :lookOnly and (o.system = false or o.username = :auto) order by a.timestamp desc, a.id desc", AuditEvent.class,
+                "since", since, "until", until, "ids", ids, "lookOnly", NON_CORRECTIVE, "auto", SystemOperators.AUTOMATION_USERNAME);
+        return rows.stream()
                 .map(r -> new CorrectiveAction(r.getTimestamp(), r.getActorId(), r.getActorName(), r.getAction(), r.getDetails())).toList();
     }
 

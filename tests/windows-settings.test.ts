@@ -6,7 +6,7 @@
  */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { PrismaClient, type Operator } from "@prisma/client";
+import { PrismaClient, type Operator, type Prisma } from "@prisma/client";
 import { generateScenarioTicket } from "../src/server/scenarios/engine";
 import { validateResolution } from "../src/server/services/resolutionValidator";
 import { getTicketHints } from "../src/server/services/ticketHintService";
@@ -32,10 +32,11 @@ before(async () => {
 after(() => prisma.$disconnect());
 
 const used = new Set<string>();
-async function freshDevice() {
+/** An online laptop no earlier test here used and no open ticket is about; `where` narrows it (state it relies on). */
+async function freshDevice(where: Prisma.DeviceWhereInput = {}) {
   const patched = new Set((await prisma.deviceUpdate.findMany({ where: { kb: "KB5066835" }, select: { deviceId: true } })).map((u) => u.deviceId));
   const busy = new Set<string | null>([...used, ...patched, ...(await prisma.ticket.findMany({ where: { archived: false, status: { notIn: ["RESOLVED", "CLOSED"] }, affectedDeviceId: { not: null } }, select: { affectedDeviceId: true } })).map((t) => t.affectedDeviceId)]);
-  const devices = await prisma.device.findMany({ where: { retired: false, onlineStatus: "ONLINE", deviceType: "WINDOWS_LAPTOP" }, orderBy: { hostname: "desc" } });
+  const devices = await prisma.device.findMany({ where: { ...where, retired: false, onlineStatus: "ONLINE", deviceType: "WINDOWS_LAPTOP" }, orderBy: { hostname: "desc" } });
   const device = devices.find((d) => !busy.has(d.id))!;
   used.add(device.id);
   return device;
@@ -233,7 +234,8 @@ test("tickets: compromised account needs reset AND revoke; disabled Entra device
 
 test("Task Manager: processes come from real services/apps; ending a service process stops the service; critical processes refused; restart relaunches apps", async () => {
   const { listProcesses, endProcess, listVolumes } = await import("../src/server/services/workstationService");
-  const device = await freshDevice();
+  // Processes come from installed apps: computers provisioned by earlier suites have none until an app is deployed.
+  const device = await freshDevice({ installedApps: { some: { appName: "Microsoft 365 Apps for Enterprise", status: "SUCCEEDED" } } });
   const procs = await listProcesses(device.id);
   const spooler = procs.find((p) => p.service === "Spooler")!;
   assert.equal(spooler.name, "spoolsv.exe");
@@ -265,7 +267,7 @@ test("File Explorer: shares open per real effective access; GPO drive maps apply
   // Other suites may leave a random batch open (one can unlink this very GPO): start clean.
   const { startSession } = await import("../src/server/services/simulationService");
   await startSession(admin, { difficulty: "MEDIUM", seed: 77, initialTickets: 0 });
-  const financeDevice = await prisma.device.findFirstOrThrow({ where: { retired: false, onlineStatus: "ONLINE", domainJoined: true, assignedEmployee: { organizationalUnit: { name: "Finance" } } } });
+  const financeDevice = await prisma.device.findFirstOrThrow({ where: { retired: false, onlineStatus: "ONLINE", domainJoined: true, assignedEmployee: { organizationalUnit: { name: "Finance" } } }, orderBy: { hostname: "asc" } });
   const view = await explorerView(financeDevice.id);
   assert.ok(view.drives.some((d) => d.letter === "F:" && /Finance/.test(d.path)), "Map Network Drives - Finance GPO maps F:");
   for (const s of view.shares) assert.equal(s.access, (await effectiveShareAccess(financeDevice.assignedEmployeeId!, s.shareId)).level);

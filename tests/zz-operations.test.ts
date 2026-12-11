@@ -50,8 +50,10 @@ let sessionId: string;
 const fresh = async (difficulty: "EASY" | "MEDIUM" | "HARD" = "MEDIUM") => {
   sessionId = (await startSession(admin, { difficulty, seed: 90210, initialTickets: 0 })).session.id;
 };
+// A fixed seed per call (not the clock), so the people and devices a run picks can be reproduced.
+let generated = 0;
 async function generate(id: string): Promise<Ticket> {
-  const t = await generateScenarioTicket({ actor: system, sessionId, scenarioIds: [id], rng: createRng((Date.now() % 100000) + id.length) });
+  const t = await generateScenarioTicket({ actor: system, sessionId, scenarioIds: [id], rng: createRng(5000 + ++generated) });
   assert.ok(t, `${id} produced a ticket`);
   return t!;
 }
@@ -919,6 +921,7 @@ test("Acceptance 4: battery replacement: diagnosis, part, on-site repair, verifi
   assert.equal(wo.status, "AWAITING_DIAGNOSIS");
   await recordDiagnosis(wo.id, "Battery health 21%, 1180 cycles", admin);
   let part = (await partsForWorkOrder(wo.id)).find((p) => p.fits)!;
+  assert.ok(part, "a part fits this laptop's model");
   if (part.available === 0) {
     await orderPart(part.id, admin);
     await receiveDueParts(new Date(Date.now() + 3_600_000));

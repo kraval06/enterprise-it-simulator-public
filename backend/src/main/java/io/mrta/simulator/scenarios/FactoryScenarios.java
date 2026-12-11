@@ -213,8 +213,12 @@ class FactoryScenarios implements ScenarioSource {
                 out.add("exists (select 1 from DeviceService v where v.environmentId = d.environmentId and v.deviceId = d.id and v.serviceName = '"
                         + some.path("serviceName").asString() + "' and v.status = '" + some.path("status").asString() + "')");
             } else if (alias.equals("d") && k.equals("asset")) {
-                out.add("exists (select 1 from Asset a where a.environmentId = d.environmentId and a.deviceId = d.id and a.model not in ("
-                        + quoted(v.path("is").path("model").path("notIn")) + "))");
+                // { asset: { is: { model: { in | notIn: [...] } } } }: the device has an asset record, of (or not of) these models.
+                JsonNode model = v.path("is").path("model");
+                String op = model.has("in") ? "in" : "not in";
+                JsonNode list = model.has("in") ? model.path("in") : model.path("notIn");
+                out.add(list.isEmpty() ? (op.equals("in") ? "1 = 0" : "exists (select 1 from Asset a where a.environmentId = d.environmentId and a.deviceId = d.id)")
+                        : "exists (select 1 from Asset a where a.environmentId = d.environmentId and a.deviceId = d.id and a.model " + op + " (" + quoted(list) + "))");
             } else {
                 throw new IllegalStateException("Unsupported scenario where clause " + k + ": " + v);
             }
