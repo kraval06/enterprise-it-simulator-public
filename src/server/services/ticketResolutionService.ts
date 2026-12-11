@@ -63,12 +63,14 @@ export async function correctiveActionsFor(t: Parameters<typeof ticketResourceId
   const ids = ticketResourceIds(t);
   if (!ids.length) return [];
   const rows = await db.auditEvent.findMany({
-    where: { success: true, timestamp: { gte: since, lte: until }, OR: [{ targetId: { in: ids } }, { relatedId: { in: ids } }], actor: { is: { OR: [{ isSystem: false }, { username: AUTOMATION_USERNAME }] } } },
+    // Look-only actions are left out in the query, before the limit: any number of them after
+    // the fix must not push the fix itself out of the newest 25.
+    where: { success: true, action: { notIn: [...NON_CORRECTIVE] }, timestamp: { gte: since, lte: until }, OR: [{ targetId: { in: ids } }, { relatedId: { in: ids } }], actor: { is: { OR: [{ isSystem: false }, { username: AUTOMATION_USERNAME }] } } },
     orderBy: { timestamp: "desc" },
     take: 25,
     select: { timestamp: true, actorId: true, actorName: true, action: true, details: true },
   });
-  return rows.filter((r) => !NON_CORRECTIVE.has(r.action)).map((r) => ({ at: r.timestamp, actorId: r.actorId, actorName: r.actorName, action: r.action, details: r.details }));
+  return rows.map((r) => ({ at: r.timestamp, actorId: r.actorId, actorName: r.actorName, action: r.action, details: r.details }));
 }
 
 const human = (action: string) => action.replaceAll("_", " ").toLowerCase();

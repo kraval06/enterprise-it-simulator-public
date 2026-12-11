@@ -9318,6 +9318,21 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420"
+              ]
+            }
+          }
+        }
+      },
       "on": "laptop",
       "id": "hw_battery_worn",
       "title": "Battery worn out",
@@ -9377,6 +9392,24 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420",
+                "OptiPlex 5000",
+                "Elite Mini 800 G9",
+                "ThinkCentre M70q"
+              ]
+            }
+          }
+        }
+      },
       "on": "device",
       "id": "hw_ssd_failing",
       "title": "SSD failing",
@@ -9441,8 +9474,14 @@
         "asset": {
           "is": {
             "model": {
-              "notIn": [
-                "Latitude 7420"
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "OptiPlex 5000",
+                "Elite Mini 800 G9",
+                "ThinkCentre M70q"
               ]
             }
           }
@@ -9566,6 +9605,24 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420",
+                "OptiPlex 5000",
+                "Elite Mini 800 G9",
+                "ThinkCentre M70q"
+              ]
+            }
+          }
+        }
+      },
       "on": "device",
       "id": "hw_fan_dead",
       "title": "Cooling fan failed",
@@ -9625,6 +9682,24 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420",
+                "OptiPlex 5000",
+                "Elite Mini 800 G9",
+                "ThinkCentre M70q"
+              ]
+            }
+          }
+        }
+      },
       "on": "laptop",
       "id": "hw_keyboard",
       "title": "Keyboard keys failing",
@@ -9684,6 +9759,21 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420"
+              ]
+            }
+          }
+        }
+      },
       "on": "laptop",
       "id": "hw_touchpad",
       "title": "Touchpad hardware failed",
@@ -9744,6 +9834,21 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420"
+              ]
+            }
+          }
+        }
+      },
       "on": "laptop",
       "id": "hw_display",
       "title": "Internal display failed",
@@ -9804,6 +9909,19 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "OptiPlex 5000",
+                "Elite Mini 800 G9",
+                "ThinkCentre M70q"
+              ]
+            }
+          }
+        }
+      },
       "on": "desktop",
       "id": "hw_monitor",
       "title": "External monitor failed",
@@ -9863,6 +9981,21 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420"
+              ]
+            }
+          }
+        }
+      },
       "on": "laptop",
       "id": "hw_dock",
       "title": "Docking station failed",
@@ -9922,6 +10055,24 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420",
+                "OptiPlex 5000",
+                "Elite Mini 800 G9",
+                "ThinkCentre M70q"
+              ]
+            }
+          }
+        }
+      },
       "on": "device",
       "id": "hw_usb_port",
       "title": "USB ports failing",
@@ -9981,6 +10132,24 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420",
+                "OptiPlex 5000",
+                "Elite Mini 800 G9",
+                "ThinkCentre M70q"
+              ]
+            }
+          }
+        }
+      },
       "on": "desktop",
       "id": "hw_ethernet",
       "title": "Ethernet hardware failed",
@@ -10040,6 +10209,21 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420"
+              ]
+            }
+          }
+        }
+      },
       "on": "laptop",
       "id": "hw_wifi",
       "title": "Wi-Fi module failed",
@@ -10100,6 +10284,21 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420"
+              ]
+            }
+          }
+        }
+      },
       "on": "laptop",
       "id": "hw_webcam",
       "title": "Webcam failed",
@@ -10160,6 +10359,24 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420",
+                "OptiPlex 5000",
+                "Elite Mini 800 G9",
+                "ThinkCentre M70q"
+              ]
+            }
+          }
+        }
+      },
       "on": "device",
       "id": "hw_audio",
       "title": "Audio hardware failed",
@@ -10220,6 +10437,21 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "EliteBook 840 G8",
+                "Latitude 5440",
+                "ThinkPad T14",
+                "ProBook 450 G9",
+                "Latitude 7420"
+              ]
+            }
+          }
+        }
+      },
       "on": "laptop",
       "id": "hw_charger",
       "title": "Charger failed",
@@ -10279,6 +10511,19 @@
       }
     },
     {
+      "where": {
+        "asset": {
+          "is": {
+            "model": {
+              "in": [
+                "OptiPlex 5000",
+                "Elite Mini 800 G9",
+                "ThinkCentre M70q"
+              ]
+            }
+          }
+        }
+      },
       "on": "desktop",
       "id": "hw_psu",
       "title": "Power supply failing",
@@ -10581,7 +10826,8 @@
       "tier": "ADVANCED",
       "symptom": "drive_missing",
       "pickOpts": {
-        "departmentGpoOnly": true
+        "departmentGpoOnly": true,
+        "notInReadGroup": true
       },
       "consoles": [
         "Active Directory > Group Policy",

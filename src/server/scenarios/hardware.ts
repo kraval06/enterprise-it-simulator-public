@@ -1,6 +1,6 @@
 import { scenario } from "@/server/scenarios/factory";
 import { applyHardwareFault, ensureHardware, type HardwareFaultSpec } from "@/server/services/hardwareService";
-import { COMPONENT_LABEL, modelsWithoutPart, type ComponentKind } from "@/lib/hardwareProfiles";
+import { COMPONENT_LABEL, repairableModels, type ComponentKind } from "@/lib/hardwareProfiles";
 import type { ScenarioDefinition, ScenarioView } from "@/server/scenarios/types";
 
 interface HwSpec {
@@ -29,9 +29,10 @@ interface HwSpec {
 
 function hw(s: HwSpec): ScenarioDefinition {
   const label = COMPONENT_LABEL[s.kind];
-  const unrepairable = s.service ? [] : modelsWithoutPart(s.kind);
+  // A replacement needs a part that fits this computer's model, so only computers whose asset is
+  // a model with one (not soldered memory, not a computer with no asset record) get the fault.
   return scenario({
-    where: unrepairable.length ? { asset: { is: { model: { notIn: unrepairable } } } } : undefined,
+    where: s.service ? undefined : { asset: { is: { model: { in: repairableModels(s.kind) } } } },
     on: s.on, id: s.id, title: s.title, category: "Hardware", subcategory: label, tier: s.service ? "BASIC" : "INTERMEDIATE", multiStep: true, quick: false, weight: 2, symptom: s.symptom, priority: s.priority ?? "P3", impact: "Medium", urgency: "Medium", affectedAsset: true,
     consoles: ["Remote Desktop Connection", "Service Desk"], rootCause: s.rootCause,
     paths: s.service ? ["Hardware Diagnostics, then a Service work order: on-site clean, then post-repair diagnostics"] : ["Hardware Diagnostics, then a work order: reserve a compatible part, repair on-site, run post-repair diagnostics"],

@@ -162,6 +162,22 @@ public class ShareRepairService {
         }
     }
 
+    /**
+     * After the session reset's repairs: Group Policy drive maps are stored as last applied (Employee.gpoDrivesJson), and
+     * a repair (a GPO link, a drive item, a group membership) changes policy for people beyond a ticket's own requester.
+     * Anyone whose stored snapshot no longer matches current policy gets it re-applied, so a fault that was reset doesn't
+     * live on in a snapshot taken while it was in place. Matching snapshots are untouched. Returns how many changed.
+     */
+    public int refreshGpoDriveSnapshots(Instant now) {
+        db.flush();
+        List<String> people = db.list("select e.id from Employee e where e.environmentId = :env and e.gpoDrivesJson is not null and e.deletedAt is null order by e.id",
+                String.class);
+        int changed = 0;
+        for (String id : people) if (drives.refreshIfStale(id, now)) changed++;
+        db.flush();
+        return changed;
+    }
+
     /** Undo the scenario rename (Name-Dept); a deliberate admin rename is left alone. */
     private void restoreShareName(String shareId) {
         FileShare share = shareId == null ? null : db.find(FileShare.class, shareId);

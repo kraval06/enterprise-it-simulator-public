@@ -115,6 +115,23 @@ async function appliedSnapshot(employeeId: string, db: Db): Promise<GpoDriveMap[
   }
 }
 
+const sameMap = (a: GpoDriveMap, b: GpoDriveMap) =>
+  a.letter === b.letter && a.path.toLowerCase() === b.path.toLowerCase() && a.gpo === b.gpo && (a.group ?? null) === (b.group ?? null);
+
+/**
+ * Re-applies policy for a user whose applied drive maps no longer match current policy (a
+ * session reset repaired a GPO, a link or a group after this user's last refresh). A snapshot
+ * that still matches is left alone, applied time included; returns whether it changed.
+ */
+export async function refreshIfStale(employeeId: string, db: Db = prisma, now = new Date()): Promise<boolean> {
+  const applied = await appliedSnapshot(employeeId, db);
+  if (!applied) return false; // never applied: policy is evaluated on first read anyway
+  const policy = await policyDriveMapsFor(employeeId, db);
+  if (applied.length === policy.length && applied.every((d, i) => sameMap(d, policy[i]))) return false;
+  await db.employee.update({ where: { id: employeeId }, data: { gpoDrivesJson: JSON.stringify(policy), gpoAppliedAt: now } });
+  return true;
+}
+
 /** The GPO drive maps as last applied; a user never refreshed gets policy now (first sign-in). */
 export async function appliedGpoDrives(employeeId: string, db: Db = prisma): Promise<GpoDriveMap[]> {
   return (await appliedSnapshot(employeeId, db)) ?? (await applyUserPolicy(employeeId, db)).drives;

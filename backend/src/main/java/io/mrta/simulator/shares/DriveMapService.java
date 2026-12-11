@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -125,6 +126,26 @@ public class DriveMapService {
         List<GpoDriveMap> b = before == null ? List.of() : before;
         return new AppliedPolicy(drives, drives.stream().filter(d -> b.stream().noneMatch(x -> key(x).equals(key(d)))).toList(),
                 b.stream().filter(x -> drives.stream().noneMatch(d -> key(x).equals(key(d)))).toList());
+    }
+
+    private static boolean sameMap(GpoDriveMap a, GpoDriveMap b) {
+        return a.letter().equals(b.letter()) && a.path().equalsIgnoreCase(b.path()) && Objects.equals(a.gpo(), b.gpo()) && Objects.equals(a.group(), b.group());
+    }
+
+    /**
+     * Re-applies policy for a user whose applied drive maps no longer match current policy (a session reset repaired a
+     * GPO, a link or a group after this user's last refresh). A snapshot that still matches is left alone, applied time
+     * included; returns whether it changed.
+     */
+    public boolean refreshIfStale(String employeeId, Instant now) {
+        List<GpoDriveMap> applied = appliedSnapshot(employeeId);
+        if (applied == null) return false; // never applied: policy is evaluated on first read anyway
+        List<GpoDriveMap> policy = policyDriveMapsFor(employeeId);
+        boolean same = applied.size() == policy.size();
+        for (int i = 0; same && i < policy.size(); i++) same = sameMap(applied.get(i), policy.get(i));
+        if (same) return false;
+        db.require(Employee.class, employeeId, "Employee").setGpoDrivesJson(JSON.writeValueAsString(policy)).setGpoAppliedAt(now);
+        return true;
     }
 
     private List<GpoDriveMap> appliedSnapshot(String employeeId) {

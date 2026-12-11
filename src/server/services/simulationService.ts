@@ -18,7 +18,7 @@ import { DENY_GROUP } from "@/server/scenarios/referenceData";
 import { REGISTRY_PROXY_PATH } from "@/lib/deviceIssues";
 import { resetFaultedComponents } from "@/server/services/hardwareService";
 import { ensureInfrastructure, resetInfrastructure } from "@/server/services/infrastructureService";
-import { repairShareCondition } from "@/server/services/shareRepairService";
+import { refreshGpoDriveSnapshots, repairShareCondition } from "@/server/services/shareRepairService";
 import { closeLeftoverIncidents } from "@/server/services/majorIncidentService";
 import { employeeIdForOperator, excludedRequesterIds } from "@/server/services/requesterPolicy";
 import type { Operator, Prisma, SimulationSession } from "@prisma/client";
@@ -405,6 +405,8 @@ async function openSession(actor: Operator, options: { difficulty: Difficulty; s
       await tx.sparePart.updateMany({ where: { reserved: { gt: 0 } }, data: { reserved: 0 } });
       await resetInfrastructure(tx);
       await closeLeftoverIncidents(tx, now);
+      // Last: drive maps applied while a now-repaired fault was in place are brought up to date.
+      await refreshGpoDriveSnapshots(tx, now);
 
       await tx.ticketGeneratorState.updateMany({ data: { totalGenerated: 0, lastGeneratedAt: null } });
       const session = await tx.simulationSession.create({

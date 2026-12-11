@@ -4,6 +4,37 @@ Significant milestones only — not every commit. Each entry says what became re
 it was verified, and what tests/build state it left behind. See `CHECKLIST.md` for the
 always-current, exhaustive status; this file is the chronological narrative.
 
+## v1.0.2: Stability and bug fixes (2026-12-10)
+
+A bug-fix patch release. No new features, dependencies, database schema, Docker or deployment configuration changed.
+Each simulator fix is made in both backends (legacy and Spring Boot), with a regression test in each.
+
+- **Group Policy drive maps after a session reset.** Drive maps are stored as last applied. A sign-in, restart or
+  `gpupdate` while a drive-mapping fault was in place (for example the Finance drive GPO unlinked) recorded the broken
+  maps, and starting a new session repaired the fault but kept the stale maps: the F: drive stayed missing until the
+  user refreshed policy again. Starting a session now re-applies policy for anyone whose recorded drive maps no
+  longer match current policy; matching records, and users who never had policy applied, are left alone.
+- **Who fixed a ticket.** The automatic resolution note and "corrective action by" read the 25 newest audited
+  actions on the ticket's resources and only then left out look-only ones (Remote Desktop connects, diagnostics,
+  hints). Enough looking after the fix pushed the fix itself out, so the ticket credited no one. Look-only actions are
+  now excluded before the limit.
+- **Hardware replacement faults on unrepairable computers.** A battery, fan, keyboard, touchpad, display, webcam,
+  audio or USB-port fault could be assigned to a computer with no asset record (Admin Control Panel > Enroll Device
+  creates none) or of a model the hardware catalog doesn't know, where no spare part can fit. These faults now only
+  go to computers whose model has a compatible part; seeded computers are as eligible as before. The Spring backend's
+  scenario catalog (`backend/src/main/resources/legacy/catalogs.json`) was regenerated, which also brought in an
+  earlier catalog change that had not been exported (it did not affect behavior).
+- **Test reliability.** Tests that seeded scenario choices from the clock now use fixed seeds; the Task Manager test
+  picks a computer that has Microsoft 365 Apps installed (computers created by earlier tests have none, which is
+  correct behavior); the File Explorer test picks its computer in a fixed order; the battery-replacement test reports
+  a missing compatible part clearly.
+- New regression tests: `tests/zz-gpo-snapshot-reset.test.ts`, `tests/zz-hardware-repairability.test.ts`,
+  `tests/corrective-action-attribution.test.ts`; Spring `GpoSnapshotResetIT` and `RepairabilityAndAttributionIT`.
+- Verified: ESLint, TypeScript, both production builds, the catalog check, the full legacy suite (343 tests, repeated
+  runs) and the Spring backend suite (147 tests, Testcontainers). Not run: Windows (covered by CI) and the
+  cross-backend parity harness (it needs a running compose stack).
+- `package.json` and `package-lock.json`: version 1.0.2.
+
 ## v1.0.1: Documentation corrections (2026-12-10)
 
 A documentation-only patch release. No application code, behavior, dependencies, database schema, Docker or

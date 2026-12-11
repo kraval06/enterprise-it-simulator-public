@@ -1,6 +1,6 @@
 import { FILE_SHARES, DEPARTMENT_DRIVES_GPO, uncPathFor } from "@/server/scenarios/referenceData";
 import { departmentGroupName } from "@/server/services/onboardingService";
-import { applyUserPolicy } from "@/server/services/driveMapService";
+import { applyUserPolicy, refreshIfStale } from "@/server/services/driveMapService";
 import { refreshConnectivity } from "@/server/services/connectivityService";
 import type { Prisma } from "@prisma/client";
 
@@ -55,6 +55,20 @@ export async function repairShareCondition(tx: Tx, kind: string, args: string[])
     default:
       return false;
   }
+}
+
+/**
+ * After the session reset's repairs: Group Policy drive maps are stored as last applied
+ * (Employee.gpoDrivesJson), and a repair (a GPO link, a drive item, a group membership) changes
+ * policy for people beyond a ticket's own requester. Anyone whose stored snapshot no longer
+ * matches current policy gets it re-applied, so a fault that was reset doesn't live on in a
+ * snapshot taken while it was in place. Matching snapshots are untouched. Returns how many changed.
+ */
+export async function refreshGpoDriveSnapshots(tx: Tx, now: Date): Promise<number> {
+  const people = await tx.employee.findMany({ where: { gpoDrivesJson: { not: null }, deletedAt: null }, select: { id: true }, orderBy: { id: "asc" } });
+  let changed = 0;
+  for (const { id } of people) if (await refreshIfStale(id, tx, now)) changed++;
+  return changed;
 }
 
 /** The standard ACL for one of the reference shares: Read/Modify groups and nesting. */
