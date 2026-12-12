@@ -75,14 +75,23 @@ export default function NetworkAdminApp() {
 
 function InfrastructurePanel() {
   const [resources, setResources] = useState<NetworkResource[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const push = useToastStore((s) => s.push);
   const operator = useOperator();
 
   async function load() {
-    const res = await fetch("/api/network-resources");
-    const data = await res.json();
-    if (res.ok) setResources(data.resources);
+    try {
+      const res = await fetch("/api/network-resources");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !Array.isArray(data.resources)) throw new Error(typeof data.error === "string" ? data.error : `The server answered ${res.status}.`);
+      setResources(data.resources);
+      setLoadError(null);
+    } catch (err) {
+      // Never leave an old inventory on screen as if it were current.
+      setResources([]);
+      setLoadError(err instanceof Error && err.message ? err.message : "The request failed.");
+    }
   }
 
   useEffect(() => {
@@ -136,6 +145,21 @@ function InfrastructurePanel() {
         the terminal actually consult. Toggling a resource offline here is a real fault-injection action
         (admin-only) — terminal commands referencing it will behave accordingly afterward.
       </p>
+      {operator.role === "ADMIN" && (
+        <p data-testid="network-outage-note" className="mb-4 rounded border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+          Simulated outages generate monitoring alerts, not automatic tickets. You can create a ticket from an alert in Network Monitoring.
+        </p>
+      )}
+      {loadError && (
+        <div role="alert" data-testid="network-load-error" className="mb-4 flex items-center gap-3 rounded border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+          <span className="flex-1">
+            <strong>Couldn&apos;t load the network inventory.</strong> {loadError}
+          </span>
+          <button onClick={load} data-testid="network-load-retry" className="shrink-0 rounded border border-red-300 bg-white px-3 py-1.5 font-medium hover:bg-red-100">
+            Try again
+          </button>
+        </div>
+      )}
       {operator.role === "ADMIN" && resources.some((r) => r.status !== "Online") && (
         <div role="status" data-testid="network-outage-banner" className="mb-4 flex items-center gap-3 rounded border border-red-200 bg-red-50 p-3 text-xs text-red-800">
           <span className="flex-1">

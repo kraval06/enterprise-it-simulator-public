@@ -369,6 +369,11 @@ public class InfrastructureService {
             if (to.equals(r.getStatus())) continue;
             changed.add(new Restored(r.getName(), r.getStatus(), to));
             r.setStatus(to);
+            // Back online: the entry a single Restore writes, so tickets it fixed credit whoever restored it. A resource
+            // only moved Offline -> Degraded isn't fixed and gets none.
+            if ("Online".equals(to)) {
+                audit.log(actor, "NETWORK_RESOURCE_STATUS_CHANGE", "NetworkResource", r.getId(), r.getName() + " (" + r.getType() + ") set to Online (Restore all)");
+            }
         }
         if (!changed.isEmpty()) {
             audit.log(actor, "NETWORK_RESOURCES_RESTORE_ALL", "NetworkResource", "*", "Restored " + changed.size() + " resource(s): "
