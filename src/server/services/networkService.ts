@@ -24,7 +24,9 @@ function statusFromServices(type: string, services: { status: string }[]): "Onli
 /**
  * Ends every simulated outage at once. Each resource goes back to what its own services
  * say (a server whose service is really stopped stays Degraded), so this never hides a
- * fault a ticket depends on. One audit entry lists what changed.
+ * fault a ticket depends on. One audit entry lists what changed, and each resource that came
+ * back online also gets the entry a single Restore writes, so tickets it fixed credit whoever
+ * restored it (one only moved Offline→Degraded isn't fixed, so it gets none).
  */
 export async function restoreAllNetworkResources(actor: Operator) {
   const down = await prisma.networkResource.findMany({ where: { status: { not: "Online" } }, include: { services: true }, orderBy: { name: "asc" } });
@@ -34,6 +36,9 @@ export async function restoreAllNetworkResources(actor: Operator) {
     if (to === r.status) continue;
     await prisma.networkResource.update({ where: { id: r.id }, data: { status: to } });
     changed.push({ name: r.name, from: r.status, to });
+    if (to === "Online") {
+      await logAudit({ actor, action: "NETWORK_RESOURCE_STATUS_CHANGE", targetType: "NetworkResource", targetId: r.id, details: `${r.name} (${r.type}) set to Online (Restore all)` });
+    }
   }
   if (changed.length) {
     await logAudit({

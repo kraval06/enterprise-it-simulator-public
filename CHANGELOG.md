@@ -4,6 +4,29 @@ Significant milestones only — not every commit. Each entry says what became re
 it was verified, and what tests/build state it left behind. See `CHECKLIST.md` for the
 always-current, exhaustive status; this file is the chronological narrative.
 
+## v1.0.3: Network outage fixes (2026-12-11)
+
+A bug-fix patch release. No new features, dependencies, database schema, Docker or deployment configuration changed.
+Network fault injection, monitoring alerts, major-incident correlation and ticket auto-resolution behave as before.
+
+- **Restore all credits whoever clicked it.** Network Administration's Restore all recorded only one summary audit
+  entry, not tied to any resource, so a ticket it fixed (for example one raised from a monitoring alert) was
+  resolved with "no corrective action was recorded" and credited to no one. A single Restore was already credited.
+  Each resource Restore all brings back online now also gets the same audit entry a single Restore writes, in both
+  backends (legacy and Spring Boot); the summary entry is unchanged. A resource that stays down (its own service is
+  really stopped) gets no such entry, so its tickets stay open and uncredited.
+- **Network inventory load errors are shown.** If the Network Administration inventory fails to load, the panel says
+  so, with the reason and a Try again button, instead of silently keeping a list that may be out of date. A
+  successful load clears the message.
+- **Simulated outages explained.** Network Administration now notes that simulated outages generate monitoring alerts,
+  not automatic tickets, and that a ticket can be created from an alert in Network Monitoring.
+- New regression tests: `tests/network-restore-attribution.test.ts` and Spring `NetworkRestoreAttributionIT`
+  (Restore all crediting the administrator only for resources back online, a single Restore still credited, and no
+  entries for resources that stay down).
+- Verified: ESLint, TypeScript, both production builds, the catalog check, the full legacy suite (346 tests,
+  repeated runs) and the Spring backend suite (149 tests, Testcontainers).
+- `package.json` and `package-lock.json`: version 1.0.3.
+
 ## v1.0.2: Stability and bug fixes (2026-12-10)
 
 A bug-fix patch release. No new features, dependencies, database schema, Docker or deployment configuration changed.
