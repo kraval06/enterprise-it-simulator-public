@@ -1,7 +1,7 @@
 # Organization migration (`npm run org:migrate`, `npm run org:restore`)
 
-A new database simulates **Northstar Technologies** by default (before the rebrand the default was Metro Regional
-Transit Authority, MRTA, which databases created before the rebrand keep until migrated). The product's name,
+A new database simulates **Northstar Technologies** by default (before the rebrand a different fictional organization was the default, and databases created before the rebrand
+keep it until migrated). The product's name,
 Enterprise IT Simulator, never depends on it. The organization's
 identity is no longer hard-coded: it lives in one database row (`OrganizationSettings`) and
 everything that names the organization reads it. These two terminal commands rename it in
@@ -20,8 +20,8 @@ place, keeping all people, devices, tickets, history and passwords. There is int
 | Service Desk name | Northstar IT Service Desk | Portal, ticket timeline actor |
 | Portal name | Northstar IT Self-Service | Portal title (follows the short name unless customised) |
 
-The examples below rename the pre-rebrand MRTA identity (as in a database created before the rebrand) to a Northstar
-one; any identity works the same way. A newly seeded `prisma/dev.db` is already Northstar.
+The examples below rename a pre-rebrand identity (hostname prefix shown as `OLD`, as in a database created before the
+rebrand) to a Northstar one; any identity works the same way. A newly seeded `prisma/dev.db` is already Northstar.
 
 Code reads it with `org()` and the builders in `src/lib/org.ts` (`emailFor`, `upnFor`,
 `distinguishedName`, `ouPath`, `srv("DC01")`, `fqdn`, `headquarters`, …). Scenario text uses
@@ -101,7 +101,7 @@ there's no filesystem step to roll back. The backup is the recovery point for ev
 ### What is renamed vs kept
 
 Renamed (current state): employee mail/UPN/DN, OU paths, computer and server names
-(numbers kept: `MRTA-LT0148` → `NST-LT0148`), Intune/AD device rows (one model), DNS/FQDNs,
+(numbers kept: `OLD-LT0148` → `NST-LT0148`), Intune/AD device rows (one model), DNS/FQDNs,
 file-share servers and UNC paths, GPO settings, certificates, group descriptions, locations,
 local admin account names, registry values and the organization's registry key, software
 catalog/installed apps, Knowledge Base procedures, open tickets' scenario metadata.
@@ -110,15 +110,15 @@ Kept as written (history): audit events, ticket descriptions and comments, close
 tickets, event logs, sign-in logs, session summaries. They still reference the same people
 and computers **by id**, so they link to the current names; the old names stay readable
 because the settings keep earlier identities (`formerJson`). Each open ticket whose text names
-a renamed computer or server gets an internal note: "MRTA-LT0012 is now NST-LT0012".
+a renamed computer or server gets an internal note: "OLD-LT0012 is now NST-LT0012".
 
 Kept on purpose:
-- **Asset tags** (`MRTA-AST-00012`) are printed labels; they don't change. New tags use the
+- **Asset tags** (`OLD-AST-00012`) are printed labels; they don't change. New tags use the
   new prefix and continue the same number sequence across all prefixes.
 - **Passwords** — only hashes are stored and they're untouched; everyone signs in with the
   same username and password. Existing sign-in sessions stay valid.
-- **Internal identifiers** (`MRTA_*` environment variables, cookie and event names, local
-  storage keys, the package name, `~/mrta-db-backups`) are not part of the simulated
+- **Internal identifiers** (environment variable names, cookie and event names, local
+  storage keys, the package name, the default backup directory) are not part of the simulated
   organization and keep their names.
 
 Reported as "not migrated automatically": computers not named with the old prefix (e.g.
@@ -133,7 +133,7 @@ survive. Reload any open browser tabs. The setting persists in the database acro
 A rebuild isn't required. `npm run db:seed` keeps the stored identity (it never wipes
 `OrganizationSettings`) and seeds under it.
 
-Running it again (a second migration, or back to MRTA) works the same way; numbering is
+Running it again (a second migration, or back to the earlier identity) works the same way; numbering is
 preserved and earlier identities are remembered.
 
 ## Restoring
@@ -173,14 +173,14 @@ manifest's `sha256`.
 `tests/zzz-org-migration.test.ts` (part of `npm test`, on the throwaway test database; CLI
 tests on further isolated copies). It covers: defaults; validation; the identifier rules
 (asset tags and env names untouched, subdomains, mail vs AD domain); dry-run byte-identical;
-conflicts refused before any change; injected failure fully rolled back; MRTA → Northstar
+conflicts refused before any change; injected failure fully rolled back; pre-rebrand identity → Northstar
 (names, mail, AD, Entra links, hostnames without duplicates, Intune/asset links, Remote
 Desktop and `Connect-Computer` to the renamed computer, command output, registry,
 passwords/sign-in for staff and portal users, admin role, existing tickets, the rename note,
 hints, new tickets, new employees, new computer names and asset tags, licenses, audit
 history, infrastructure/KB/software follow-up); a second migration; backup verification,
 tamper detection, restore and the restore CLI; the CLI's open-database refusal, wrong
-confirmation, and a full apply; the round trip back to MRTA.
+confirmation, and a full apply; the round trip back to the pre-rebrand identity.
 
 `SMOKE_SOURCE_DB=<migrated copy> SMOKE_HOST_PREFIX=<prefix> npm run test:browser` runs the
 browser smoke test against a migrated copy.

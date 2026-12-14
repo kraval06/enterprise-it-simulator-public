@@ -568,7 +568,7 @@ Retiring the legacy routes, and a final import of `dev.db` (copy), need the user
   - API: `POST /api/v1/environments/{id}/customization/preview` (read-only) and `/apply` (owner only; 409 on conflicts,
     no-op or failed verification, nothing written).
   - Platform page: "Customize" panel: form, preview (conflicts, counts, examples, what is kept), confirmation, verification lines.
-  - Fixed in both implementations: with an unchanged prefix, open tickets got notes like "MRTA-DT0036 is now MRTA-DT0036".
+  - Fixed in both implementations: with an unchanged prefix, open tickets got notes like "<prefix>-DT0036 is now <prefix>-DT0036".
   - Tests: `EnvironmentCustomizationIT` (2: rename + isolation + restore of the safety snapshot; invalid, no-op,
     collision, foreign owner). Parity `scripts/migration/parity/customization-parity.mjs`: five targets (full rename, names
     only, domains only, invalid, current) on the baseline (912 changes) and on a copy of the developer data (932 changes,
@@ -653,8 +653,8 @@ Retiring the legacy routes, and a final import of `dev.db` (copy), need the user
 
 ## 2026-12-02: Rebrand to Enterprise IT Simulator
 - Product name fixed ("Enterprise IT Simulator", `src/lib/product.ts` / `Product.java`); default organization for new
-  databases and environments is the fictional Northstar Technologies (`corp.northstar.test`, `NST`). Transit wording
-  neutralized in both backends; pre-rebrand app and site names in existing data stay recognized.
+  databases and environments is the fictional Northstar Technologies (`corp.northstar.test`, `NST`). Industry-specific
+  wording from the former default neutralized in both backends; pre-rebrand app and site names in existing data stay recognized.
 - Postgres backup `<local-backups>/pre-rebrand-pg/`, then baseline template v2 (Northstar) installed. Developer
   environment and template v1 verified content-identical; `dev.db` unchanged.
 - Results: backend 88/88; `npm test` 297/297; Spring walk-through 33/33; legacy 24/24; §28 18/18; §29 17/17; scenario

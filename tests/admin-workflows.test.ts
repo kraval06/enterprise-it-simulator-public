@@ -78,7 +78,7 @@ test("creating an AD employee immediately synchronizes to Entra ID (Acceptance T
       firstName: "AutoTest",
       lastName: `User${Date.now()}`,
       jobTitle: "Help Desk Technician I",
-      officeLocation: "MRTA Headquarters - Downtown Transit Center",
+      officeLocation: "MRTA Headquarters - Downtown Campus",
       phoneExtension: "9999",
     },
     systemOperator
@@ -267,7 +267,7 @@ test("ADUC: moving an employee between organizational units is real and reversib
       firstName: "OuTest",
       lastName: `User${Date.now()}`,
       jobTitle: "Operations Analyst",
-      officeLocation: "MRTA Headquarters - Downtown Transit Center",
+      officeLocation: "MRTA Headquarters - Downtown Campus",
       phoneExtension: "9995",
     },
     systemOperator
@@ -294,7 +294,7 @@ test("Security groups: adding and removing a member is real, and duplicate adds 
       firstName: "GroupTest",
       lastName: `User${Date.now()}`,
       jobTitle: "Help Desk Technician I",
-      officeLocation: "MRTA Headquarters - Downtown Transit Center",
+      officeLocation: "MRTA Headquarters - Downtown Campus",
       phoneExtension: "9994",
     },
     systemOperator
@@ -348,7 +348,7 @@ test("Entra ID: manual sync, MFA re-registration requirement, and Conditional Ac
       firstName: "EntraTest",
       lastName: `User${Date.now()}`,
       jobTitle: "Financial Analyst",
-      officeLocation: "MRTA Headquarters - Downtown Transit Center",
+      officeLocation: "MRTA Headquarters - Downtown Campus",
       phoneExtension: "9993",
     },
     systemOperator
@@ -516,7 +516,7 @@ test("Intune: editing a policy's settings recomputes a device's compliance on ne
 test("Remote Desktop: re-enabling a disabled network adapter restores connectivity and unblocks ticket resolution (Acceptance Test 4)", async () => {
   const device = await makeTestDevice({ ethernetEnabled: false, wifiEnabled: false, onlineStatus: "OFFLINE" });
   const employee = await createEmployee(
-    { firstName: "NetTest", lastName: `User${Date.now()}`, jobTitle: "Operations Analyst", officeLocation: "MRTA Headquarters - Downtown Transit Center", phoneExtension: "9992" },
+    { firstName: "NetTest", lastName: `User${Date.now()}`, jobTitle: "Operations Analyst", officeLocation: "MRTA Headquarters - Downtown Campus", phoneExtension: "9992" },
     systemOperator
   );
   const ticket = await createTicket(
@@ -635,7 +635,7 @@ test("Intune device lifecycle: rename, retire, wipe, and delete are all real and
 
 test("PowerShell terminal: Get-ADUser / Unlock-ADAccount round-trip reflects real state (Acceptance Test 6)", async () => {
   const employee = await createEmployee(
-    { firstName: "TermTest", lastName: `User${Date.now()}`, jobTitle: "Help Desk Technician I", officeLocation: "MRTA Headquarters - Downtown Transit Center", phoneExtension: "9989" },
+    { firstName: "TermTest", lastName: `User${Date.now()}`, jobTitle: "Help Desk Technician I", officeLocation: "MRTA Headquarters - Downtown Campus", phoneExtension: "9989" },
     systemOperator
   );
   await prisma.employee.update({ where: { id: employee!.id }, data: { adLockedOut: true } });
@@ -676,7 +676,7 @@ test("PowerShell terminal: device-scoped commands require Connect-Computer, and 
 
 test("PowerShell terminal: Add-ADGroupMember / Remove-ADGroupMember mutate real group membership", async () => {
   const employee = await createEmployee(
-    { firstName: "TermGroupTest", lastName: `User${Date.now()}`, jobTitle: "Financial Analyst", officeLocation: "MRTA Headquarters - Downtown Transit Center", phoneExtension: "9988" },
+    { firstName: "TermGroupTest", lastName: `User${Date.now()}`, jobTitle: "Financial Analyst", officeLocation: "MRTA Headquarters - Downtown Campus", phoneExtension: "9988" },
     systemOperator
   );
 
@@ -709,7 +709,7 @@ test("Knowledge Base: create, bookmark, link to a ticket, and convert a resolved
   assert.equal(unbookmarked.bookmarked, false);
 
   const employee = await createEmployee(
-    { firstName: "KbTest", lastName: `User${Date.now()}`, jobTitle: "Help Desk Technician I", officeLocation: "MRTA Headquarters - Downtown Transit Center", phoneExtension: "9986" },
+    { firstName: "KbTest", lastName: `User${Date.now()}`, jobTitle: "Help Desk Technician I", officeLocation: "MRTA Headquarters - Downtown Campus", phoneExtension: "9986" },
     systemOperator
   );
   const ticket = await createTicket(
@@ -734,7 +734,7 @@ test("Knowledge Base: create, bookmark, link to a ticket, and convert a resolved
 
 test("Training: scoring reuses the real ticket resolution check, not a separate softer judgment", async () => {
   const employee = await createEmployee(
-    { firstName: "TrainingTest", lastName: `User${Date.now()}`, jobTitle: "Help Desk Technician I", officeLocation: "MRTA Headquarters - Downtown Transit Center", phoneExtension: "9985" },
+    { firstName: "TrainingTest", lastName: `User${Date.now()}`, jobTitle: "Help Desk Technician I", officeLocation: "MRTA Headquarters - Downtown Campus", phoneExtension: "9985" },
     systemOperator
   );
   await prisma.employee.update({ where: { id: employee!.id }, data: { adLockedOut: true } });
@@ -823,7 +823,7 @@ test("Intune: deploying an app creates a real installation row; uninstalling rem
 test("Intune: removing a device from the domain breaks domain auth; rejoining is the real fix (domain_joined resolution check)", async () => {
   const device = await makeTestDevice();
   const employee = await createEmployee(
-    { firstName: "DomainTrustTest", lastName: `User${Date.now()}`, jobTitle: "Field Technician", officeLocation: "MRTA Headquarters - Downtown Transit Center", phoneExtension: "9986" },
+    { firstName: "DomainTrustTest", lastName: `User${Date.now()}`, jobTitle: "Field Technician", officeLocation: "MRTA Headquarters - Downtown Campus", phoneExtension: "9986" },
     systemOperator
   );
 

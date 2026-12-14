@@ -50,7 +50,7 @@ let originalHostnames: string[] = [];
 const NORTHSTAR: OrgIdentity = { name: "Northstar Regional Services", shortName: "Northstar", emailDomain: "northstar.example", adDomain: "corp.northstar.example", hostnamePrefix: "NST", serviceDeskName: "Northstar IT Service Desk", portalName: "Northstar IT Self-Service" };
 const POLARIS: OrgIdentity = { name: "Polaris Services Agency", shortName: "Polaris", emailDomain: "polaris.example", adDomain: "ad.polaris.example", hostnamePrefix: "PLR", serviceDeskName: "Polaris Help Desk", portalName: "Polaris IT Self-Service" };
 /** The suite's fixture identity: the one the simulator used before the rebrand (scripts/run-tests.mjs writes it before seeding). */
-const MRTA: OrgIdentity = { name: "Metro Regional Transit Authority", shortName: "MRTA", emailDomain: "corp.mrta.test", adDomain: "corp.mrta.test", hostnamePrefix: "MRTA", serviceDeskName: "MRTA IT Service Desk", portalName: "MRTA IT Self-Service" };
+const MRTA: OrgIdentity = { name: "Harborview Civic Services", shortName: "MRTA", emailDomain: "corp.mrta.test", adDomain: "corp.mrta.test", hostnamePrefix: "MRTA", serviceDeskName: "MRTA IT Service Desk", portalName: "MRTA IT Self-Service" };
 
 /** Everything a migration must never change, keyed by id. */
 async function snapshot() {
@@ -148,7 +148,7 @@ test("[org] identifier rules: exact identifiers only; asset tags and env names u
   assert.equal(r("MRTA-AST-00012 on MRTA-LT0012"), "MRTA-AST-00012 on NST-LT0012");
   assert.equal(r("jdoe@corp.mrta.test"), "jdoe@northstar.example", "after @ it's mail, even though the old domains were the same");
   assert.equal(r("DC=corp,DC=mrta,DC=test"), "DC=corp,DC=northstar,DC=example");
-  assert.equal(r("Metro Regional Transit Authority (MRTA) Headquarters"), "Northstar Regional Services (Northstar) Headquarters");
+  assert.equal(r("Harborview Civic Services (MRTA) Headquarters"), "Northstar Regional Services (Northstar) Headquarters");
   assert.equal(r("MRTA_ADMIN_PASSWORD and mrta: events"), "MRTA_ADMIN_PASSWORD and mrta: events");
   // Second hop where the new AD domain contains the old mail domain: no double replacement.
   const r2 = identifierReplacer(NORTHSTAR, { ...POLARIS, adDomain: "corp.northstar.example.polaris.example" }, {});
@@ -381,11 +381,11 @@ test("[org] backups: verified, refused when tampered, restorable; the restore CL
   const cliDb = await copyDb("restore-cli");
   const env = { DATABASE_URL: sqliteFileUrl(cliDb), MRTA_BACKUP_DIR: join(work, "backups") };
   const cancelled = await runCli("org-restore.ts", [], `${backups.length}\nno\n`, env);
-  assert.match(cancelled.out, /What will be overwritten[\s\S]*Polaris Services Agency[\s\S]*Will be replaced by[\s\S]*Metro Regional Transit Authority/);
+  assert.match(cancelled.out, /What will be overwritten[\s\S]*Polaris Services Agency[\s\S]*Will be replaced by[\s\S]*Harborview Civic Services/);
   assert.match(cancelled.out, /Cancelled\. Nothing was changed/);
   const done = await runCli("org-restore.ts", [], `${backups.length}\nRESTORE\n`, env);
   assert.equal(done.code, 0, done.out);
-  assert.match(done.out, /Restored and verified: Metro Regional Transit Authority/);
+  assert.match(done.out, /Restored and verified: Harborview Civic Services/);
   const check = new PrismaClient({ datasources: { db: { url: sqliteFileUrl(cliDb) } } });
   try {
     assert.equal((await summarizeDatabase(check)).organization?.shortName, "MRTA");

@@ -100,7 +100,7 @@ class BrandDefaultsIT extends PostgresIntegrationTest {
         try (var scope = EnvironmentContext.enter(env)) {
             tx.executeWithoutResult(s -> jdbc.sql("""
                     INSERT INTO organization_settings (environment_id, id, name, short_name, email_domain, ad_domain, hostname_prefix, service_desk_name, portal_name)
-                    VALUES (?, 'org', 'Metro Regional Transit Authority', 'MRTA', 'corp.mrta.test', 'corp.mrta.test', 'MRTA', 'MRTA IT Service Desk', 'MRTA IT Self-Service')""")
+                    VALUES (?, 'org', 'Harborview Civic Services', 'MRTA', 'corp.mrta.test', 'corp.mrta.test', 'MRTA', 'MRTA IT Service Desk', 'MRTA IT Self-Service')""")
                     .param(env).update());
         }
         assertThat(org(env).shortName()).isEqualTo("MRTA");
