@@ -26,11 +26,11 @@ const copy = join(dir, "legacy.db");
 copyFileSync(source, copy);
 chmodSync(copy, 0o600); // the copy only: a source kept read-only (mode 400) stays as it is
 
-const base = { name: "Northstar Transit", shortName: "NST", emailDomain: "northstar.example", adDomain: "corp.northstar.example", hostnamePrefix: "NST", serviceDeskName: "NST IT Service Desk", portalName: "NST IT Self-Service" };
-const current = { name: "Metro Regional Transit Authority", shortName: "MRTA", emailDomain: "corp.mrta.test", adDomain: "corp.mrta.test", hostnamePrefix: "MRTA", serviceDeskName: "MRTA IT Service Desk", portalName: "MRTA IT Self-Service" };
+const base = { name: "Northstar Logistics", shortName: "NST", emailDomain: "northstar.example", adDomain: "corp.northstar.example", hostnamePrefix: "NST", serviceDeskName: "NST IT Service Desk", portalName: "NST IT Self-Service" };
+const current = { name: "Harborview Civic Services", shortName: "MRTA", emailDomain: "corp.mrta.test", adDomain: "corp.mrta.test", hostnamePrefix: "MRTA", serviceDeskName: "MRTA IT Service Desk", portalName: "MRTA IT Self-Service" };
 const targets = [
   base,
-  { ...current, name: "Metro Transit", serviceDeskName: "Metro IT Desk" },
+  { ...current, name: "Lakeside Services", serviceDeskName: "Lakeside IT Desk" },
   { ...current, emailDomain: "mrta.example", adDomain: "ad.mrta.example" },
   { ...base, emailDomain: "Bad Domain", hostnamePrefix: "nst-toolong1" },
   current,

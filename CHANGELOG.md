@@ -4,6 +4,24 @@ Significant milestones only — not every commit. Each entry says what became re
 it was verified, and what tests/build state it left behind. See `CHECKLIST.md` for the
 always-current, exhaustive status; this file is the chronological narrative.
 
+## v1.0.4: Branding cleanup (2026-12-14)
+
+A documentation and test-fixture patch release. No application behavior, dependencies, database schema, Docker or
+deployment configuration changed. Internal identifiers (environment variable names, the Java package, database, role
+and Compose project names, cookie and storage keys) and the aliases that let databases created before the rebrand
+keep working are unchanged.
+
+- **README.** Setup and testing instructions now describe the required `.env` settings by their placeholders in
+  `.env.example` instead of listing internal variable names; the legacy backend is selected with the `*:legacy` npm
+  scripts; the paragraph about the original internal naming is removed.
+- **Public documentation** (`CHANGELOG.md`, `CHECKLIST.md`, `ORG-MIGRATION.md`, `docs/REBRAND.md`,
+  `docs/migration/PROGRESS.md`): references to the former default organization, its product name and its
+  industry-specific wording are replaced with neutral terms; examples use the current `NST-` prefix or a placeholder.
+- **Test fixtures and scripts:** the pre-rebrand organization identity and test organizations use neutral fictional
+  names; fixture office locations use the current headquarters site name. Tests that check the compatibility aliases
+  still use the former names on purpose.
+- Verified: `npm test` 346/346, lint (0 errors), type check, both frontend builds.
+
 ## v1.0.3: Network outage fixes (2026-12-11)
 
 A bug-fix patch release. No new features, dependencies, database schema, Docker or deployment configuration changed.
@@ -65,10 +83,10 @@ deployment configuration changed; internal identifiers (`MRTA_*` environment var
 the `mrta` database, roles and Compose project) are intentionally unchanged.
 
 - `CHECKLIST.md`: the fictional organization and domain now read Northstar Technologies / `corp.northstar.test`
-  (MRTA noted as the pre-rebrand default); a private working-copy path was replaced with a reference to this
+  (the pre-rebrand default noted); a private working-copy path was replaced with a reference to this
   repository; the organization-migration note distinguishes newly seeded databases from ones created before the
   rebrand.
-- `ORG-MIGRATION.md`: says that databases created before the rebrand keep the MRTA identity until migrated, while a
+- `ORG-MIGRATION.md`: says that databases created before the rebrand keep their earlier identity until migrated, while a
   newly seeded `prisma/dev.db` is Northstar.
 - `docs/REBRAND.md`: marked as a historical record of the maintainer's original working copy; the repository-history
   statement now says the public history starts from a single initial commit rather than consisting of one.
@@ -237,7 +255,7 @@ contacted or changed.
   `run-parity.mjs` now refuses that setting.
 - **Unknown monitoring sensor:** legacy answered 500 (an unhandled Prisma error), Spring 404 "No MonitorSensor
   found". Legacy now answers the same 404.
-- **Comparison cases still used pre-rebrand server names** (`MRTA-FS01`, `MRTA-DC01`, …), so since the rebrand the
+- **Comparison cases still used pre-rebrand server names** (the old prefix's `-FS01`, `-DC01`, …), so since the rebrand the
   file-server, terminal and monitoring cases had been comparing "not found" on both sides instead of real behaviour.
   `run-parity.mjs` now reads the hostname prefix from the baseline and the cases build names from it. Timeline cases
   mask wall-clock seconds in event text, as other ticket cases already did (each case reaches legacy a few
@@ -298,7 +316,7 @@ contacted or changed.
 - **Default organization:** new databases and environments simulate the fictional Northstar Technologies
   (`corp.northstar.test`, `NST-`); baseline template v2 installed. Existing data keeps its identity: `prisma/dev.db`,
   the developer environment and template v1 are verified unchanged (SHA-1 and per-row fingerprints).
-- **Content:** transit wording neutralized in both backends (job titles, a site, line-of-business apps, scenario,
+- **Content:** industry-specific wording from the former default organization neutralized in both backends (job titles, a site, line-of-business apps, scenario,
   conversation, hint, incident and KB text). Pre-rebrand names in existing data stay recognized (`lobAppName`,
   `siteAliases`); no duplicates are created.
 - **Kept:** internal identifiers (`MRTA_*`, `io.mrta`, cookies, compose project and database `mrta`, Flyway history).
@@ -385,7 +403,7 @@ contacted or changed.
 
 - **The organization is configuration, not code.** A singleton `OrganizationSettings` row
   (additive migration) holds name, short name, mail domain, AD domain, hostname prefix,
-  Service Desk and portal names. Every hard-coded MRTA reference in the app, services,
+  Service Desk and portal names. Every hard-coded organization reference in the app, services,
   scenarios, Knowledge Base and seed now builds from `org()`; with the default row the
   behaviour is identical (the existing suite passed with only call-site renames).
 - **`npm run org:migrate` / `-- --dry-run` / `npm run org:restore`.** Interactive rename
@@ -398,7 +416,7 @@ contacted or changed.
   lifecycle sweep can't resolve a ticket without crediting the technician (the
   intermittent `[automation] … before Automated Support starts` failure).
 - Verified: `npm test` 274/274 (11 new in `tests/zzz-org-migration.test.ts`), eslint clean,
-  `npm run build` clean, `npm run test:browser` passing on MRTA and on a Northstar-migrated
+  `npm run build` clean, `npm run test:browser` passing on the original organization and on a Northstar-migrated
   copy. `prisma/dev.db` was not renamed.
 
 ## 2026-11-11 (session 28) — Live Technician Activity and Automated Support
@@ -429,8 +447,8 @@ contacted or changed.
   `~/mrta-db-backups/dev-20261111-120056-before-activity-feed-automation.db`; one
   migration of two CREATE TABLEs, rehearsed on a copy; no reset or reseed.
 - **Latent bugs fixed (found by the new coverage test):** asset-tag numbering read the
-  highest tag as a string, so any non-`MRTA-AST-` tag (e.g. a test's `TEST-SPARE-…`) made
-  it produce `MRTA-AST-00NaN` and the second new laptop collided. It now takes the
+  highest tag as a string, so any tag without the organization's prefix (e.g. a test's `TEST-SPARE-…`) made
+  it produce `<prefix>-AST-00NaN` and the second new laptop collided. It now takes the
   numeric maximum of the real sequence, shared by `idGenerator.nextAssetTag` and staff
   provisioning. `entra_role_request` could pick someone who already held a directory
   role and silently produce no ticket; its picker now excludes them.
@@ -449,7 +467,7 @@ contacted or changed.
 - **Onboarding assigns a real computer.** Auto-Assign Laptop / Desktop reserve the
   deterministic first eligible spare (In Storage, unassigned, not Poor, no open work
   order, linked device healthy and unowned); Autofill gives the next name on the shared
-  `MRTA-LT/DT####` counter, unique across AD, Intune, assets and live reservations.
+  `<prefix>-LT/DT####` counter, unique across AD, Intune, assets and live reservations.
   Reservations are row claims with a 30-minute expiry, released on cancel, close, page
   exit or failure; concurrent wizards get different computers. Checkout assigns the
   asset, joins/creates the device and (for admins) enrolls it in Intune in the same
@@ -687,7 +705,7 @@ contacted or changed.
   - Task Manager's processes come from the device's running services and installed
     apps. Ending a service's process stops that service (event 7034), critical
     processes are refused, and ended apps return on restart.
-  - File Explorer opens \\MRTA-FS01 shares per the user's real effective access and
+  - File Explorer opens \\<prefix>-FS01 shares per the user's real effective access and
     shows Group Policy drive maps (e.g. F: for Finance).
 - **PowerShell/CMD:** `Get-Process`, `tasklist`, `Stop-Process` and `taskkill /PID|/IM`
   act on that process list; `netstat` and `net use` show real data; `/FLAG`-style
@@ -807,7 +825,7 @@ contacted or changed.
   FAILED with a reason when a requirement is unmet. Licenses can now be assigned/removed
   from Employee Directory > Entra ID (seat-checked).
 - **Shared drive tickets** use new `FileShare`/`SharePermission`/`NtfsPermission`
-  models (AGDLP on MRTA-FS01): effective access = min(share, NTFS) over direct + nested
+  models (AGDLP on the FS01 file server): effective access = min(share, NTFS) over direct + nested
   groups, with DENY applied. Network Administration has a new **File Shares** tab with
   both ACLs and a "Check effective access" tool.
 - **Hints** are composite-aware, scenario-specific, and revealed server-side one level
@@ -959,8 +977,8 @@ contacted or changed.
   this is the first new gap closed this backlog pass that got a GUI surface as well
   as a terminal one.
 - **New resolution check**: `firewall_rule_disabled:<deviceId>:<ruleName>`. A new
-  seeded ticket ("Fare collection terminal software can't reach the validator
-  service") adds an over-broad inbound block rule on port 8080 as its real fault —
+  seeded ticket (line-of-business billing terminal software that can't reach its
+  server) adds an over-broad inbound block rule on port 8080 as its real fault —
   resolving requires disabling that specific rule, not the firewall service itself.
 - Verified live: `Get-NetFirewallRule` showed the block rule enabled, resolving
   failed with "is still enabled", disabling it via the terminal then resolving
@@ -1001,7 +1019,7 @@ contacted or changed.
   `domainJoined: false` fault with this new check — resolving it now requires
   actually rejoining the domain, not just a status change.
 - Verified live: resolving the seeded ticket without fixing anything failed with
-  "MRTA-DT0100 is not currently joined to the domain"; clicking "Join Domain" then
+  "<prefix>-DT0100 is not currently joined to the domain"; clicking "Join Domain" then
   resolving succeeded.
 - Test count: 24 → **25/25 passing**. Build and lint clean.
 

@@ -78,10 +78,8 @@ browser ──▶ Next.js 16 frontend (React 19, TypeScript, Tailwind CSS 4)
 - **Production** (`deploy/compose.prod.yml`): Caddy (HTTPS), the frontend, the backend and PostgreSQL. The images
   build for amd64 and arm64.
 - **Legacy backend** (kept for rollback): the original implementation as Next.js route handlers with Prisma 6 and
-  SQLite. It is still built and tested, and selected with `MRTA_BACKEND=legacy`.
-
-Internal identifiers (the `io.mrta` Java package, `MRTA_*` environment variables, the `mrta` database and compose
-project name) date from the project's original name and are intentionally unchanged.
+  SQLite. It is still built and tested; `npm run dev:legacy`, `npm run build:legacy` and `npm run start:legacy`
+  select it.
 
 Further reading: `docs/LEARNING-GUIDE.md` (how the backend works), `docs/LOCAL-DEVELOPMENT.md`,
 `docs/DEPLOYMENT.md`, `docs/ACCOUNTS-AND-RETENTION.md`, `docs/EMAIL.md`, and the migration record in `docs/migration/`.
@@ -215,15 +213,19 @@ backend isn't responding" with these instructions. Backend work, tests and the o
 ### Legacy backend (rollback only)
 
 ```bash
-cp .env.example .env              # then edit .env: set AUTH_SECRET and MRTA_ADMIN_PASSWORD
+cp .env.example .env              # then edit .env: set AUTH_SECRET and the administrator password (see below)
 npx prisma migrate deploy         # creates prisma/dev.db
 npm run db:seed                   # seeds it (db:seed wipes an existing one)
 npm run dev:legacy                # http://localhost:3000/login
 ```
 
+In `.env`, replace the placeholder `replace-with-a-long-random-string` with a long random value of your own, and the
+placeholder `choose-a-local-admin-password` with the administrator password you want; the comments in `.env.example`
+describe each setting.
+
 The legacy backend has one organization and simulated logins only: the administrator (`admin`, "IT Administrator",
-password from `MRTA_ADMIN_PASSWORD`; the identity can be changed with `MRTA_ADMIN_USERNAME`, `MRTA_ADMIN_FIRST_NAME` and
-`MRTA_ADMIN_LAST_NAME`, see `.env.example`) and a technician (`tech` / `Tech123!`, a fixed, publicly known password).
+with the password you set in `.env`; the optional administrator settings in `.env.example` change its username and
+name) and a technician (`tech` / `Tech123!`, a fixed, publicly known password).
 `npm run dev` and `npm run dev:legacy` (on Windows, macOS and Linux) also print the addresses at which other computers on
 your network can reach the development server.
 
@@ -239,10 +241,11 @@ Details, configuration and safeguards: `docs/ACCOUNTS-AND-RETENTION.md`.
 
 ## Testing
 
-Run `npm install` first. `npm test` and `npm run test:browser` seed a simulated administrator, so they need
-`MRTA_ADMIN_PASSWORD` (any value of your choosing, used only for test data). Set it in a git-ignored `.env`
-(`cp .env.example .env`, then edit it) or in your shell; nothing generates it for you, and without it `npm test` stops
-with "MRTA_ADMIN_PASSWORD is not set". `npm test` doesn't need `AUTH_SECRET`, Docker or any other service.
+Run `npm install` first. `npm test` and `npm run test:browser` seed a simulated administrator, so they need the
+administrator password setting from `.env.example` (any value of your choosing, used only for test data). Copy the
+file (`cp .env.example .env`; it is git-ignored) and replace the placeholder `choose-a-local-admin-password`, or set
+the same variable in your shell. Nothing generates it for you: without it `npm test` stops with an error saying the
+administrator password is not set. `npm test` doesn't need `AUTH_SECRET`, Docker or any other service.
 
 ```bash
 npm test                       # legacy service tests on a throwaway seeded SQLite database (Windows, macOS, Linux)

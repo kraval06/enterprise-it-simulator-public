@@ -24,7 +24,7 @@ class CatalogGoldenTest {
 
     @BeforeAll
     static void load() throws Exception {
-        catalogs = new Catalogs(null).forOrg(new OrgConfig("Metro Regional Transit Authority", "MRTA", "corp.mrta.test", "corp.mrta.test", "MRTA",
+        catalogs = new Catalogs(null).forOrg(new OrgConfig("Harborview Civic Services", "MRTA", "corp.mrta.test", "corp.mrta.test", "MRTA",
                 "MRTA IT Service Desk", "MRTA IT Self-Service", 0, List.of()));
         try (InputStream in = CatalogGoldenTest.class.getResourceAsStream("/legacy/catalog-goldens.json")) {
             goldens = JSON.readTree(in);

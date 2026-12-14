@@ -57,14 +57,14 @@ class EnvironmentCustomizationIT extends PostgresIntegrationTest {
             tx.executeWithoutResult(s -> {
                 jdbc.sql("""
                         INSERT INTO organization_settings (environment_id, id, name, short_name, email_domain, ad_domain, hostname_prefix, service_desk_name, portal_name)
-                        VALUES (?, 'org', 'Metro Regional Transit Authority', 'MRTA', 'corp.mrta.test', 'corp.mrta.test', 'MRTA', 'MRTA IT Service Desk', 'MRTA IT Self-Service')""")
+                        VALUES (?, 'org', 'Harborview Civic Services', 'MRTA', 'corp.mrta.test', 'corp.mrta.test', 'MRTA', 'MRTA IT Service Desk', 'MRTA IT Self-Service')""")
                         .param(e).update();
                 jdbc.sql("INSERT INTO organizational_unit (environment_id, id, name, path) VALUES (?, 'ou1', 'Finance', 'corp.mrta.test/Finance')").param(e).update();
                 jdbc.sql("""
                         INSERT INTO employee (environment_id, id, employee_number, first_name, last_name, display_name, job_title, email, username,
                           office_location, phone_extension, ad_distinguished_name)
                         VALUES (?, 'emp1', 'E0001', 'Jane', 'Doe', 'Jane Doe', 'Analyst', 'jane.doe@corp.mrta.test', 'jane.doe',
-                          'MRTA Headquarters - Downtown Transit Center', '1001', 'CN=Jane Doe,OU=Finance,DC=corp,DC=mrta,DC=test')""").param(e).update();
+                          'MRTA Headquarters - Downtown Campus', '1001', 'CN=Jane Doe,OU=Finance,DC=corp,DC=mrta,DC=test')""").param(e).update();
                 jdbc.sql("INSERT INTO device (environment_id, id, hostname) VALUES (?, 'dev1', 'MRTA-LT0148')").param(e).update();
                 jdbc.sql("INSERT INTO device (environment_id, id, hostname) VALUES (?, 'dev2', 'LAB-PC01')").param(e).update();
             });
@@ -115,7 +115,7 @@ class EnvironmentCustomizationIT extends PostgresIntegrationTest {
         assertThat(one(envA, "SELECT email FROM employee WHERE environment_id = ? AND id = 'emp1'")).isEqualTo("jane.doe@northstar.example");
         assertThat(one(envA, "SELECT ad_distinguished_name FROM employee WHERE environment_id = ? AND id = 'emp1'"))
                 .isEqualTo("CN=Jane Doe,OU=Finance,DC=corp,DC=northstar,DC=example");
-        assertThat(one(envA, "SELECT office_location FROM employee WHERE environment_id = ? AND id = 'emp1'")).isEqualTo("NST Headquarters - Downtown Transit Center");
+        assertThat(one(envA, "SELECT office_location FROM employee WHERE environment_id = ? AND id = 'emp1'")).isEqualTo("NST Headquarters - Downtown Campus");
         assertThat(one(envA, "SELECT path FROM organizational_unit WHERE environment_id = ? AND id = 'ou1'")).isEqualTo("corp.northstar.example/Finance");
         assertThat(one(envA, "SELECT name || '|' || revision FROM organization_settings WHERE environment_id = ?")).isEqualTo("Northstar Logistics|1");
         assertThat(one(envA, "SELECT count(*)::text FROM audit_event WHERE environment_id = ? AND action = 'ORG_MIGRATION'")).isEqualTo("1");
@@ -148,7 +148,7 @@ class EnvironmentCustomizationIT extends PostgresIntegrationTest {
         assertThat(alice.post(url(envA, "apply"), bad).status()).isEqualTo(409);
 
         // Same identity: nothing to do.
-        Map<String, String> same = new LinkedHashMap<>(Map.of("name", "Metro Regional Transit Authority", "shortName", "MRTA", "emailDomain", "corp.mrta.test",
+        Map<String, String> same = new LinkedHashMap<>(Map.of("name", "Harborview Civic Services", "shortName", "MRTA", "emailDomain", "corp.mrta.test",
                 "adDomain", "corp.mrta.test", "hostnamePrefix", "MRTA", "serviceDeskName", "MRTA IT Service Desk", "portalName", "MRTA IT Self-Service"));
         assertThat(alice.post(url(envA, "apply"), same).status()).isEqualTo(409);
 

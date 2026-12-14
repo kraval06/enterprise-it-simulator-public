@@ -314,7 +314,7 @@ await run("product branding: title, description, icon", async () => {
   if (!/^An interactive enterprise IT training platform/.test(description)) throw new Error(`description is "${description}"`);
   const icon = await evaluate(`document.querySelector('link[rel="icon"]')?.getAttribute("href") ?? ""`);
   if (!/icon\.svg/.test(icon)) throw new Error(`icon link is "${icon}"`);
-  if (/MRTA IT Help Desk Simulator/.test(await evaluate("document.body.innerText"))) throw new Error("the old product name is still shown");
+  if (/IT Help Desk Simulator/.test(await evaluate("document.body.innerText"))) throw new Error("the old product name is still shown");
   return `${title}; icon ${icon.split("?")[0]}`;
 });
 
@@ -755,7 +755,7 @@ if (SPRING) {
   await run("platform: customize the organization in the browser (preview, apply, safety snapshot)", async () => {
     await pClickText(/^Customize$/);
     await waitFor(() => pExists('input[aria-label="Computer-name prefix"]'), 10_000, "the customization form");
-    const identity = { "Organization name": "Smoke Transit", "Short name": "SMK", "Mail domain": "smoke.example", "Active Directory domain": "corp.smoke.example",
+    const identity = { "Organization name": "Smoke Test Services", "Short name": "SMK", "Mail domain": "smoke.example", "Active Directory domain": "corp.smoke.example",
       "Computer-name prefix": "SMK", "Service Desk name": "SMK IT Service Desk", "Self-service portal name": "SMK IT Self-Service" };
     // An invalid prefix first: the preview lists the problem and offers no Apply.
     await pFill('input[aria-label="Computer-name prefix"]', "smk-bad");
@@ -769,8 +769,8 @@ if (SPRING) {
     await pClickText(/^Apply/);
     await waitFor(() => pExists('[role="alertdialog"][aria-label="Rename organization"]'), 5000, "the apply confirmation");
     await pClickText(/^Rename organization$/);
-    await waitFor(async () => /Renamed to Smoke Transit/.test(await pText()), 120_000, "the rename to finish");
-    await waitFor(async () => /Before renaming to Smoke Transit/.test(await pText()), 15_000, "the safety snapshot in the list");
+    await waitFor(async () => /Renamed to Smoke Test Services/.test(await pText()), 120_000, "the rename to finish");
+    await waitFor(async () => /Before renaming to Smoke Test Services/.test(await pText()), 15_000, "the safety snapshot in the list");
     const org = (await pApi(`/api/v1/environments/${springEnv.id}/organization`)).body;
     if (org.hostnamePrefix !== "SMK" || org.emailDomain !== "smoke.example") throw new Error(`organization not renamed: ${JSON.stringify(org)}`);
     // Simulated sign-ins ended; signed in again, the simulated organization uses the new names.

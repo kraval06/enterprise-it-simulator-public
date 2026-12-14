@@ -199,14 +199,14 @@ test("Entra What If: app assignment via nested groups, compliant-device CA, disa
   await setEntraDeviceEnabled(device.id, true, admin);
   await prisma.employee.update({ where: { id: empId }, data: { adAccountExpires: null } });
 
-  const fare = await prisma.enterpriseApp.findUniqueOrThrow({ where: { name: "Revenue Reporting Portal" } });
+  const portal = await prisma.enterpriseApp.findUniqueOrThrow({ where: { name: "Revenue Reporting Portal" } });
   const outsider = await prisma.employee.findFirstOrThrow({ where: { employmentStatus: "ACTIVE", entraEnabled: true, entraSignInBlocked: false, groupMemberships: { none: { group: { name: "Dept-Finance" } } } } });
   await prisma.employee.update({ where: { id: outsider.id }, data: { entraMfaRegistered: true } });
-  await prisma.enterpriseApp.update({ where: { id: fare.id }, data: { requireCompliantDevice: false } });
-  assert.ok((await evaluateSignIn(outsider.id, fare.id, null)).checks.some((c) => !c.ok && /AADSTS50105/.test(c.detail)));
-  await assignApp(fare.id, { employeeId: outsider.id }, admin);
-  assert.equal((await evaluateSignIn(outsider.id, fare.id, null)).result, "Success");
-  await prisma.enterpriseApp.update({ where: { id: fare.id }, data: { requireCompliantDevice: true } });
+  await prisma.enterpriseApp.update({ where: { id: portal.id }, data: { requireCompliantDevice: false } });
+  assert.ok((await evaluateSignIn(outsider.id, portal.id, null)).checks.some((c) => !c.ok && /AADSTS50105/.test(c.detail)));
+  await assignApp(portal.id, { employeeId: outsider.id }, admin);
+  assert.equal((await evaluateSignIn(outsider.id, portal.id, null)).result, "Success");
+  await prisma.enterpriseApp.update({ where: { id: portal.id }, data: { requireCompliantDevice: true } });
 });
 
 test("tickets: compromised account needs reset AND revoke; disabled Entra device object resolves by enabling it", async () => {

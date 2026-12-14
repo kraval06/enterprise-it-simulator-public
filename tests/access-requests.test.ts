@@ -109,7 +109,7 @@ test("[access] request → owner approval → separate fulfilment → verified �
   const owner = await prisma.employee.findUniqueOrThrow({ where: { id: share.ownerEmployeeId! } });
   const ownerOp = (await prisma.operator.findFirst({ where: { OR: [{ employeeId: owner.id }, { staffEmployeeId: owner.id }], deletedAt: null } })) ?? (await portalLogin(owner));
   assert.ok((await pendingApprovalsFor(ownerOp)).some((a) => a.id === request.id));
-  await decideAccessRequest(request.id, "APPROVE", "Approved for timetable review", ownerOp);
+  await decideAccessRequest(request.id, "APPROVE", "Approved for schedule review", ownerOp);
   const approved = await prisma.accessRequest.findUniqueOrThrow({ where: { id: request.id } });
   assert.equal(approved.status, "APPROVED");
   assert.equal(approved.override, false);
@@ -128,7 +128,7 @@ test("[access] request → owner approval → separate fulfilment → verified �
   await runLifecycleSweep();
   const resolved = await prisma.ticket.findUniqueOrThrow({ where: { id: ticket.id } });
   assert.equal(resolved.status, "RESOLVED");
-  assert.match(resolved.resolutionNotes ?? "", /Approval: .*Approved for timetable review/);
+  assert.match(resolved.resolutionNotes ?? "", /Approval: .*Approved for schedule review/);
   assert.match(resolved.resolutionNotes ?? "", /AD group: FS-Transportation-Read/);
   assert.match(resolved.resolutionNotes ?? "", /Verification: .*Read access and the share opens/);
   // The employee's view leaves out internal detail.

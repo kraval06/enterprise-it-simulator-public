@@ -24,7 +24,7 @@ session-by-session narrative.
   Every *unimplemented* button opens a window that honestly states "not implemented yet
   — Phase N" (see `src/components/desktop/NotImplemented.tsx` and `appRegistry.tsx`) —
   there are no fake success toasts or disconnected forms anywhere in the codebase.
-- ✅ Fictional org only — `corp.northstar.test` (`corp.mrta.test` before the rebrand), no real tenant/API
+- ✅ Fictional org only — `corp.northstar.test` (the pre-rebrand default used another `.test` domain), no real tenant/API
   dependencies.
 
 ## 2. Technology Stack
@@ -126,7 +126,7 @@ session-by-session narrative.
   ticket scenario "Windows Update not installing" (`updates_installed` check)
 - ✅ Printers & Scanners — Settings > Bluetooth & devices, plus Printer Management
 - ✅ Installed Applications list — Settings > Apps and Intune device detail
-- ✅ File Explorer — Remote Desktop tab, as the device's primary user: \\MRTA-FS01 shares
+- ✅ File Explorer — Remote Desktop tab, as the device's primary user: \\NST-FS01 shares
   open or show "Windows cannot access" per real effective share/NTFS access; GPO drive
   maps (e.g. F: for Finance) appear under This PC; `net use` matches
 
@@ -198,8 +198,8 @@ rules, printers/drivers, Windows Update, restart/shutdown, driver diagnosis):**
 
 ## 4. Active Directory Users and Computers
 
-- ✅ Domain: `corp.northstar.test`, fictional org "Northstar Technologies" (before the rebrand the default was
-  `corp.mrta.test`, "Metro Regional Transit Authority"; see `docs/REBRAND.md`)
+- ✅ Domain: `corp.northstar.test`, fictional org "Northstar Technologies" (before the rebrand a different
+  fictional default was used; see `docs/REBRAND.md`)
 - ✅ 17 Organizational Units seeded, including all of: Headquarters, Information
   Technology, Human Resources, Finance, Operations, Transportation, Customer Service,
   Network Services, Field Support, Disabled Accounts, Computers, Servers, Security
@@ -626,7 +626,7 @@ the UI flows were also exercised in headless Chrome against the production build
   real fault injection at runtime, not just via re-seeding.
 - ✅ `ping`, `nslookup`, `tracert`, and `Test-NetConnection`/`Test-Connection` in the
   terminal **actually consult this inventory** (and the target device's own state) —
-  e.g. `nslookup MRTA-FS01` fails realistically with "Non-existent domain" when the
+  e.g. `nslookup NST-FS01` fails realistically with "Non-existent domain" when the
   target device's configured DNS servers aren't the corporate ones, and succeeds once
   they're corrected; `ping`/`Test-NetConnection` against a toggled-offline
   `NetworkResource` fails with the resource's real status as the reason.
@@ -1074,7 +1074,7 @@ migration (`20261110064556_staff_accounts_linked_to_employees`: `Operator.staffE
       Employee (stable id), AD account in the IT OU with UPN/email/job title, role groups
       (Help Desk L1/L2; IT-SystemAdmins + Domain Admins for admins), Entra sync, Microsoft
       365 E3, and a laptop (spare from storage, else a newly provisioned asset) as the next
-      `MRTA-LT####`, Intune-enrolled, domain-joined, compliance evaluated. All in the same
+      `NST-LT####`, Intune-enrolled, domain-joined, compliance evaluated. All in the same
       transaction as the login. Existing logins are backfilled at startup (idempotent);
       role changes update admin groups. The directory refuses to delete an employee
       behind an active staff login.
@@ -1184,12 +1184,12 @@ Schema: `20261111200000_ticket_events_and_automation_runs` (two CREATE TABLEs).
 ## 28. Organization migration utility (session 29)
 
 Full procedure: `ORG-MIGRATION.md`. A newly seeded `prisma/dev.db` is Northstar; databases created before the
-rebrand keep MRTA until migrated.
+rebrand keep their earlier identity until migrated.
 
 - [x] Central organization settings (`OrganizationSettings` row, additive migration
       `20261111210000_organization_settings`): name, short name, email domain, AD domain,
       hostname prefix, Service Desk name, portal name, earlier identities, revision.
-- [x] Every place that named MRTA reads it: sign-in page, app/portal titles, taskbar, Wi-Fi,
+- [x] Every place that named the organization reads it: sign-in page, app/portal titles, taskbar, Wi-Fi,
       terminal banner and prompt, ADUC/Entra/OU panels, onboarding, Remote Desktop, Settings,
       servers (`srv()`), DNS/FQDNs, certificates, registry, software catalog, enterprise apps,
       scenarios and incidents, hints, Knowledge Base, employee replies, seed.
@@ -1215,7 +1215,7 @@ rebrand keep MRTA until migrated.
       `PRINTSRV01`) and external addresses are not renamed (reported in the preview).
 - [ ] The simulator must be stopped to migrate or restore. The open-database check needs `lsof`
       (macOS/Linux) or Windows PowerShell 5.1 (Windows); without it both commands refuse.
-- [ ] SQLite only. Internal `MRTA_*` env vars, cookie/storage keys and docs keep "MRTA".
+- [ ] SQLite only. Internal environment variable names and cookie/storage keys are unchanged.
 
 ## 29. Network Monitoring and the file server as real infrastructure (session 30)
 
@@ -1227,7 +1227,7 @@ Backup before any change: `~/mrta-db-backups/dev-20261111-221812-before-monitori
 - [x] Dashboard: health summary, Up / Down / Warning / Paused / Unknown counts, active and
       unacknowledged alarms, recent recoveries, availability over the retention window.
 - [x] Hierarchy Organization > Site > group (Network Infrastructure, Servers, Printers,
-      Workstations), built from records (`org()`, office locations); nothing names MRTA.
+      Workstations), built from records (`org()`, office locations); nothing hard-codes the organization.
 - [x] Discovery from real records: every `NetworkResource`, `Printer` and Windows computer;
       idempotent; removed devices stay removed; "Add device" lists unmonitored targets.
 - [x] Sensors read live state, never invented: Ping, CPU, Memory, Disk, NIC/interface, DNS,

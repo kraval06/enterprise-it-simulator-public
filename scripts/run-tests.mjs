@@ -50,7 +50,7 @@ const files = requested.length
       .map((f) => join("tests", f));
 
 const FIXTURE_ORG = `INSERT INTO "OrganizationSettings" ("id", "name", "shortName", "emailDomain", "adDomain", "hostnamePrefix", "serviceDeskName", "portalName", "updatedAt")
-VALUES ('org', 'Metro Regional Transit Authority', 'MRTA', 'corp.mrta.test', 'corp.mrta.test', 'MRTA', 'MRTA IT Service Desk', 'MRTA IT Self-Service', CURRENT_TIMESTAMP);`;
+VALUES ('org', 'Harborview Civic Services', 'MRTA', 'corp.mrta.test', 'corp.mrta.test', 'MRTA', 'MRTA IT Service Desk', 'MRTA IT Self-Service', CURRENT_TIMESTAMP);`;
 
 function runInput(pkg, args, input) {
   const cmd = tool(pkg, args);
